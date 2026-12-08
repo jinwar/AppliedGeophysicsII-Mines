@@ -1,5 +1,7 @@
 # Applied Geophysics II · Colorado School of Mines
 
+**[Open the course website on GitHub Pages](https://jinwar.github.io/AppliedGeophysicsII-Mines/)**
+
 Lecture notes and interactive presentations for Spring 2027, authored in Quarto.
 The separate [AppliedGeophysics_demos](https://github.com/jinwar/AppliedGeophysics_demos)
 repository owns the Panel apps. This site embeds its published browser applications.
