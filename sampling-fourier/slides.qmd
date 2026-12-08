@@ -24,6 +24,24 @@ format:
 ---
 
 
+## From a continuous signal to digital data
+
+A sensor produces a continuously varying signal, such as voltage from ground motion.
+
+![](assets/digitization.svg){fig-alt="A continuous curve, samples at discrete times, and samples rounded to eight amplitude levels with binary codes." width=1100}
+
+- **Sampling:** measure the signal at discrete times, $x[n]=x(n\Delta t)$.
+- **Quantization:** round each measurement to one of the available amplitude levels.
+- **Encoding:** store those levels as binary numbers. A $b$-bit converter has $2^b$ possible codes.
+
+::: {.small}
+Sampling rate controls time spacing. Bit depth controls the number of amplitude levels. The diagram illustrates 3-bit quantization with 8 levels.
+:::
+
+::: {.notes}
+Introduce digitization before the aliasing question. A physical quantity such as ground motion becomes an analog voltage through the sensor. An analog-to-digital converter samples that voltage and quantizes its amplitude into a digital code. The diagram shows the same waveform at each stage. Quantization adds rounding error; samples alone also leave ambiguity between measurement times. Real acquisition uses an anti-alias filter before sampling and has a finite voltage range. This lecture focuses on time sampling and its consequences. Bit depth is distinct from sampling rate and does not by itself determine the instrument's effective accuracy.
+:::
+
 ## The same samples, two explanations
 
 ![](assets/alias.png){fig-alt="An 80 Hz cosine and a 20 Hz cosine pass through identical samples at 100 Hz." width=1050}
