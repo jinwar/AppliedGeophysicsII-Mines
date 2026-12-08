@@ -10,7 +10,9 @@ repository owns the Panel apps. This site embeds its published browser applicati
 - `sampling-fourier/slides.qmd`: Reveal.js presentation with instructor notes (press **S**), overview (**O**), and interactive experiments.
 - `_sampling.html` and `_fourier.html`: reusable experiment embeds for notes and slides.
 - `sampling-fourier/assets/`: reproducible scientific figures, also available when an app is not loaded.
-- `sampling-fourier/make_figures.py`: regenerate figures with NumPy and matplotlib.
+- `sampling-fourier/make_figures.py`: regenerate the original figures.
+- `sampling-fourier/make_revised_figures.py`: regenerate the revised teaching figures with NumPy, SciPy, and matplotlib.
+- `sampling-fourier/make_periodic_spectra.py`: regenerate Figure 5 with the 2 Hz and 2.25 Hz spectra.
 
 Suggested teaching duration: 60–75 minutes or two shorter sessions. These are instructor materials for review, not a finalized syllabus.
 
@@ -45,3 +47,5 @@ Print/PDF views show reference figures and app links in place of live controls. 
 Notes and slides have separate prose and share experiment embeds and figures. Verify the actual app implementation before describing a control: the current Fourier app applies the selected window to both the whole-record FFT and the STFT. STFT length/overlap affect only the spectrogram.
 
 The pilot adapts the content of the 2026 N3.1 Sampling Theory lecture. Reference implementations and official NumPy/SciPy documentation are linked in the notes. Future lectures should follow the same folder structure.
+
+The December 8, 2026 revision synchronizes the approved Notion lecture notes and the 28-slide presentation. Captions are separate numbered paragraphs below each figure. Edit the Notion notes first, then request a repository sync. Figure source scripts write into `sampling-fourier/assets/`.

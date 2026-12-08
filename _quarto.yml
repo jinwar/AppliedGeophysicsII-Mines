@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - shared/experiments.js
+    - sampling-fourier/previews/*.jpg
 website:
   title: Applied Geophysics II
   navbar:
