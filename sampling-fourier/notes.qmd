@@ -1,0 +1,203 @@
+---
+title: "Sampling and Fourier analysis"
+subtitle: "What a recorded signal can tell us"
+author: "Ge Jin · Colorado School of Mines"
+include-after-body:
+  text: '<script src="../shared/experiments.js"></script>'
+---
+
+[Present this lecture](slides.qmd) · [Lecture collection](../index.qmd)
+
+## Learning objectives
+
+By the end of this lecture, you should be able to:
+
+- Calculate sample rate, Nyquist frequency, and FFT bin spacing from acquisition parameters.
+- Explain how different continuous signals can produce identical samples.
+- Distinguish the effects of sampling faster and recording longer.
+- Read a waveform, amplitude spectrum, and spectrogram, including their limitations.
+- Check a computational result with a known synthetic signal before interpreting field data.
+
+We use sound as an accessible example of a time series. The same sampling arguments apply to seismic traces and many other geophysical records. Sound examples here are synthetic unless you explicitly upload or record data. Relative audio amplitudes are not calibrated ground motion.
+
+## 1. A measurement is a sequence of samples
+
+Consider a cosine with amplitude $A$, frequency $f_0$ in hertz, and phase $\phi$ in radians:
+
+$$x(t)=A\cos(2\pi f_0t+\phi).$$
+
+Uniform sampling records values at $t_n=n\Delta t$, where $n=0,\ldots,N-1$. The sample rate is $f_s=1/\Delta t$. These values constrain the signal only at the measurement times. A line drawn between them is a display choice, not additional measured information.
+
+For FFT calculations, define the record duration as $T=N\Delta t=N/f_s$. The last sample occurs at $(N-1)\Delta t$. This distinction prevents the common mistake of using `linspace(0, T, N)` with both endpoints included, which changes the actual sample spacing.
+
+**Worked example.** A record with $\Delta t=2$ ms and $N=1000$ has $f_s=500$ Hz, $T=2$ s, and a last sample at 1.998 s.
+
+```python
+import numpy as np
+fs = 500.0                 # samples per second
+N = 1000
+t = np.arange(N) / fs      # last value is 1.998 s
+x = np.cos(2*np.pi*40*t)
+```
+
+## 2. Aliasing: identical data, different signals
+
+At the sample times, adding an integer multiple of $f_s$ to a frequency changes its phase by an integer multiple of $2\pi$. The samples therefore cannot distinguish those frequencies without additional assumptions. For a zero-phase cosine, 80 Hz and 20 Hz produce identical samples when $f_s=100$ Hz:
+
+$$\cos(2\pi80n/100)=\cos(2\pi20n/100).$$
+
+![Two continuous cosines pass through the same samples.](assets/alias.png)
+
+A convenient folded frequency magnitude is
+
+$$f_{\mathrm{alias}}=\left|\left((f_0+f_s/2)\bmod f_s\right)-f_s/2\right|.$$
+
+For arbitrary phase, preserve the sign of the folded frequency or adjust phase consistently. The orange curve in the sampling app is an analytically equivalent, noise-free signal. It is not an inversion of noisy samples.
+
+The Nyquist frequency is $f_N=f_s/2$. For a band-limited signal, use $f_s>2f_{\max}$, with practical margin for the acquisition filter. At the boundary, phase matters: $\sin(2\pi(f_s/2)n/f_s)=0$ at every sample. Sampling exactly twice a sinusoid's frequency does not preserve arbitrary amplitude and phase.
+
+### Experiment A: predict the alias
+
+Before loading the app, predict the apparent frequency of an 80 Hz cosine sampled at 100 Hz.
+
+1. Choose **Temporal alias** from the Experiment menu.
+2. Toggle **Reveal model and alias** to compare data with the hidden continuous model.
+3. Raise the sampling frequency to 200 Hz, keeping the signal frequency fixed.
+4. Choose **Nyquist boundary** and change phase from 90° to 0°.
+5. Explain why the same acquisition rate can record almost zero or an alternating sequence at the Nyquist boundary.
+
+{{< include _sampling.html >}}
+
+<details><summary>Interpretation</summary>
+At 100 Hz sampling, the 80 Hz cosine aliases to 20 Hz. At 200 Hz, 80 Hz lies below Nyquist. At exactly Nyquist, the samples of a cosine equal its amplitude multiplied by cos(phase) and an alternating sign. The phase and amplitude cannot be recovered independently.
+</details>
+
+An anti-alias filter acts **before sampling**. A digital low-pass filter applied afterward cannot tell whether a recorded 20 Hz component originated at 20 Hz or aliased from 80 Hz. The teaching app uses an idealized cutoff at $0.45f_s$, removing components at or above it. A real acquisition filter has a transition band and frequency-dependent response.
+
+## 3. Sampling faster and recording longer solve different problems
+
+The discrete Fourier transform evaluates a finite record at a frequency grid with spacing
+
+$$\Delta f=\frac{f_s}{N}=\frac{1}{T}.$$
+
+The highest represented positive frequency depends on the sampling rate. The spacing between frequency bins depends on record duration.
+
+| Change | Hold fixed | Result |
+|---|---|---|
+| Increase $f_s$ | Duration $T$ | Higher Nyquist frequency and more samples; same FFT spacing |
+| Increase $T$ | Sample rate $f_s$ | More closely spaced FFT bins; same Nyquist frequency |
+| Zero-pad a record | Original measured samples | Denser displayed frequency grid; no new observations |
+
+Bin spacing is not a universal ability to separate two tones. Window choice, signal-to-noise ratio, relative amplitudes, and the estimation method also matter.
+
+![Two tones at 30 and 33 Hz, sampled at 200 Hz for two durations.](assets/resolution.png)
+
+**Experiment B.** In the sampling app, select **Two close frequencies**. The 0.2 s record has 5 Hz FFT spacing. Increase the duration to 2 s: the spacing becomes 0.5 Hz. The signal frequencies remain 30 and 33 Hz. Explain why increasing sampling frequency alone, at fixed duration, does not provide the same improvement.
+
+## 4. What the Fourier spectrum represents
+
+For a record $x_n$, the discrete Fourier transform is
+
+$$X_k=\sum_{n=0}^{N-1}x_n\exp(-i2\pi kn/N).$$
+
+Each complex coefficient represents amplitude and phase relative to a sinusoidal basis. An amplitude spectrum discards phase. It tells us which frequencies contribute to the finite record, but by itself it does not show when each frequency occurred. The complete complex transform retains information that an amplitude-only plot does not display.
+
+For a real-valued record, `rfft` returns the nonnegative-frequency coefficients. With a rectangular window, divide magnitudes by $N$ and double the positive-frequency bins except DC and, for even $N$, the Nyquist bin.
+
+```python
+import matplotlib.pyplot as plt
+f = np.fft.rfftfreq(N, d=1/fs)
+a = np.abs(np.fft.rfft(x)) / N
+a[1:] *= 2
+if N % 2 == 0:
+    a[-1] /= 2
+plt.plot(f, a)
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('One-sided amplitude')
+```
+
+For the 40 Hz, unit-amplitude cosine above, the peak is at 40 Hz with amplitude 1, apart from floating-point error. This is a useful verification case because its frequency lies exactly on a bin. Physical amplitude interpretation also requires sensor calibration and the correct measured quantity.
+
+## 5. Finite records and spectral leakage
+
+The DFT treats the finite record as one period of a periodic extension. When the record cuts a sinusoid at incompatible endpoints, that extension has a discontinuity and energy spreads across bins. A tapered window reduces the discontinuity but broadens the main peak.
+
+![A 30.5 Hz tone over one second: rectangular and Hann windows. Zero padding here only smooths the displayed frequency grid.](assets/leakage.png)
+
+A Hann window reduces sidelobes at the cost of a broader main lobe. Thus, windowing changes both leakage and the separation of nearby peaks. For amplitude estimates, divide by the window sum rather than by $N$ and apply the same one-sided scaling. Even this normalization does not eliminate off-bin amplitude bias.
+
+**In the current sound app, the Window function control affects both the whole-record FFT and the spectrogram.** STFT window length and overlap affect only the spectrogram. The sampling app uses a rectangular window. These distinctions follow the current model implementation rather than assuming that both apps use identical processing.
+
+## 6. A spectrogram shows when frequencies occur
+
+A short-time Fourier transform (STFT) applies a window to successive segments and computes a Fourier transform for each segment. The spectrogram displays magnitude or power against both time and frequency.
+
+For an STFT segment of $L$ samples, the bin spacing is $f_s/L$. A shorter segment gives more localized timing but broader frequency peaks. A longer segment separates nearby frequencies more effectively but mixes activity across a longer time interval. Increasing overlap makes adjacent time estimates more closely spaced; it does not remove this tradeoff.
+
+![Sequential 440 and 880 Hz tones with two analysis-window lengths. The dashed line marks the change at 1.5 seconds.](assets/spectrogram.png)
+
+### Experiment C: simultaneous versus sequential tones
+
+1. Load **Two simultaneous tones** and inspect all three plots.
+2. Load **Two sequential tones**. The example switches from 440 to 880 Hz halfway through the record.
+3. Compare the whole-record spectrum with the spectrogram. Both frequencies appear in the spectrum, while the spectrogram reveals their ordering. Do not expect identical spectral amplitudes or leakage in these two examples.
+4. Set the frequency-axis limit to **1 kHz**. Compare STFT windows of 32 and 256 ms.
+5. Load **Chirp: rising pitch**, then **Do–Re–Mi: piano and violin**. Identify changing pitch and harmonic structure. The instrument examples are synthesized approximations, not recordings of actual instruments.
+
+{{< include _fourier.html >}}
+
+<details><summary>Interpretation</summary>
+The short window localizes the tone transition more closely in time, while the longer window concentrates frequency energy more narrowly. Overlap adds closely spaced estimates. The sound app subtracts the record mean and displays STFT amplitude in dB relative to the largest STFT amplitude in the current record, so colors should not be interpreted as absolute amplitudes across different recordings.
+</details>
+
+### Essential Python example
+
+```python
+from scipy.signal import spectrogram
+f, t, power = spectrogram(x, fs=fs, window='hann',
+                         nperseg=128, noverlap=96,
+                         scaling='density', mode='psd')
+plt.pcolormesh(t, f, power, shading='auto')
+plt.xlabel('Time (s)')
+plt.ylabel('Frequency (Hz)')
+```
+
+This concise example plots power spectral density. The app instead plots normalized STFT amplitude in decibels, so numerical color values differ. Here $x$ is the 1000-sample synthetic record defined earlier; choose segment lengths appropriate to your own data.
+
+## 7. Applying these ideas to field acquisition
+
+Suppose the target signal contains useful energy up to 120 Hz and you want 0.5 Hz FFT bin spacing. An illustrative choice is $f_s=500$ Hz and $T=2$ s, giving $N=1000$ samples. This satisfies the ideal sampling inequality and frequency-grid requirement. A real survey must also consider sensor bandwidth, filter response, late arrivals, noise, dynamic range, and whether a two-second record captures the physical process.
+
+Spatial sampling has the same ambiguity. For a plane wave with wavelength $\lambda$, use $\Delta x<\lambda/2$ along its propagation direction. In a linear array, the relevant apparent wavelength depends on propagation angle. Faster time sampling cannot fix receivers that are too widely spaced.
+
+Before interpreting an unfamiliar spectrum, check timestamps and units, the actual sample rate, clipping, gaps, and processing history. A narrow peak may come from the source, the instrument, or cultural noise. Its presence alone does not identify a subsurface structure.
+
+## 8. Check your understanding
+
+Try these before expanding the answers.
+
+1. A record has 400 samples separated by 5 ms. Find $f_s$, $f_N$, $T$, and $\Delta f$.
+2. A zero-phase 70 Hz cosine is sampled at 100 Hz. What baseband cosine has the same samples?
+3. You double the sampling rate while retaining a two-second record. What changes in the FFT grid?
+4. Why can a digital low-pass filter not undo aliasing?
+5. Why does a 256 ms STFT window blur an abrupt tone change more than a 32 ms window?
+6. An agent labels a zero-padded frequency grid as “improved resolving power.” What would you correct?
+
+<details><summary>Worked answers</summary>
+
+1. $f_s=200$ Hz, $f_N=100$ Hz, $T=2$ s, and $\Delta f=0.5$ Hz. The last sample is at 1.995 s.
+2. A 30 Hz cosine. The signed folded frequency is −30 Hz; cosine symmetry gives the same zero-phase samples at +30 Hz.
+3. The Nyquist frequency doubles and the sample count doubles. The spacing remains 0.5 Hz.
+4. The sampled data already confound the original and aliased signals. Later filtering cannot uniquely separate their origins.
+5. Each transform combines a longer interval, including more samples from both sides of the transition.
+6. Zero padding interpolates the finite-record transform onto a finer grid. It does not add measured information or narrow the window's spectral main lobe.
+
+</details>
+
+## Further exploration and sources
+
+The conceptual sequence builds on the 2026 **N3.1 Sampling Theory** deck. The Python examples and experiments use the current repository implementations: [sampling model](https://github.com/jinwar/AppliedGeophysics_demos/blob/main/sampling_aliasing/model.py), [sound model](https://github.com/jinwar/AppliedGeophysics_demos/blob/main/fourier_audio/model.py), and [sound interface](https://github.com/jinwar/AppliedGeophysics_demos/blob/main/fourier_audio/app.py).
+
+Reference documentation: [NumPy real FFT](https://numpy.org/doc/stable/reference/generated/numpy.fft.rfft.html), [FFT frequencies](https://numpy.org/doc/stable/reference/generated/numpy.fft.rfftfreq.html), and [SciPy spectrogram](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.spectrogram.html).
+
+**Independent exploration:** submit one prediction, a figure testing it, and an explanation of a limitation. If an AI agent helps, verify at least one result with a known cosine and document any correction you made.

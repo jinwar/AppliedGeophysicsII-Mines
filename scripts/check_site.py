@@ -1,0 +1,29 @@
+"""Validate rendered local links/assets and lazy experiment mounts."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse, unquote
+ROOT=Path(__file__).resolve().parents[1]/'_site'
+errors=[]
+class Check(HTMLParser):
+    def __init__(self,path):
+        super().__init__();self.path=path;self.experiments=0;self.frames=0
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if 'experiment' in a.get('class','').split():
+            self.experiments+=1
+            assert a.get('data-url','').startswith('https://jinwar.github.io/AppliedGeophysics_demos/')
+        if tag=='iframe': self.frames+=1
+        for key in ('href','src'):
+            value=a.get(key,'');url=urlparse(value)
+            if not value or url.scheme or url.netloc or value.startswith('#'): continue
+            target=(ROOT/url.path.lstrip('/')) if url.path.startswith('/') else self.path.parent/unquote(url.path)
+            if url.path and not target.exists(): errors.append(f'{self.path.relative_to(ROOT)}: {value}')
+for name in ('index.html','sampling-fourier/notes.html','sampling-fourier/slides.html'):
+    path=ROOT/name
+    assert path.exists(),name
+    checker=Check(path);checker.feed(path.read_text())
+    if name!='index.html':
+        assert checker.experiments==2,(name,checker.experiments)
+        assert checker.frames==0,'Apps must load only on explicit click'
+assert not errors,'Broken links: '+str(errors)
+print('Rendered links, assets, and lazy experiment mounts passed.')
