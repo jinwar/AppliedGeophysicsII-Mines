@@ -10,12 +10,6 @@ website:
     left:
       - href: index.qmd
         text: Lectures
-      - href: introduction/notes.qmd
-        text: Week 1 Lecture 1
-      - href: sampling-fourier/notes.qmd
-        text: Week 2 notes
-      - href: https://docs.google.com/presentation/d/1UL58TUpukVi76TyEnU4uh_rxnyF089eewWdMRLCjWpk/present
-        text: Week 2 Google Slides
 format:
   html:
     theme: cosmo
