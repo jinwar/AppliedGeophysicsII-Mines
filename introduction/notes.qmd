@@ -1,13 +1,13 @@
 ---
-title: "Seeing beneath the surface"
-subtitle: "Week 1 · Lecture 1"
+title: "Week 1 · Seeing beneath the surface"
+subtitle: "Lecture 1 · From surface measurements to subsurface structure"
+author: "Drafted by AI; edited and modified by Ge Jin"
+institute: "Colorado School of Mines"
 ---
 
-**Week 1, Monday · 50-minute lecture**
+[Present in Google Slides](https://docs.google.com/presentation/d/1ltcR339tE0C2_4-hKEcXyHzvWjm4RTKhv82K_SkZ6Bk/present) · [Lecture collection](../index.qmd)
 
-Ge Jin, Colorado School of Mines.
-
-How can we estimate the depth to bedrock from a vibration recorded at the surface? To answer that question, we need to connect what an instrument records to the properties of the ground.
+**Monday · 50-minute lecture**
 
 ## Learning objectives
 
@@ -17,6 +17,8 @@ By the end of this lecture, you should be able to:
 - Identify sources, sensors, and physical-property contrasts in a geophysical investigation.
 - Distinguish active from passive measurements and seismic from electromagnetic methods.
 - Explain frequency, wavelength, and velocity, and discuss why penetration and resolution involve tradeoffs.
+
+How can we estimate the depth to bedrock from a vibration recorded at the surface? To answer that question, we need to connect what an instrument records to the properties of the ground.
 
 ## 1. What is beneath our feet?
 
@@ -34,7 +36,7 @@ Earth is heterogeneous: its properties vary with position. A geological descript
 
 Imagine crossing a rock boundary in Figure 1. A seismic wave may change speed as it crosses, while an electrical survey may find that both rocks conduct current equally well. Which boundary stands out depends on which property the survey measures.
 
-![](assets/figure01-revised.png){fig-alt="Model geology, P-wave velocity and electrical conductivity for three dipping layers" width="100%"}
+![](assets/figure01-revised.png){fig-alt="Model geology, P-wave velocity and electrical conductivity for three dipping layers"}
 
 Figure 1. Three dipping units across a 1000 m wide, 600 m deep section, represented by geology, P-wave velocity, and electrical conductivity. Sandstone: 3000 m/s and 2 mS/m (500 Ω·m); shale: 3100 m/s and 10 mS/m (100 Ω·m); porous limestone: 5000 m/s and 10 mS/m (100 Ω·m). These are plausible teaching values within published material ranges, not measurements from a particular site.
 
@@ -52,7 +54,7 @@ To see an object, light must reach it, interact with it, and reach our eyes. The
 
 The same reasoning helps us understand an active geophysical survey. We introduce energy, the subsurface modifies the resulting field or wave, and sensors record a response.
 
-![](assets/figure02-revised.png){fig-alt="Reflected sunlight at a tree and a seismic reflection at a buried boundary" width="100%"}
+![](assets/figure02-revised.png){fig-alt="Reflected sunlight at a tree and a seismic reflection at a buried boundary"}
 
 Figure 2. Sunlight illuminates a tree and reflected light reaches the eye; below, a controlled seismic source sends energy toward a subsurface boundary and receivers record returning energy. Arrows illustrate the source–object–sensor relationship; the seismic paths are schematic, not ray-tracing results. Instrument response, noise, and the surrounding medium also affect both observations.
 
@@ -79,7 +81,7 @@ In a **passive** survey, we record energy that already exists. Examples include 
 
 Passive does not mean that there is no source. It means the survey does not generate the source.
 
-![](assets/figure02a-active-passive.png){fig-alt="A controlled seismic source and an earthquake recorded by surface receivers" width="100%"}
+![](assets/figure02a-active-passive.png){fig-alt="A controlled seismic source and an earthquake recorded by surface receivers"}
 
 Figure 2a. Active and passive seismic observations. A vibroseis truck generates a controlled vibration through a baseplate coupled to the ground (left); receivers listen to an earthquake on a fault (right). Curves indicate outward propagation schematically. Both surveys need sources and receivers, but only the active survey controls its source.
 
@@ -124,7 +126,7 @@ $$
 
 Notice that period describes repetition in time, while wavelength describes repetition in space.
 
-![](assets/figure-03.png){fig-alt="20 and 60 Hz waves traveling at 3000 m/s" width="100%"}
+![](assets/figure-03.png){fig-alt="20 and 60 Hz waves traveling at 3000 m/s"}
 
 Figure 3. Two illustrative sinusoidal seismic waves traveling at the same velocity, 3000 m/s. Increasing frequency from 20 to 60 Hz decreases wavelength from 150 to 50 m. The horizontal axis is distance at one instant, not recording time.
 
@@ -158,13 +160,13 @@ The green dashed curve is the estimated travel time curve of the anomaly reflect
 
 **Case 1. A shallow, small anomaly.** The anomaly has a radius of 20 m and a center depth of 200 m. The source sits 150 m above its top. At 3000 m/s, the round trip takes 0.100 s, so a pulse that peaks at 0.120 s returns near 0.220 s at the central receiver. Follow the green curve outward. Where does the broad 12.5 Hz return blend into the direct wave? Can you still pick out the shorter 50 Hz return there? The attenuation coefficient is 500 m²/s, and receiver noise is zero.
 
-![](assets/wave-shallow-100x.gif){fig-alt="Animated shallow anomaly wavefields and receiver records at 12.5 and 50 Hz" width="100%"}
+![](assets/wave-shallow-100x.gif){fig-alt="Animated shallow anomaly wavefields and receiver records at 12.5 and 50 Hz"}
 
 Figure 3a. The shallow anomaly at 12.5 Hz (left) and 50 Hz (right). In the bottom row, start at the central receiver and follow the green curve to either side. Look for the offsets where you can distinguish two arrivals.
 
 **Case 2: a deep, large anomaly.** The circle is 450 m deep with a 90 m radius; $\eta=3000$ m²/s. The central reflection guide is 0.340 s. Along this longer path, the high-frequency reflected wave loses much more amplitude than the low-frequency reflected wave. The same absolute receiver-noise RMS is added to both frequency records, making their different signal-to-noise ratios visible.
 
-![](assets/wave-deep-current.gif){fig-alt="Animated deep anomaly wavefields and noisy receiver records at 12.5 and 50 Hz" width="100%"}
+![](assets/wave-deep-current.gif){fig-alt="Animated deep anomaly wavefields and noisy receiver records at 12.5 and 50 Hz"}
 
 Figure 3b. The deep anomaly at 12.5 Hz (left) and 50 Hz (right). The top row shows the waves traveling through the model. The bottom row shows what the receivers record with 1% noise added. Both columns use the same display gain. Near the green curve, the low-frequency return is easier to follow.
 
@@ -193,7 +195,7 @@ When you encounter a geophysical example, ask:
 
 On Wednesday we will apply these questions to archaeological targets, glaciers, groundwater, faults, and Earth’s deep interior.
 
-## Check your understanding
+## 8. Check your understanding
 
 1. Why can a geological boundary be invisible to a particular geophysical method?
 2. How does a passive survey obtain energy?
