@@ -278,13 +278,13 @@ Each FFT uses the original one-second record sampled at 200 Hz, with a rectangul
 ![](assets/window-time-frequency.png){height=430}
 
 ::: {.small}
-Figure 6. A 30.25 Hz tone before and after tapering, with both spectra.
+Figure 6. Solid curves show the continuous spectra. Markers show the 500-point FFT at 1 Hz intervals.
 :::
 
 A Hann window reduces sidelobes and broadens the main peak.
 
 ::: {.notes}
-Both spectra use a 4000-point FFT. Divide magnitudes by the window sum to compensate for average attenuation. Off-bin peak amplitude can still be underestimated.
+The first minima span about 2 Hz for the rectangular window and 4 Hz for the Hann window. Divide magnitudes by the window sum to compensate for average attenuation. Off-bin peak amplitude can still be underestimated.
 :::
 
 
@@ -293,7 +293,7 @@ Both spectra use a 4000-point FFT. Divide magnitudes by the window sum to compen
 ![](assets/zero-padding.png){height=430}
 
 ::: {.small}
-Figure 7. The same measured record with zeros appended.
+Figure 7. The dashed line marks the true frequency of 30.25 Hz.
 :::
 
 ::: {.small}

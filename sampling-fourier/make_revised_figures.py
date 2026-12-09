@@ -61,11 +61,18 @@ ax[1].set_xlabel('Time in repeated record (s)');save(fig,'periodic-extension.png
 fs=500.;N=500;t=np.arange(N)/fs;x=np.sin(2*np.pi*30.25*t)
 fig,ax=plt.subplots(1,2,figsize=(11,4),layout='constrained')
 for w,label,color in [(np.ones(N),'Rectangular',colors[0]),(np.hanning(N),'Hann',colors[1])]:
-    f,a=amp(x,fs,w,4000)
+    f,a=amp(x,fs,w)
+    fine=np.linspace(24,37,5201)
+    curve=2*np.abs(np.exp(-2j*np.pi*np.outer(fine,t)) @ (x*w))/w.sum()
+    ax[1].semilogy(fine,curve,color=color)
+    width=1 if label=='Rectangular' else 2
+    h=1.7 if width==1 else 4.8
+    ax[1].annotate('',(30.25-width,h),(30.25+width,h),arrowprops=dict(arrowstyle='<->',color=color))
+    ax[1].text(30.25+width+.12,h,f'≈ {2*width} Hz',color=color,va='center')
     ax[0].plot(t,x*w,label=label,color=color,lw=1)
-    ax[1].semilogy(f,np.maximum(a,1e-6),label=label,color=color)
+    ax[1].plot(f,a,'o' if label=='Rectangular' else '^',mfc='white',label=label,color=color)
 ax[0].set(xlabel='Time (s)',ylabel='Windowed amplitude',title='30.25 Hz sine: original and tapered record')
-ax[1].set(xlim=(20,40),ylim=(1e-4,2),xlabel='Frequency (Hz)',ylabel='One-sided amplitude',title='Hann: lower sidelobes, wider main peak')
+ax[1].set(xlim=(24,37),ylim=(1e-4,8),xlabel='Frequency (Hz)',ylabel='One-sided amplitude',title='Hann: lower sidelobes, wider main peak')
 for a in ax:a.legend()
 save(fig,'window-time-frequency.png')
 
@@ -74,6 +81,8 @@ assert np.allclose(a1,a2[::8])
 fig,ax=plt.subplots(1,2,figsize=(11,3.5),layout='constrained')
 ax[0].plot(np.arange(4000)/fs,np.r_[x,np.zeros(3500)],color=colors[0],lw=.8);ax[0].axvline(1,color=colors[1],ls='--');ax[0].set(xlabel='Time (s)',ylabel='Amplitude',title='1 s of data followed by appended zeros');ax[0].text(3,.6,'Appended zeros ≠ additional measurements')
 ax[1].plot(f2,a2,label='4000-point FFT: 0.125 Hz grid',color=colors[1]);ax[1].plot(f1,a1,'o',label='500-point FFT: 1 Hz grid',color=colors[0]);ax[1].set(xlim=(25,36),xlabel='Frequency (Hz)',ylabel='One-sided amplitude',title='More points along the same broad peak');ax[1].legend(fontsize=9)
+ax[1].axvline(30.25,color='#aa4027',ls='--',label='True frequency (30.25 Hz)')
+ax[1].legend(fontsize=9)
 save(fig,'zero-padding.png')
 
 # Show selected windows, their individual spectra, and stacked spectra.

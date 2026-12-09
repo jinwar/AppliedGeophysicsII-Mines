@@ -237,7 +237,7 @@ The example below uses a 30.25 Hz sine recorded for one second. The left panel s
 
 ![](assets/window-time-frequency.png)
 
-Figure 6. A 30.25 Hz sine and its Hann-tapered version, with their spectra. Both spectra use a 4000-point FFT and window-sum amplitude normalization.
+Figure 6. Markers show the unpadded 500-point FFT at 1 Hz intervals. Solid curves show the continuous spectra of the same one-second records. The width between the first minima around 30.25 Hz increases from about 2 Hz (rectangular) to 4 Hz (Hann).
 
 The taper also reduces the overall amplitude of the record. To account for that reduction, divide FFT magnitudes by the sum of the window values. For a rectangular window, every value is 1 and the sum is $N$. For a Hann window, the sum is approximately $N/2$.
 
@@ -250,16 +250,17 @@ x = np.sin(2*np.pi*30.25*t)
 fig, ax = plt.subplots(1, 2, figsize=(11, 4), layout='constrained')
 for w, name in [(np.ones(N), 'Rectangular'), (np.hanning(N), 'Hann')]:
     y = x*w
-    nfft = 4000          # zero padding gives a smoother frequency grid
-    f = np.fft.rfftfreq(nfft, d=1/fs)
-    a = 2*np.abs(np.fft.rfft(y, n=nfft)) / w.sum()
-    a[0] /= 2
-    a[-1] /= 2           # nfft is even
-    ax[0].plot(t, y, label=name)
-    ax[1].semilogy(f, np.maximum(a, 1e-6), label=name)
+    f = np.fft.rfftfreq(N, d=1/fs)
+    a = 2*np.abs(np.fft.rfft(y)) / w.sum()
+    a[[0, -1]] /= 2
+    fine = np.linspace(24, 37, 5201)
+    curve = 2*np.abs(np.exp(-2j*np.pi*np.outer(fine, t)) @ y) / w.sum()
+    line, = ax[0].plot(t, y, label=name)
+    ax[1].semilogy(fine, curve, color=line.get_color())
+    ax[1].plot(f, a, 'o', color=line.get_color(), label=name)
 
 ax[0].set(xlabel='Time (s)', ylabel='Windowed amplitude')
-ax[1].set(xlim=(20, 40), ylim=(1e-4, 2), xlabel='Frequency (Hz)',
+ax[1].set(xlim=(24, 37), ylim=(1e-4, 2), xlabel='Frequency (Hz)',
           ylabel='One-sided amplitude')
 for panel in ax:
     panel.legend()
@@ -275,7 +276,7 @@ We still measured only one second of the signal. The extra FFT points trace the 
 
 ![](assets/zero-padding.png)
 
-Figure 7. One second of measurements with appended zeros, and the same spectrum evaluated on two frequency grids.
+Figure 7. The dashed line marks the 30.25 Hz tone. The 4000-point FFT samples the peak every 0.125 Hz and agrees with the 500-point FFT at every original 1 Hz bin.
 
 ```py
 # Use x, fs, and N from the one-second example above.
@@ -285,7 +286,9 @@ for nfft in [N, 8*N]:
     a = 2*np.abs(np.fft.rfft(x, n=nfft)) / N
     a[0] /= 2
     a[-1] /= 2           # both FFT lengths are even
-    plt.plot(f, a, '.-', label=f'{nfft}-point FFT')
+    style = 'o' if nfft == N else '.-'
+    plt.plot(f, a, style, label=f'{nfft}-point FFT', zorder=3 if nfft == N else 2)
+plt.axvline(30.25, ls='--', color='tab:orange', label='True frequency (30.25 Hz)')
 plt.xlim(25, 36)
 plt.xlabel('Frequency (Hz)')
 plt.ylabel('One-sided amplitude')
