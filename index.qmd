@@ -2,6 +2,13 @@
 title: "Applied Geophysics II: lecture collection"
 ---
 
+## Week 1 · Seeing beneath the surface
+
+How can we estimate the depth to bedrock from a vibration recorded at the surface? Compare seismic and electromagnetic measurements, then explore resolution and penetration in two animated experiments.
+
+[Read the Week 1 Lecture 1 notes](introduction/notes.qmd){.btn .btn-primary}
+[Present in Google Slides](https://docs.google.com/presentation/d/1ltcR339tE0C2_4-hKEcXyHzvWjm4RTKhv82K_SkZ6Bk/present){.btn .btn-outline-primary}
+
 ## Week 2 · Sampling and Fourier analysis
 
 How do acquisition choices change what we can infer from a recorded signal?

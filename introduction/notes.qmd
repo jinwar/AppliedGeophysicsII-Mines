@@ -1,0 +1,219 @@
+---
+title: "Seeing beneath the surface"
+subtitle: "Week 1 · Lecture 1"
+---
+
+**Week 1, Monday · 50-minute lecture**
+
+Ge Jin, Colorado School of Mines.
+
+How can we estimate the depth to bedrock from a vibration recorded at the surface? To answer that question, we need to connect what an instrument records to the properties of the ground.
+
+## Learning objectives
+
+By the end of this lecture, you should be able to:
+
+- Separate a geological question, an instrument measurement, and a geological interpretation.
+- Identify sources, sensors, and physical-property contrasts in a geophysical investigation.
+- Distinguish active from passive measurements and seismic from electromagnetic methods.
+- Explain frequency, wavelength, and velocity, and discuss why penetration and resolution involve tradeoffs.
+
+## 1. What is beneath our feet?
+
+Imagine that we need to build a structure on an unfamiliar site. We would like to know the thickness of loose sediment, the depth to competent rock, and whether there are cavities or buried utilities. At a groundwater site, we may instead want to locate permeable formations and distinguish fresh from saline water. At a regional scale, we might ask how a fault continues at depth or how thick the crust is.
+
+All these questions concern **Earth structure**, but structure means more than the shape of a boundary. It includes the spatial distribution of materials and physical properties, and sometimes their changes through time.
+
+A borehole provides direct information along a narrow path. An outcrop reveals what is exposed. Geophysical observations help connect those limited observations across a larger volume. Their value is greatest when combined with geological knowledge and independent measurements.
+
+**Opening discussion:** If you could drill only one borehole at a building site, what would you still not know about the surrounding ground?
+
+## 2. A heterogeneous Earth becomes a physical model
+
+Earth is heterogeneous: its properties vary with position. A geological description might distinguish soil, sand, clay, fractured rock, and intact bedrock. A geophysical calculation needs properties such as density, elastic wave speed, electrical conductivity, or dielectric permittivity.
+
+Imagine crossing a rock boundary in Figure 1. A seismic wave may change speed as it crosses, while an electrical survey may find that both rocks conduct current equally well. Which boundary stands out depends on which property the survey measures.
+
+![](assets/figure01-revised.png){fig-alt="Model geology, P-wave velocity and electrical conductivity for three dipping layers" width="100%"}
+
+Figure 1. Three dipping units across a 1000 m wide, 600 m deep section, represented by geology, P-wave velocity, and electrical conductivity. Sandstone: 3000 m/s and 2 mS/m (500 Ω·m); shale: 3100 m/s and 10 mS/m (100 Ω·m); porous limestone: 5000 m/s and 10 mS/m (100 Ω·m). These are plausible teaching values within published material ranges, not measurements from a particular site.
+
+In Figure 1, sandstone and shale have nearly equal P-wave velocities but a fivefold conductivity contrast. The shale–limestone boundary has a strong velocity contrast but no conductivity contrast in this model. Thus, different methods emphasize different boundaries. Similar velocity alone does not guarantee a weak reflection: acoustic impedance is density times velocity, so density must also be considered. The thin black lines mark known model boundaries. 
+
+A geophysical method does not read a geological label. It responds to physical properties.
+
+Published property ranges overlap across rock types. In this example, sandstone has a resistivity of 500 Ω·m. Taking its reciprocal gives a conductivity of 0.002 S/m, or 2 mS/m. 
+
+Sources: [EPA, Table 3, p. 119](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1007SIO.TXT); [USGS Open-File Report 98-334, Table 1](https://pubs.usgs.gov/of/1998/0334/report.pdf); [EPA electrical-property ranges](https://www.epa.gov/environmental-geophysics/electrical-methods).
+
+## 3. The analogy with vision
+
+To see an object, light must reach it, interact with it, and reach our eyes. The recorded light depends on the illumination, the object, the path, and the sensor. A dark appearance might result from a dark surface, weak illumination, or a shadow.
+
+The same reasoning helps us understand an active geophysical survey. We introduce energy, the subsurface modifies the resulting field or wave, and sensors record a response.
+
+![](assets/figure02-revised.png){fig-alt="Reflected sunlight at a tree and a seismic reflection at a buried boundary" width="100%"}
+
+Figure 2. Sunlight illuminates a tree and reflected light reaches the eye; below, a controlled seismic source sends energy toward a subsurface boundary and receivers record returning energy. Arrows illustrate the source–object–sensor relationship; the seismic paths are schematic, not ray-tracing results. Instrument response, noise, and the surrounding medium also affect both observations.
+
+In a seismic survey, the source may be a hammer, vibrator, or other controlled disturbance. The receivers record ground motion. In a radar survey, an antenna transmits an electromagnetic pulse and a receiving antenna records the returning signal.
+
+Unlike ordinary vision, geophysical imaging commonly combines weak signals from many locations and uses a mathematical model to infer what lies between the source and receiver. A colored subsurface section is usually a processed image or estimated property model, not a photograph.
+
+### What is measured, and what is inferred?
+
+| Geological question | Instrument observation | Possible inferred quantity |
+| --- | --- | --- |
+| How deep is bedrock? | Arrival times of seismic energy | A velocity model and boundary depth |
+| How thick is a glacier? | Radar echoes as a function of time | Ice thickness, using a radar velocity model |
+| Where is a conductive subsurface zone? | Electric or magnetic field responses | A conductivity/resistivity distribution |
+| Where did an earthquake occur? | Arrival times at multiple stations | Source location and origin time |
+
+The last column requires assumptions. For example, converting a travel time to a depth requires information about velocity and the path traveled.
+
+## 4. Active and passive measurements
+
+In an **active** survey, we control a source and generally know when and where it operates. This control helps us relate a recorded response to the input. Examples include hammer seismic surveys, ground-penetrating radar, and controlled-source electromagnetic surveys.
+
+In a **passive** survey, we record energy that already exists. Examples include earthquake recordings and magnetotelluric measurements of naturally varying electromagnetic fields. Passive observations can sample large volumes or operate for long periods, but source distribution, timing, and strength are less directly controlled.
+
+Passive does not mean that there is no source. It means the survey does not generate the source.
+
+![](assets/figure02a-active-passive.png){fig-alt="A controlled seismic source and an earthquake recorded by surface receivers" width="100%"}
+
+Figure 2a. Active and passive seismic observations. A vibroseis truck generates a controlled vibration through a baseplate coupled to the ground (left); receivers listen to an earthquake on a fault (right). Curves indicate outward propagation schematically. Both surveys need sources and receivers, but only the active survey controls its source.
+
+**Check your understanding:** A receiver records vibrations produced by nearby traffic. Is this an active or passive observation from the investigator’s perspective? What additional information would help interpret the recording?
+
+<details>
+<summary>Suggested answer</summary>
+
+It is passive if the investigator is simply recording existing traffic. Source location, timing, vehicle characteristics, and repeated observations would help separate source effects from subsurface effects. If the investigator deliberately operates a vehicle as a controlled source, the classification changes.
+
+</details>
+
+## 5. Seismic and electromagnetic methods
+
+This course concentrates on two major families. Other methods, including gravity and magnetics, also provide important information about Earth and were covered in Applied Geophysics I.
+
+**Seismic methods** use mechanical disturbances. Motion and stress are transmitted through material, and the observations depend on elastic properties, density, attenuation, and geometry. We will study reflected waves, refracted waves, surface waves, and earthquake observations.
+
+**Electromagnetic methods** use electric and magnetic fields. Ground-penetrating radar sends a pulse into the ground and records echoes from boundaries. In many other electromagnetic surveys, changing fields induce electrical currents in the ground. How those currents spread and decay tells us about the ground’s conductivity.
+
+| Method family | Examples | Physical information emphasized |
+| --- | --- | --- |
+| Seismic | Reflection, refraction, surface waves | Elastic velocities, impedance contrasts, attenuation |
+| Propagating EM | Ground-penetrating radar (GPR) | Permittivity contrasts and losses; radar travel time |
+| Inductive/diffusive EM | TDEM, FDEM, magnetotellurics (MT) | Electrical conductivity/resistivity structure |
+
+A physical property is not unique to one geological material. For instance, a conductive zone could involve saline pore water, clay, or other conductive constituents. Geological interpretation requires context.
+
+## 6. Frequency, wavelength, and propagation velocity
+
+For a repeating wave, **frequency** is the number of oscillations per second, measured in hertz (Hz). The **period** is the time for one oscillation:
+
+$$
+T=\frac{1}{f}.
+$$
+
+The **wavelength** is the distance between corresponding points in successive cycles at one instant. If the wave propagates with phase velocity $v$, it advances one wavelength during one period:
+
+$$
+\lambda=vT=\frac{v}{f}.
+$$
+
+Notice that period describes repetition in time, while wavelength describes repetition in space.
+
+![](assets/figure-03.png){fig-alt="20 and 60 Hz waves traveling at 3000 m/s" width="100%"}
+
+Figure 3. Two illustrative sinusoidal seismic waves traveling at the same velocity, 3000 m/s. Increasing frequency from 20 to 60 Hz decreases wavelength from 150 to 50 m. The horizontal axis is distance at one instant, not recording time.
+
+**Worked example.** With $v=3000$ m/s and $f=20$ Hz,
+
+$$
+\lambda=\frac{3000\ \mathrm{m/s}}{20\ \mathrm{s^{-1}}}=150\ \mathrm{m}.
+$$
+
+At 60 Hz, the wavelength is 50 m. A higher frequency does not automatically mean a higher velocity. In this example, velocity is held fixed. In a dispersive medium, velocity itself can vary with frequency; we will return to this for surface waves.
+
+### Penetration and resolution
+
+**Resolution** is the ability to distinguish nearby features. For example, the echoes from the top and bottom of a thin layer can overlap and appear as a single arrival. A shorter pulse can help separate the two echoes if both are strong enough to record.
+
+**Penetration** describes how deep a survey can recover a useful signal. As waves travel through rock, higher frequencies often lose amplitude more rapidly. A high-frequency pulse may reveal detail near the surface, while a lower-frequency pulse may give a clearer return from depth.
+
+For diffusive EM measurements, depth sensitivity depends on conductivity, frequency or elapsed time, source geometry, and noise. The simple picture of timing an echo is generally inappropriate.
+
+**Prediction:** If two radar antennas have different center frequencies, which would you investigate first for a small shallow object? What might make that choice fail? A reasonable answer identifies both desired detail and possible attenuation or poor property contrast.
+
+### An animated experiment: wavelength, attenuation, and a buried anomaly
+
+A homogeneous background with P-wave velocity 3000 m/s contains a circular region with velocity 3600 m/s. A point source at horizontal position 500 m and 41 receivers lie at 30 m depth. Each case compares 240 m and 60 m source wavelengths: dominant frequencies of 12.5 Hz and 50 Hz. Both Ricker pulses peak at 0.120 s and have equal time-integrated squared source amplitude.
+
+As the pulse spreads outward, its amplitude decreases. The model also includes attenuation, which weakens the 50 Hz pulse more rapidly than the 12.5 Hz pulse. In the app, you can turn attenuation off to see how much of the difference it explains.
+
+**Read the display:** the top row shows the full pressure wavefield; the bottom row shows the full receiver records, including the direct first arrival and all returning energy. The dashed circle marks the anomaly, and the yellow line marks animation time. Each row uses a fixed color scale shared by the two frequency columns. Strong direct arrivals can clip at the selected gain.
+
+The green dashed curve is the estimated travel time curve of the anomaly reflection. 
+
+**Case 1. A shallow, small anomaly.** The anomaly has a radius of 20 m and a center depth of 200 m. The source sits 150 m above its top. At 3000 m/s, the round trip takes 0.100 s, so a pulse that peaks at 0.120 s returns near 0.220 s at the central receiver. Follow the green curve outward. Where does the broad 12.5 Hz return blend into the direct wave? Can you still pick out the shorter 50 Hz return there? The attenuation coefficient is 500 m²/s, and receiver noise is zero.
+
+![](assets/wave-shallow-100x.gif){fig-alt="Animated shallow anomaly wavefields and receiver records at 12.5 and 50 Hz" width="100%"}
+
+Figure 3a. The shallow anomaly at 12.5 Hz (left) and 50 Hz (right). In the bottom row, start at the central receiver and follow the green curve to either side. Look for the offsets where you can distinguish two arrivals.
+
+**Case 2: a deep, large anomaly.** The circle is 450 m deep with a 90 m radius; $\eta=3000$ m²/s. The central reflection guide is 0.340 s. Along this longer path, the high-frequency reflected wave loses much more amplitude than the low-frequency reflected wave. The same absolute receiver-noise RMS is added to both frequency records, making their different signal-to-noise ratios visible.
+
+![](assets/wave-deep-current.gif){fig-alt="Animated deep anomaly wavefields and noisy receiver records at 12.5 and 50 Hz" width="100%"}
+
+Figure 3b. The deep anomaly at 12.5 Hz (left) and 50 Hz (right). The top row shows the waves traveling through the model. The bottom row shows what the receivers record with 1% noise added. Both columns use the same display gain. Near the green curve, the low-frequency return is easier to follow.
+
+In these simulations we know the anomaly’s shape because we chose it. In a field survey, picking a return is a first step. Its arrival time can help us estimate depth if we know the wave speed, but a single arrival leaves the target’s shape uncertain.
+
+When reading the records, focus on the direct pulse and the first return from the anomaly. Some faint, late arrivals come from the edges of the numerical model.
+
+### Interactive laboratory
+
+[Open the wavelength, attenuation, and resolution app](https://jinwar.github.io/AppliedGeophysics_demos/acoustic_browser.html)
+
+1. Select **Shallow, small anomaly** and click **Run simulation**. Play or scrub the animation. Near the central receivers, compare the separation between the direct and reflected pulses at 12.5 Hz and 50 Hz.
+2. Select **Deep, large anomaly** and run again. Set receiver noise to zero, then increase it to 1% or higher. Which reflected return remains recognizable?
+3. Keep the deep geometry and set attenuation to zero. Rerun to distinguish attenuation from geometrical spreading and the target’s frequency-dependent response.
+4. Change radius and depth separately. Explain the changes in arrival time, overlap, and visibility. A weak or hidden return does not prove that an anomaly is absent.
+
+## 7. A framework to carry through the course
+
+When you encounter a geophysical example, ask:
+
+1. What geological question are we trying to answer?
+2. What is the source, and what does the sensor actually record?
+3. Which physical properties affect that response?
+4. What assumptions turn the measurements into a subsurface interpretation?
+5. What additional observation could test that interpretation?
+
+On Wednesday we will apply these questions to archaeological targets, glaciers, groundwater, faults, and Earth’s deep interior.
+
+## Check your understanding
+
+1. Why can a geological boundary be invisible to a particular geophysical method?
+2. How does a passive survey obtain energy?
+3. A seismic wave has velocity 2000 m/s and frequency 40 Hz. What is its wavelength?
+4. Why is “a conductive anomaly means groundwater” an incomplete interpretation?
+5. What is missing from the claim “the echo arrives later, so the boundary must be deeper”?
+
+<details>
+<summary>Suggested answers</summary>
+
+1. The relevant property contrast may be weak, the feature too small to resolve, or the signal obscured by attenuation, geometry, or noise.
+2. It uses existing sources, such as earthquakes, ambient vibrations, or naturally varying electromagnetic fields.
+3. 50 m.
+4. Conductivity also depends on fluid salinity, clay, connected porosity, and other constituents. Water quality and productivity require additional evidence.
+5. The travel path and velocity must be considered. A slower medium can also delay the arrival.
+
+</details>
+
+## Sources and figure provenance
+
+- Course framing: [Ge Jin, N1.0 Introduction, 2026 course presentation](https://drive.google.com/file/d/1kBGvDDj1Q946OeDrUud0rTRDz3St9--L/view).
+- Method background: [US EPA, Time-Domain Electromagnetic Methods](https://www.epa.gov/environmental-geophysics/electromagnetic-methods-time-domain).
+- Figures 1–3, including Figure 2a, are original instructional schematics or synthetic examples. Figures 3a–3b are numerical acoustic simulations, not field observations. Figure 1 property sources are linked below the figure discussion.

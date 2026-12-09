@@ -6,6 +6,11 @@ Spring 2027 lecture notes are authored in Quarto. Presentations are maintained i
 The separate [AppliedGeophysics_demos](https://github.com/jinwar/AppliedGeophysics_demos)
 repository owns the Panel apps. This site embeds its published browser applications.
 
+## Week 1 · Seeing beneath the surface
+
+- [Lecture 1 notes](introduction/notes.qmd)
+- [Lecture 1 presentation in Google Slides](https://docs.google.com/presentation/d/1ltcR339tE0C2_4-hKEcXyHzvWjm4RTKhv82K_SkZ6Bk/present)
+
 ## Week 2 · Sampling and Fourier analysis
 
 - `sampling-fourier/notes.qmd`: lecture notes, worked examples, exercises, answers, and essential Python snippets.
