@@ -1,5 +1,5 @@
 ---
-title: "Sampling and Fourier analysis"
+title: "Week 2 · Sampling and Fourier analysis"
 subtitle: "What a recorded signal can tell us"
 author: "Drafted by AI; edited and modified by Ge Jin"
 institute: "Colorado School of Mines"
@@ -9,7 +9,7 @@ include-after-body:
 
 AI model for this revision: OpenAI GPT-6 (Codex). The exact model version used for the original draft was not recorded.
 
-[Present this lecture](slides.qmd) · [Lecture collection](../index.qmd)
+[Present in Google Slides](https://docs.google.com/presentation/d/1UL58TUpukVi76TyEnU4uh_rxnyF089eewWdMRLCjWpk/present) · [Lecture collection](../index.qmd)
 
 ## Learning objectives
 

@@ -2,15 +2,15 @@
 
 **[Open the course website on GitHub Pages](https://jinwar.github.io/AppliedGeophysicsII-Mines/)**
 
-Lecture notes and interactive presentations for Spring 2027, authored in Quarto.
+Spring 2027 lecture notes are authored in Quarto. Presentations are maintained in Google Slides.
 The separate [AppliedGeophysics_demos](https://github.com/jinwar/AppliedGeophysics_demos)
 repository owns the Panel apps. This site embeds its published browser applications.
 
-## Pilot: sampling and Fourier analysis
+## Week 2 · Sampling and Fourier analysis
 
 - `sampling-fourier/notes.qmd`: lecture notes, worked examples, exercises, answers, and essential Python snippets.
-- `sampling-fourier/slides.qmd`: Reveal.js presentation with instructor notes (press **S**), overview (**O**), and interactive experiments.
-- `_sampling.html` and `_fourier.html`: reusable experiment embeds for notes and slides.
+- [Week 2 presentation in Google Slides](https://docs.google.com/presentation/d/1UL58TUpukVi76TyEnU4uh_rxnyF089eewWdMRLCjWpk/present)
+- `_sampling.html` and `_fourier.html`: reusable experiment embeds for the lecture notes.
 - `sampling-fourier/assets/`: reproducible scientific figures, also available when an app is not loaded.
 - `sampling-fourier/make_figures.py`: regenerate the original figures.
 - `sampling-fourier/make_revised_figures.py`: regenerate the revised teaching figures with NumPy, SciPy, and matplotlib.
@@ -28,7 +28,7 @@ python3 scripts/check_site.py
 quarto preview --port 4200
 ```
 
-The build produces `_site/`. Serve that directory over HTTP rather than opening files directly. The live apps and MathJax may require network access. The ordinary notes, figures, and slide navigation are static.
+The build produces `_site/`. Serve that directory over HTTP rather than opening files directly. The live apps and MathJax may require network access. The ordinary notes, figures, and navigation are static.
 
 ## GitHub Pages
 
@@ -46,8 +46,8 @@ Print/PDF views show reference figures and app links in place of live controls. 
 
 ## Content maintenance
 
-Notes and slides have separate prose and share experiment embeds and figures. Verify the actual app implementation before describing a control: the current Fourier app applies the selected window to both the whole-record FFT and the STFT. STFT length/overlap affect only the spectrogram.
+Update the Google Slides presentation directly when changing presentation content. Verify the actual app implementation before describing a control: the current Fourier app applies the selected window to both the whole-record FFT and the STFT. STFT length/overlap affect only the spectrogram.
 
-The pilot adapts the content of the 2026 N3.1 Sampling Theory lecture. Reference implementations and official NumPy/SciPy documentation are linked in the notes. Future lectures should follow the same folder structure.
+The Week 2 lecture adapts the content of the 2026 N3.1 Sampling Theory lecture. Reference implementations and official NumPy/SciPy documentation are linked in the notes. Future lectures should follow the same folder structure.
 
-The December 8, 2026 revision synchronizes the approved Notion lecture notes and the 28-slide presentation. Captions are separate numbered paragraphs below each figure. Edit the Notion notes first, then request a repository sync. Figure source scripts write into `sampling-fourier/assets/`.
+Captions are separate numbered paragraphs below each figure. Edit the Notion notes first, then request a repository sync. Figure source scripts write into `sampling-fourier/assets/`.

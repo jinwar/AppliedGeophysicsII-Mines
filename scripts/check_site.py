@@ -18,12 +18,15 @@ class Check(HTMLParser):
             if not value or url.scheme or url.netloc or value.startswith('#'): continue
             target=(ROOT/url.path.lstrip('/')) if url.path.startswith('/') else self.path.parent/unquote(url.path)
             if url.path and not target.exists(): errors.append(f'{self.path.relative_to(ROOT)}: {value}')
-for name in ('index.html','sampling-fourier/notes.html','sampling-fourier/slides.html'):
+for name in ('index.html','sampling-fourier/notes.html'):
     path=ROOT/name
     assert path.exists(),name
     checker=Check(path);checker.feed(path.read_text())
     if name!='index.html':
         assert checker.experiments==2,(name,checker.experiments)
         assert checker.frames==0,'Apps must load only on explicit click'
+assert 'http-equiv="refresh"' in (ROOT/'sampling-fourier/slides.html').read_text(), 'Old slide links should redirect'
+for name in ('index.html','sampling-fourier/notes.html'):
+    assert 'https://docs.google.com/presentation/d/1UL58TUpukVi76TyEnU4uh_rxnyF089eewWdMRLCjWpk/present' in (ROOT/name).read_text(), f'Missing Week 2 Google Slides link in {name}'
 assert not errors,'Broken links: '+str(errors)
 print('Rendered links, assets, and lazy experiment mounts passed.')

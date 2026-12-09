@@ -2,15 +2,15 @@
 title: "Applied Geophysics II: lecture collection"
 ---
 
-## Pilot: sampling and Fourier analysis
+## Week 2 · Sampling and Fourier analysis
 
 How do acquisition choices change what we can infer from a recorded signal?
 
-[Read the lecture notes](sampling-fourier/notes.qmd){.btn .btn-primary}
-[Present the lecture](sampling-fourier/slides.qmd){.btn .btn-outline-primary}
+[Read the Week 2 lecture notes](sampling-fourier/notes.qmd){.btn .btn-primary}
+[Present in Google Slides](https://docs.google.com/presentation/d/1UL58TUpukVi76TyEnU4uh_rxnyF089eewWdMRLCjWpk/present){.btn .btn-outline-primary}
 
-This pilot combines worked examples with live sampling and sound laboratories. The notes include short Python examples, exercises, and expandable answers. The slides include prediction questions and instructor cues.
+Explore sampling, spectral leakage, and time–frequency analysis through worked examples, short Python exercises, and two interactive laboratories.
 
-**Suggested duration:** 60–75 minutes, or two shorter sessions with independent exploration between them.
+**Suggested duration:** 60–75 minutes, or two shorter sessions.
 
 [Open all interactive laboratories](https://jinwar.github.io/AppliedGeophysics_demos/)

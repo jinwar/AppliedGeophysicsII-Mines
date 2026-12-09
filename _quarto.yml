@@ -3,7 +3,7 @@ project:
   output-dir: _site
   resources:
     - shared/experiments.js
-    - sampling-fourier/previews/*.jpg
+    - sampling-fourier/slides.html
 website:
   title: Applied Geophysics II
   navbar:
@@ -11,9 +11,9 @@ website:
       - href: index.qmd
         text: Lectures
       - href: sampling-fourier/notes.qmd
-        text: Pilot notes
-      - href: sampling-fourier/slides.qmd
-        text: Pilot slides
+        text: Week 2 notes
+      - href: https://docs.google.com/presentation/d/1UL58TUpukVi76TyEnU4uh_rxnyF089eewWdMRLCjWpk/present
+        text: Week 2 Google Slides
 format:
   html:
     theme: cosmo

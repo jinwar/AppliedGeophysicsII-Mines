@@ -1,4 +1,4 @@
-name: Publish lecture notes and presentations
+name: Publish lecture notes
 on:
   push:
     branches: [main]
