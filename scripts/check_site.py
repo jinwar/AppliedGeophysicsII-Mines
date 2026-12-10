@@ -1,4 +1,6 @@
 """Validate rendered local links/assets and lazy experiment mounts."""
+import re
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
@@ -18,6 +20,12 @@ class Check(HTMLParser):
             if not value or url.scheme or url.netloc or value.startswith('#'): continue
             target=(ROOT/url.path.lstrip('/')) if url.path.startswith('/') else self.path.parent/unquote(url.path)
             if url.path and not target.exists(): errors.append(f'{self.path.relative_to(ROOT)}: {value}')
+# Notion is the private editing workspace. Its links must stay off student pages.
+notion_link = re.compile(r"(?:\b(?:https?:)?//(?:[a-z0-9-]+\.)*notion\.(?:so|site|com)\b|\bnotion(?:-file-block)?://)", re.I)
+for page in ROOT.rglob("*.html"):
+    if notion_link.search(unescape(page.read_text())):
+        errors.append(f"{page.relative_to(ROOT)} contains a Notion workspace link")
+
 for name in ('index.html','sampling-fourier/notes.html'):
     path=ROOT/name
     assert path.exists(),name
