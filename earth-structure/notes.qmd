@@ -26,16 +26,7 @@ The previous lecture introduced the relationship between the source, the subsurf
 
 A useful interpretation has several layers: an instrument records a response; processing helps reveal patterns; a physical model explains those patterns; and geological reasoning relates the model to materials and structures. Each step introduces choices and assumptions.
 
-```{mermaid}
-flowchart TD
- subgraph S["Each step introduces choices and assumptions"]
- A["An instrument records a response"] --> B["Processing helps reveal patterns"]
- B --> C["A physical model explains those patterns"]
- C --> D["Geological reasoning relates the model to materials and structures"]
- end
-```
-
-Figure 3c. From a recorded response to a geological interpretation.
+![Figure 3c. From a recorded response to a geological interpretation.](assets/interpretation.svg){width=500 fig-align="center" fig-alt="Four steps connect the instrument response, patterns in the processed data, a physical model, and a geological interpretation. Each step introduces choices and assumptions."}
 
 For every example below, identify **the question, the measurement, the interpretation, and the remaining uncertainty**.
 
@@ -105,9 +96,10 @@ Seawater conducts electricity much more readily than fresh water. Along the nort
 
 In the coastal groundwater animation, follow a colored layer as the view rotates. How much of its shape could you recover from a single vertical well?
 
-![Coastal survey resistivity model](assets/coastal-survey.jpg)
-
-Figure 5b. A still from the coastal groundwater animation. [View the animation in the lecture notes](https://app.notion.com/p/430b575b2b768103a88ace2ea91d3368#431b575b2b768008a402ec80d943d530).
+<figure>
+<iframe src="https://www.youtube-nocookie.com/embed/xcqRhKbFW7Q?start=265" title="Airborne Geophysical Method Maps Fresh Water and Salt Water Along the Monterey Coast" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0"></iframe>
+<figcaption>Figure 5b. Airborne electromagnetic survey of the Monterey coast. The video starts at 4:25, where the rotating view shows how the mapped layers extend inland. <a href="https://www.youtube.com/watch?v=xcqRhKbFW7Q&amp;t=265s">Watch on YouTube from 4:25</a>.</figcaption>
+</figure>
 
 ## 4. Controlled-source seismic surveys
 
