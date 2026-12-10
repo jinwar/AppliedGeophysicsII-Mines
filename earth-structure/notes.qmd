@@ -1,0 +1,248 @@
+---
+title: "Week 1 · What geophysics reveals about Earth"
+subtitle: "Lecture 2 · From shallow targets to the deep Earth"
+author: "Drafted by AI; edited and modified by Ge Jin"
+institute: "Colorado School of Mines"
+---
+
+[Present in Google Slides](https://docs.google.com/presentation/d/1pq-aJsQMK6wqnvxlCu0pNKBd29alVTWBSMXalU8Ogas/present) · [Lecture collection](../index.qmd)
+
+**50-minute lecture**
+
+How can we follow a buried glacier bed, map saltwater beneath a coastline, or recognize a liquid layer deep inside Earth? Each example begins with a signal we can measure at the surface.
+
+## Learning objectives
+
+By the end of this lecture, you should be able to:
+
+- Distinguish active surveys from passive surveys.
+- Distinguish data, a physical-property model, and geological interpretation in a case study.
+- Use radar travel time and wave speed to estimate depth.
+- Propose complementary observations to reduce uncertainty.
+
+## 1. From a response to a geological interpretation
+
+The previous lecture introduced the relationship between the source, the subsurface, and the sensor. Today we use it to read geophysical examples.
+
+A useful interpretation has several layers: an instrument records a response; processing helps reveal patterns; a physical model explains those patterns; and geological reasoning relates the model to materials and structures. Each step introduces choices and assumptions.
+
+```{mermaid}
+flowchart TD
+ subgraph S["Each step introduces choices and assumptions"]
+ A["An instrument records a response"] --> B["Processing helps reveal patterns"]
+ B --> C["A physical model explains those patterns"]
+ C --> D["Geological reasoning relates the model to materials and structures"]
+ end
+```
+
+Figure 3c. From a recorded response to a geological interpretation.
+
+For every example below, identify **the question, the measurement, the interpretation, and the remaining uncertainty**.
+
+## 2. Ground-penetrating radar: shallow structures and ice
+
+Ground-penetrating radar (GPR) transmits short electromagnetic pulses and records returning energy. Contrasts in electromagnetic properties can produce reflections and scattering. The measured vertical coordinate of a radar record is initially time. A depth axis requires an assumed or estimated radar velocity.
+
+For a horizontal reflector below a uniform medium, with transmitter and receiver effectively colocated, the pulse travels down and back up:
+
+$$
+t=\frac{2z}{v}, \qquad z=\frac{vt}{2}.
+$$
+
+Here $t$ is the two-way travel time, $z$ is depth, and $v$ is propagation velocity. The factor of two accounts for the return journey. Finite source–receiver offsets, dipping boundaries, and variable velocity require a more complete calculation.
+
+![](assets/week1-figure04.png)
+
+Figure 4. An illustrative radar reflection and idealized trace. At effectively zero offset, a two-way time of 80 ns corresponds to 4 m if velocity is 0.10 m/ns. The source and receiver are drawn slightly apart for visibility; the numerical example uses the zero-offset approximation.
+
+### A buried wall at El-Maghtas
+
+At the El-Maghtas site in Jordan, Abueladas and Akawwi (2020) used GPR to investigate buried archaeological features. Their radargrams contain anomalies interpreted in relation to walls, channels, and a pottery pipe. This is a useful example of linking a geophysical response to archaeological context.
+
+![](assets/el-maghtas.png)
+
+Figure 5. Field radargram from the El-Maghtas study: the highlighted anomaly was interpreted as a possible buried wall. Reproduced unchanged from Figure 3 of Abueladas and Akawwi (2020), [doi:10.5194/gi-9-491-2020](https://doi.org/10.5194/gi-9-491-2020), CC BY 4.0. The displayed depth scale depends on the study’s velocity conversion.
+
+**Read the image critically:** The instrument did not record “wall.” It recorded radar responses. The interpretation uses anomaly geometry, a velocity estimate, and the surrounding archaeological information.
+
+### Glacier thickness
+
+Radar can also investigate ice thickness and internal layering where propagation losses permit. An echo interpreted as the ice–bed boundary provides a travel time. Converting it to thickness requires an appropriate velocity model and correct identification of the bed echo.
+
+For a simplified example with $v=0.168$ m/ns and $t=2000$ ns,
+
+$$
+z=\frac{0.168\times2000}{2}=168\ \mathrm{m}.
+$$
+
+On Iran’s Haft-Khan glacier, researchers collected radar traces along a line across the ice. Follow the green bed reflection from left to right in the field profile. It rises toward the surface, showing where the ice thins. The arrows mark the thickness between the interpreted top and base of the ice. [Karimi et al., Haft-Khan glacier study](https://doi.org/10.1007/s12517-014-1578-5).
+
+**Discussion:** If the assumed radar velocity is too high, will the estimated glacial thickness be too large or too small?
+
+![](assets/haft-khan.png)
+
+Figure 5a. Radar profile across the Haft-Khan glacier. The green line follows the interpreted glacier bed.
+
+## 3. Inductive electromagnetic methods: groundwater and conductivity
+
+In time-domain electromagnetic (TDEM) and frequency-domain electromagnetic (FDEM) surveys, a transmitter creates a changing magnetic field that induces electrical currents in the ground. A receiver measures the magnetic response of those currents. Its timing or frequency dependence gives us information about subsurface conductivity.
+
+In TDEM, changing transmitter current induces subsurface currents. After transmitter shutoff, a receiver measures the decaying response. Different conductivity structures produce different decay behavior. Later measurements can carry sensitivity to deeper structure, but time does not map uniquely to depth. Source geometry, conductivity, noise, and the model all matter. [Method background: US EPA](https://www.epa.gov/environmental-geophysics/electromagnetic-methods-time-domain).
+
+FDEM instead observes responses to oscillating fields at selected frequencies. Frequency, coil geometry, and the subsurface properties jointly control sensitivity.
+
+For groundwater investigations, the aim may be to distinguish a resistive unit from a conductive one, investigate saline-water intrusion, or constrain the geometry of sedimentary units. **Conductivity is not a direct measure of groundwater yield.** A conductive zone may be clay-rich, saline, or otherwise conductive. A productive freshwater aquifer need not be the most conductive feature.
+
+| Interpretation question | Additional evidence that helps |
+| --- | --- |
+| Is this conductor clay or saline water? | Borehole geology and water chemistry |
+| Is this unit a productive aquifer? | Pumping tests and hydraulic information |
+| Does the boundary continue between wells? | Spatially distributed geophysics tied to well observations |
+
+### Mapping seawater intrusion in Monterey Bay, California
+
+Seawater conducts electricity much more readily than fresh water. Along the northern shore of Monterey Bay, Goebel and colleagues flew an electromagnetic survey over 320 line-kilometers offshore. They used the measured responses to estimate resistivity beneath the seafloor. Well records helped them distinguish sediment containing saline water from clay, which can also have low resistivity. The resulting sections let them trace the freshwater–saltwater boundary between well locations. [Goebel et al. (2019)](https://doi.org/10.1016/j.ejrh.2019.100602).
+
+In the coastal groundwater animation, follow a colored layer as the view rotates. How much of its shape could you recover from a single vertical well?
+
+![Coastal survey resistivity model](assets/coastal-survey.jpg)
+
+Figure 5b. A still from the coastal groundwater animation. [View the animation in the lecture notes](https://app.notion.com/p/430b575b2b768103a88ace2ea91d3368#431b575b2b768008a402ec80d943d530).
+
+## 4. Controlled-source seismic surveys
+
+A hammer striking a plate or a vibrating truck sends seismic waves through and along the ground. Receivers record motion as a function of time. Different parts of the wavefield emphasize different aspects of the subsurface.
+
+![](assets/week1-figure05.png)
+
+Figure 6. Conceptual paths for reflection, critically refracted energy, and surface waves. The refraction example assumes a faster lower layer, with velocities 1500 and 3000 m/s. The surface-wave panel illustrates motion extending below the surface, not a calculated displacement field. These are instructional schematics rather than survey data.
+
+### Reflection
+
+Reflections arise where material properties change. In a simple acoustic setting, the normal-incidence reflection depends on a contrast in impedance, the product of density and P-wave velocity. Reflection surveys can constrain layering, faults, and other structure, but converting reflection time to depth requires a velocity model.
+
+A bright reflection is not automatically a particular rock or fluid. Acquisition, wave interference, processing, and several possible property contrasts can affect amplitude.
+
+![](assets/flat-spot.jpeg)
+
+**Figure 6a. A flat spot in a reflection profile.** Trace the arched reflections above the arrow, then follow the nearly horizontal reflection at its tip. A fluid contact can cut across tilted beds and produce this geometry. A well through the feature could test which fluids occupy the reservoir. [Flat spot in reflection seismology](https://en.wikipedia.org/wiki/Flat_spot_%28reflection_seismology%29).
+
+### Refraction
+
+Refraction surveys often use first-arrival times to constrain velocity structure and boundary depths. In the simple two-layer example above, critically refracted energy travels along the faster lower layer and returns energy toward the surface. Beyond some distance, this path can arrive before the direct wave traveling through the slower upper layer.
+
+Refraction can be useful for weathering thickness and depth to faster bedrock. Simple first-arrival methods can struggle with hidden layers or low-velocity layers beneath faster material.
+
+![](assets/refraction.png)
+
+**Figure 6b. From first arrivals to a velocity section in Shenzhen, China.** Each point in panel (a) marks the time the first seismic energy reached a receiver. The researchers traced paths through a velocity model and adjusted the speeds to fit those times. Compare the ray density in (b) with the final speeds in (d). Below the dashed line, no modeled rays crossed the ground, so the colors there come from interpolation. [Shenzhen field study (2025), Fig. 6, CC BY 4.0](https://doi.org/10.5194/se-16-761-2025).
+
+### Surface waves
+
+Surface-wave motion extends beneath the ground surface. In layered media, different wavelengths sample different depth ranges and can propagate at different speeds. Measuring this dispersion helps constrain a shear-wave velocity model.
+
+Longer wavelengths generally sample deeper structure, but there is no universal rule assigning a single wavelength to a single depth. The inversion combines information across wavelengths.
+
+![](assets/dispersion.png)
+
+**Figure 6c. Reading surface-wave dispersion.** A hammer and a line of geophones provide the records in (a). In (b), follow the fundamental-mode curve from low to high frequency and read its speed on the vertical axis. The variation in speed helps estimate how shear-wave velocity changes with depth in (c). [Darvasi and Agnon (2019), Fig. 5, CC BY 4.0](https://doi.org/10.5194/se-10-379-2019).
+
+**Check your understanding:** Why could one survey record reflections, refractions, and surface waves even if the investigator intended to use only one of them?
+
+<details>
+<summary>Suggested answer</summary>
+
+The physical source excites a wavefield containing multiple types of energy. Survey design and processing determine which arrivals are emphasized, but they do not prevent all other wave types from being generated.
+
+</details>
+
+## 5. From the upper crust to the whole Earth
+
+Many controlled-source surveys in exploration and engineering target the upper 10 km. That is about 0.16% of the distance from the surface to Earth’s center. Look for that interval on the whole-Earth section, then find it in the enlarged view.
+
+![](assets/earth-depth-zoom.png)
+
+**Figure 7. How much of Earth is 10 km?** The left panel shows Earth to scale. The right panel enlarges the upper 50 km, with the top 10 km shaded dark teal. The crust in this continental example is 35 km thick.
+
+To probe deeper, we can utilize two natural sources. Large earthquakes send seismic waves through the mantle and core. Slowly varying electromagnetic fields let us measure how readily electric current flows through the crust and upper mantle.
+
+### Earthquakes as sources for deep-Earth imaging
+
+Seismometers around the world record the same earthquake from different distances and directions. Which waves arrive, and when, depends on what they encounter along the way.
+
+![](assets/core-paths.png)
+
+Figure 8. P- and S-wave paths through Earth, illustrating the connection between wave behavior and the liquid outer core. Source: [USGS, Lisa Wald](https://www.usgs.gov/media/images/p-wave-and-s-wave-paths-through-earth), public domain.
+
+P waves can propagate through solids and liquids, whereas shear waves cannot propagate through a fluid as shear waves. Global patterns of seismic arrivals, including the absence of direct S propagation through the outer core, are evidence for its liquid state.
+
+![](assets/image.png)
+
+**Figure 8a. Seismic arrivals across the globe.** Distance from the earthquake increases from left to right, and arrival time increases upward. At 60°, trace upward from the distance axis. The P wave arrives first, followed by the S wave. Other bands mark waves that took different paths through Earth. The lower panel shows how many traces contribute at each distance. Source: Lei Li (2018), *Understanding seismic body waves retrieved from noise correlations: Toward a passive deep Earth imaging*.
+
+### Following the Pacific plate beneath Tonga
+
+Earthquake waves sample the mantle along many paths. A wave that repeatedly arrives early along paths through the same region points to higher wave speeds there. Seismic tomography combines these observations into a three-dimensional model.
+
+![](assets/tonga-lau.png)
+
+**Figure 8b. The Tonga subduction zone.** Start at the Pacific plate on the right and follow the blue band down and to the left, toward Fiji. Blue marks mantle where P waves travel faster than the reference speed at that depth. The band traces the cold Pacific slab to about 600 km depth. The circles mark earthquakes within and near the descending plate. [Zhao (2001), Tonga–Lau tomographic cross section](<https://doi.org/10.1016/S0031-9201(01)00228-X>).
+
+### Earthquake monitoring
+
+The same recordings can help estimate an earthquake’s location and origin time. A station records arrival time, not distance directly. Location calculations combine observations at multiple stations with a velocity model. Errors in the velocity model or arrival picks can affect the result.
+
+![](assets/iris-epicenters.jpg)
+
+**Figure 8c. Mapping worldwide earthquake epicenters.** Each circle marks an earthquake epicenter. Use the depth colors in the legend to compare the mid-Atlantic ridge with the Tonga–Fiji region. Both have narrow belts of earthquakes. Where do the deep events occur, and how does their location compare with the slab in Figure 8b? [IRIS, Mapping Worldwide Earthquake Epicenters](https://www.iris.edu/hq/inclass/activities/mapping_worldwide_earthquake_epicenters).
+
+## 6. Listening to natural fields with magnetotellurics
+
+Earthquake travel times reveal contrasts in wave speed. To ask where rocks conduct electricity more readily, we can use a different natural signal.
+
+Magnetotellurics (MT) uses natural variations in Earth’s electric and magnetic fields. At each station, electrodes measure electric fields and magnetometers measure magnetic fields. Slow variations can probe deeper than rapid variations because low-frequency fields penetrate farther into conductive ground. Comparing the fields across periods and stations helps map electrical resistivity in the crust and upper mantle.
+
+![](assets/al-madinah-mt.png)
+
+**Figure 9. Using MT to investigate a buried fault near Al-Madinah, Saudi Arabia.** Start at Cone 2 and look southwest along the profile. The red zone marks a buried alluvial channel with lower resistivity than the blue basement. The white dashed lines outline the authors’ interpretation of a fault zone dipping northeast beneath the channel. Which parts of that interpretation could you test with a borehole? [Al-Madinah MT study, Fig. 3](https://www.researchgate.net/figure/2D-inversion-cross-section-of-magnetotelluric-data-obtained-across-the-641-AD-four_fig3_268983176).
+
+## 7. Choosing a method
+
+| Goal | Plausible starting method | Important qualification |
+| --- | --- | --- |
+| Map a shallow buried wall | GPR | Needs suitable contrast and sufficiently low attenuation |
+| Estimate glacier thickness | Ice-penetrating radar (a type of GPR) | Requires identifiable bed echoes and a velocity model |
+| Investigate groundwater salinity or conductive units | TDEM/FDEM or complementary electrical methods | Conductivity alone does not establish water quality or yield |
+| Investigate deeper conductivity in crust and upper mantle | MT | Conductivity contrasts need geological interpretation |
+| Map sedimentary layering or fault offsets | Seismic reflection | Depth conversion and imaging depend on velocity |
+| Estimate shallow velocity and bedrock depth | Seismic refraction and/or surface waves | Sensitivity and geological assumptions differ |
+| Study deep structure or locate earthquakes | Passive seismic observations | Source–receiver coverage and velocity models matter |
+
+**Class activity:** Choose one goal from the table. State the observable you would collect, one assumption, one alternative interpretation, and one independent observation that could test your conclusion.
+
+## Check your understanding
+
+1. Why does a radar depth axis require more than a clock?
+2. Name two possible causes of a conductive subsurface anomaly.
+3. Which seismic method uses dispersion to constrain shallow shear-wave velocity?
+4. What observations support a liquid outer core?
+5. What natural signals do MT stations and earthquake seismometers record?
+
+<details>
+<summary>Suggested answers</summary>
+
+1. The time must be converted using velocity and a propagation-path model; identifying the correct echo also matters.
+2. Examples include saline pore water and clay-rich material; other causes are possible.
+3. Surface-wave analysis.
+4. Global P- and S-wave behavior, including the lack of direct S propagation through the outer core, interpreted using wave physics and multiple observations.
+5. MT stations record variations in electric and magnetic fields. Seismometers record ground motion as earthquake waves pass.
+
+</details>
+
+## Sources and figure provenance
+
+- [Abueladas and Akawwi (2020), GPR at El-Maghtas](https://doi.org/10.5194/gi-9-491-2020). Figure 5 reproduces their Figure 3, CC BY 4.0.
+- [US EPA, Time-Domain Electromagnetic Methods](https://www.epa.gov/environmental-geophysics/electromagnetic-methods-time-domain).
+- [Geoscience Australia, Magnetotellurics](https://www.ga.gov.au/scientific-topics/disciplines/geophysics/magnetotellurics).
+- [USGS, P-wave and S-wave paths through Earth](https://www.usgs.gov/media/images/p-wave-and-s-wave-paths-through-earth). Figure 8 is public domain.
+- Figures 4, 6, and 7 are original instructional schematics or synthetic calculations prepared for this draft.

@@ -9,6 +9,13 @@ How can we estimate the depth to bedrock from a vibration recorded at the surfac
 [Read the Week 1 Lecture 1 notes](introduction/notes.qmd){.btn .btn-primary}
 [Present in Google Slides](https://docs.google.com/presentation/d/1ltcR339tE0C2_4-hKEcXyHzvWjm4RTKhv82K_SkZ6Bk/present){.btn .btn-outline-primary}
 
+## Week 1 · What geophysics reveals about Earth
+
+Follow radar echoes beneath a glacier, trace seawater intrusion along a coastline, and use earthquake waves to image a descending plate.
+
+[Read the Week 1 Lecture 2 notes](earth-structure/notes.qmd){.btn .btn-primary}
+[Present in Google Slides](https://docs.google.com/presentation/d/1pq-aJsQMK6wqnvxlCu0pNKBd29alVTWBSMXalU8Ogas/present){.btn .btn-outline-primary}
+
 ## Week 2 · Sampling and Fourier analysis
 
 How do acquisition choices change what we can infer from a recorded signal?
