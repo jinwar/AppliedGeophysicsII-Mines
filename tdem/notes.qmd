@@ -128,7 +128,7 @@ In conducting rock the circulating electric field drives **eddy currents**. Thes
 <iframe class="tdem-video" loading="lazy" title="Magnetic braking" src="https://www.youtube-nocookie.com/embed/H310MWSWxF0" allowfullscreen></iframe>
 ```
 
-*Figure 9. Magnetic braking.* Motion of a magnet relative to a conductor changes the magnetic flux and induces circulating currents. The magnetic force opposes the relative motion. [Demonstration](https://www.youtube.com/watch?v=H310MWSWxF0) · [Related demonstration](https://www.youtube.com/watch?v=TlZFGVETQrM)
+*Figure 9. Magnetic braking.* Motion of a magnet relative to a conductor changes the magnetic flux and induces circulating currents. The magnetic force opposes the relative motion. [Demonstration](https://www.youtube.com/watch?v=H310MWSWxF0)
 
 ::: {.tdem-figure #tdem-10}
 ![](assets/tdem-finite-turnoff.svg){alt="Figure 10. The dashed line shows an ideal instantaneous shutoff"}

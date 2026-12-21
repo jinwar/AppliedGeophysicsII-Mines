@@ -34,7 +34,7 @@ for name in ('index.html','sampling-fourier/notes.html','tdem/notes.html'):
         assert checker.experiments==2,(name,checker.experiments)
         if name=='tdem/notes.html':
             html=unescape(path.read_text())
-            for video in ('xcqRhKbFW7Q&t=265s','TlZFGVETQrM'):
+            for video in ('xcqRhKbFW7Q&t=265s','H310MWSWxF0'):
                 assert 'https://www.youtube.com/watch?v='+video in html, video
             for app in ('eddy_currents.html','tdem_browser.html'):
                 assert 'data-url="https://jinwar.github.io/AppliedGeophysics_demos/'+app+'"' in html, app
