@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="428" viewBox="0 0 1000 428">
+<defs><linearGradient id="zone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1d78a5"/><stop offset="1" stop-color="#15578d"/></linearGradient></defs>
+<rect width="1000" height="428" fill="white"/>
+<path d="M10 147 H250 Q310 120 356 123 Q515 80 694 72 T990 55 V406 H10Z" fill="url(#zone)"/>
+<path d="M10 147 H250 Q194 221 10 250Z" fill="#a1d7e8"/>
+<path d="M250 147 Q275 143 295 114 Q320 80 361 110 Q398 72 495 72 L690 47 Q755 18 810 34 L990 21 V64 Q787 56 637 86 L367 130 Q300 158 250 147" fill="#ded8c5" stroke="#726858"/>
+<path d="M390 174 Q655 135 990 123 L990 204 Q806 184 662 212 Q507 221 390 174" fill="#c6b5a1" stroke="#5f5148" stroke-width="2"/>
+<path d="M10 250 Q194 221 250 147 Q277 300 450 318 Q740 346 990 399 L990 406 H10Z" fill="#d66a46"/>
+<g font-family="Arial,sans-serif" font-size="24" font-weight="600" fill="#142f47">
+<text x="25" y="128">Monterey Bay</text><text x="722" y="109" fill="white">Shallow aquifer</text>
+<text x="657" y="181">Clay layer</text><path d="M645 173 H562 l14 -7 m-14 7 l14 7" fill="none" stroke="#142f47" stroke-width="3"/>
+<text x="685" y="257" fill="white">Deep aquifer</text><text x="52" y="358" fill="white">Saltwater</text>
+<text x="348" y="258" fill="white">Freshwater</text>
+<path d="M300 128 Q337 138 365 145" fill="none" stroke="#142f47" stroke-width="2"/>
+</g></svg>

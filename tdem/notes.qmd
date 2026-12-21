@@ -1,0 +1,443 @@
+---
+title: "Time-domain electromagnetics (TDEM)"
+author: "Drafted by AI; edited and modified by Ge Jin"
+institute: "Colorado School of Mines"
+---
+
+[Lecture collection](../index.qmd)
+
+```{=html}
+<style>
+.tdem-figure {margin:1.6rem 0 2rem;break-inside:avoid}
+.tdem-figure img {display:block;max-height:620px;max-width:100%;height:auto;margin:0 auto}
+.tdem-figure p:last-child {font-size:.94rem;line-height:1.5;color:#354f60}
+.tdem-video {width:100%;aspect-ratio:16/9;border:0}
+.experiment iframe {height: min(1050px,85vh)}
+</style>
+<script src="../shared/experiments.js"></script>
+```
+
+## Electrical conductivity in rocks and sediments
+
+The **electrical conductivity** of a rock measures how readily electric current flows through it. In the subsurface, conductivity depends on the minerals that make up the rock, the size and connectivity of its pores and fractures, and the fluids they contain. A change in conductivity across a geological section may therefore mark a change in rock type, a difference in pore structure, or a change in the salinity of groundwater within a single aquifer.
+
+In a material that conducts equally well in every direction, Ohm’s law relates current density $\mathbf{J}$ to the electric field $\mathbf{E}$ by $\mathbf{J}=\sigma\mathbf{E}$. Conductivity $\sigma$ is measured in siemens per meter (S/m). Its reciprocal is resistivity, $\rho=1/\sigma$. A sandstone with a conductivity of 0.05 S/m has a resistivity of 20 Ω·m.
+
+| Material | Illustrative bulk conductivity (S/m) |
+| --- | --- |
+| Dry sand or gravel | 0.0001–0.001 |
+| Freshwater aquifer | 0.01–0.1 |
+| Clay-rich layer | 0.1–1 |
+| Saline aquifer | 1–5 |
+| Seawater-saturated sediments | 3–10 |
+| Massive sulfides or graphite | 10–10,000 |
+
+The ranges in the table overlap because different materials can carry current in different ways. In clay, ions near the electrically charged surfaces of mineral grains contribute to conduction even when the pore water is fresh. A clay bed and a sand layer saturated with saline water can therefore have similar conductivities.
+
+### Example: Seawater intrusion and Mineral Exploration
+
+California relies on groundwater for drinking water and irrigation, particularly in dry years when less surface water is available. In the Salinas Valley, which opens onto Monterey Bay, wells supply nearly all the water used by farms and communities. When seawater moves inland and mixes with fresh groundwater, it raises the salinity of the water entering nearby wells. The sand and gravel in the aquifer may still transmit water just as readily, so a well’s pumping rate can remain steady even as the water becomes too salty for drinking or for irrigating sensitive crops. Mapping the inland extent of saline groundwater over time helps identify which freshwater wells are at risk before salinity rises at the wells themselves. [California Department of Water Resources](https://water.ca.gov/water-basics/groundwater) · [USGS, Salinas Valley](https://pubs.usgs.gov/sir/2026/5005/sir20265005.pdf#page=16)
+
+In clean sandstone, the quartz grains conduct very little current. Most of the current passes through the water in connected pores, where dissolved ions move in response to an electric field. Replacing fresh water with seawater supplies more ions and increases the **electrical conductivity** of the sandstone.
+
+Under natural conditions, fresh groundwater flows toward the bay. Denser seawater extends inland beneath the fresh water as a wedge (Figure 1). Pumping lowers the freshwater level and reduces the seaward flow. If pumping lowers the hydraulic head sufficiently, the direction of flow near the coast can reverse, drawing seawater farther into the aquifer.
+
+::: {.tdem-figure #tdem-1}
+![](assets/coastal-aquifers-clay.svg){alt="Figure 1. Saline groundwater extends inland beneath fresher water near Monterey Bay"}
+
+**Figure 1.** Saline groundwater extends inland beneath fresher water near Monterey Bay. Both the saline aquifer and the clay layer can be highly conductive. [Regional setting](https://gemcenter.stanford.edu/mapping-and-modeling-saltwater-intrusion-using-airborne-electromagnetic-data)
+:::
+
+```{=html}
+<iframe class="tdem-video" loading="lazy" title="Airborne electromagnetic mapping along Monterey Bay" src="https://www.youtube-nocookie.com/embed/xcqRhKbFW7Q?start=265" allowfullscreen></iframe>
+```
+
+*Figure 2. Airborne electromagnetic mapping along Monterey Bay.* Closely spaced flight lines allow the distribution of saline groundwater to be mapped between wells. [Video](https://www.youtube.com/watch?v=xcqRhKbFW7Q&t=265s) · [Stanford GEM Center](https://gemcenter.stanford.edu/mapping-and-modeling-saltwater-intrusion-using-airborne-electromagnetic-data)
+
+A water sample establishes the salinity over the screened interval of a well. Between wells, the position of the saltwater boundary is less certain. Geophysicists can trace it through a sand aquifer because the sand becomes more conductive as seawater displaces fresh water in its pores.
+
+In 2017, Stanford researchers and the Marina Coast Water District surveyed the coastal Salinas Valley using an airborne electromagnetic system (Figures 2 and 3). A transmitter induced currents in the ground, and a receiver measured the magnetic response as the aircraft flew along a series of lines. The researchers used these measurements to estimate resistivity beneath each line. By comparing the resulting sections with well logs and groundwater samples, they could distinguish conductive clay beds from sand containing saline water.
+
+A repeat survey along the same flight lines can reveal movement of the boundary. Suppose a conductive zone extends farther inland on the second survey, within a sand layer identified in both sets of well logs. The clay beds have remained in place. If nearby wells also show increasing chloride concentrations at the same depth, the combined observations support an interpretation of advancing seawater. Repeating the measurements over several years allows the rate of advance to be estimated.
+
+::: {.tdem-figure #tdem-3}
+![](assets/lecture-04-1.svg){alt="Figure 3. Adjacent airborne survey lines reveal the lateral extent of the coastal conductor"}
+
+**Figure 3.** Adjacent airborne survey lines reveal the lateral extent of the coastal conductor. [Airborne survey visualization](https://www.youtube.com/watch?v=xcqRhKbFW7Q&t=265s)
+:::
+
+In mineral exploration, the electrical current may travel through the solid framework of the rock. Sulfide grains connected along fractures can form a continuous conducting path, whereas the same volume of sulfide dispersed as isolated grains may have little effect on the bulk conductivity. Graphite also conducts readily. The anomalies in Figure 4 therefore identify targets for geological mapping and sampling.
+
+::: {.tdem-figure #tdem-4}
+![](assets/lecture-05-1.svg){alt="Figure 4. The circles mark conductive anomalies in a mineral exploration survey"}
+
+**Figure 4.** The circles mark conductive anomalies in a mineral exploration survey. The extent of each anomaly helps define an area for follow-up mapping. [Source, Next Investors](https://nextinvestors.com/learn-to-invest/mining/electromagnetic-em-surveys-explained/)
+:::
+
+## Review: Current flow in a DC resistivity sounding
+
+::: {.tdem-figure #tdem-5}
+![](assets/lecture-06-1.svg){alt="Figure 5. In a four-electrode sounding, one pair of electrodes supplies current and the other measures a potential difference"}
+
+**Figure 5.** In a four-electrode sounding, one pair of electrodes supplies current and the other measures a potential difference. The current spreads through a volume of ground beneath the array. [DC model](https://github.com/jcapriot/gpgn-319/blob/main/notes/em/1-EM-Fundamentals.ipynb)
+:::
+
+Last semester, you studied direct-current (DC) resistivity surveys in detail. Before introducing time-domain electromagnetics, we briefly review how a DC sounding relates voltage measurements at the surface to the resistivity of the ground. We then examine a limitation of the method.
+
+A DC resistivity survey introduces current $I$ through two electrodes and measures the potential difference $\Delta V$ between two others (Figure 5). The ratio $\Delta V/I$ depends on the electrode spacing as well as on the ground. Multiplication by the geometric factor $K$ of the array gives the **apparent resistivity**, $\rho_a=K\Delta V/I$. In a uniform half-space this equals the resistivity of the ground. In layered ground it depends on how much current passes through each layer.
+
+### The influence of a surface layer
+
+Figures 6 and 7 illustrate how the material above a target can obscure its electrical response. The red circle represents a conductor buried in rock of resistivity 500 Ω·m. In each figure the middle and right models have the same surface layer. Only the middle model contains the buried conductor.
+
+In Figure 6 the conductive surface layer provides an easy path between the electrodes. Little current reaches the buried body, and the two apparent resistivities both round to 47 Ω·m. In Figure 7 a highly resistive layer impedes the passage of current to depth. The readings differ by only 2 Ω·m out of about 1,650 Ω·m.
+
+If the uncertainty in a reading exceeds the difference between the predictions, either model can account for the observation. This is an example of **non-uniqueness**.
+
+::: {.tdem-figure #tdem-6}
+![](assets/lecture-07-1.svg){alt="Figure 6. A conductive surface layer channels current along the surface"}
+
+**Figure 6.** A conductive surface layer channels current along the surface. The models with and without the buried target both give an apparent resistivity of about 47 Ω·m. [Model calculation](https://github.com/jcapriot/gpgn-319/blob/main/notes/em/1-EM-Fundamentals.ipynb)
+:::
+
+::: {.tdem-figure #tdem-7}
+![](assets/lecture-08-1.svg){alt="Figure 7. A resistive layer also reduces sensitivity to the buried conductor"}
+
+**Figure 7.** A resistive layer also reduces sensitivity to the buried conductor. Removing the buried conductor changes the apparent resistivity from 1,652 to 1,654 Ω·m. [Model calculation](https://github.com/jcapriot/gpgn-319/blob/main/notes/em/1-EM-Fundamentals.ipynb)
+:::
+
+## TDEM fundamentals
+
+In a DC resistivity survey, electrodes supply current directly to the ground. Time-domain electromagnetics (TDEM) uses a changing magnetic field to induce current in the ground. In the central-loop arrangement shown in Figure 8, a large transmitter loop surrounds a smaller receiver coil at its center. After the transmitter current is switched off, the induced currents spread through the ground and weaken. The receiver records the resulting signal at successive times while both loops remain in place.
+
+::: {.tdem-figure #tdem-8}
+![](assets/lecture-10-1.svg){alt="Figure 8. The transmitter surrounds the receiver"}
+
+**Figure 8.** The transmitter surrounds the receiver. After shutoff, the region carrying strong current spreads outward and downward.
+:::
+
+A steady current in the transmitter produces a **primary magnetic field**. The magnetic flux through a surface is the integral of the field component perpendicular to that surface, $\Phi=\int\mathbf{B}\cdot d\mathbf{A}$. When the transmitter current decreases, the flux through a horizontal area in the ground decreases as well. Faraday’s law relates this change to the electric field around the boundary of the area,
+
+$$
+\oint \mathbf{E}\cdot d\boldsymbol{\ell}=-\frac{d\Phi}{dt}.
+$$
+
+In conducting rock the circulating electric field drives **eddy currents**. These currents produce a **secondary magnetic field**. Watch the [magnetic braking demonstration in Figure 9](https://www.youtube.com/watch?v=H310MWSWxF0). Notice how the motion slows as the magnet and conductor move past each other. Their relative motion changes the magnetic flux through the metal, inducing eddy currents whose magnetic field opposes the motion. In the field survey the loops remain stationary and the transmitter changes the current electrically (Figure 8).
+
+```{=html}
+<iframe class="tdem-video" loading="lazy" title="Magnetic braking" src="https://www.youtube-nocookie.com/embed/H310MWSWxF0" allowfullscreen></iframe>
+```
+
+*Figure 9. Magnetic braking.* Motion of a magnet relative to a conductor changes the magnetic flux and induces circulating currents. The magnetic force opposes the relative motion. [Demonstration](https://www.youtube.com/watch?v=H310MWSWxF0) · [Related demonstration](https://www.youtube.com/watch?v=TlZFGVETQrM)
+
+::: {.tdem-figure #tdem-10}
+![](assets/tdem-finite-turnoff.svg){alt="Figure 10. The dashed line shows an ideal instantaneous shutoff"}
+
+**Figure 10.** The dashed line shows an ideal instantaneous shutoff. The solid line represents a 50 μs ramp. Both reach zero current at the origin of the off-time axis.
+:::
+
+::: {.tdem-figure #tdem-11}
+![](assets/lecture-11-1.svg){alt="Figure 11. The two decay curves cross"}
+
+**Figure 11.** The two decay curves cross. The response of the resistive ground initially exceeds that of the conductive ground, but it falls more rapidly.
+:::
+
+The end of the transmitter ramp defines zero time in Figure 10. During the ramp the receiver responds to changes in both the primary and secondary fields. Once the transmitter current has reached zero, currents in the ground continue to flow and dissipate energy as heat. Their decaying secondary field produces the signal measured during the **off-time**. The two responses in Figure 11 illustrate why the relative strength of a signal depends on the time of observation and the conductivity of the subsurface.
+
+### Direction of the induced current
+
+::: {.tdem-figure #tdem-12}
+![](assets/tdem-eddy.svg){alt="Figure 12. A counterclockwise transmitter current produces upward flux through the loop"}
+
+**Figure 12.** A counterclockwise transmitter current produces upward flux through the loop. During shutoff, the induced current circulates in the same sense and sustains part of the upward flux after the transmitter current reaches zero.
+:::
+
+Viewed from above, a counterclockwise transmitter current produces an upward field at the center of the loop. The right-hand rule gives this direction when the fingers curl along the current and the thumb points upward. As the transmitter switches off, the upward flux decreases. By Lenz’s law the induced current opposes this decrease. It therefore circulates counterclockwise as well, producing an upward field through the center (Figure 12).
+
+::: {.tdem-figure #tdem-13}
+![](assets/lecture-12-1.svg){alt="Figure 13. The magnetic field of a circular current loop passes through the center and returns outside the wire"}
+
+**Figure 13.** The magnetic field of a circular current loop passes through the center and returns outside the wire. The vertical component changes sign between these regions.
+:::
+
+The magnetic field lines return outside the loop (Figure 13). A horizontal receiver near the center and one well outside the loop can therefore record opposite polarities. The location and orientation of a receiver are part of the measurement.
+
+## Diffusion of the secondary field
+
+Immediately after a rapid shutoff, the greatest current density in a uniform earth lies near the surface beneath the transmitter wire. For a circular transmitter the current forms a ring. A vertical section through the center intersects the ring twice, so a single current system appears as two patches in cross section.
+
+As the field changes, it induces electric fields in neighboring rock. The region of strongest current broadens and moves outward and downward. The current itself flows around the ring. This distinction between the direction of current and the motion of the current maximum is particularly clear in the animation below.
+
+The spreading of the field is called **electromagnetic diffusion**. The **characteristic distance** $\ell$ gives an estimate of how far the change in magnetic field has spread through the ground in the time since shutoff. The field weakens gradually with distance, so there is no sharp boundary at $\ell$. For example, a characteristic distance of 30 m means that the field has spread over tens of meters. Currents at a range of depths still contribute to the receiver signal. In a uniform conductor, this distance varies as
+
+$$
+\ell\ \propto\ \sqrt{\frac{t}{\mu\sigma}},
+$$
+
+where $t$ is elapsed time and $\mu$ is magnetic permeability. Four times as much time is needed for the field to diffuse twice as far. A fourfold increase in conductivity also increases the time required to reach a given distance by a factor of four. Thus a conductive cover can delay the response of a deeper layer.
+
+::: {.callout-note collapse="true"}
+## Why do electromagnetic fields diffuse in conducting ground?
+
+A change in electric field produces two contributions to Ampère’s law. Mobile charges carry a conduction current density $\sigma\mathbf{E}$. A changing electric field also contributes a displacement current density $\varepsilon\,\partial\mathbf{E}/\partial t$, where $\varepsilon$ is the permittivity. In a uniform medium away from the source, Maxwell’s equations give
+
+$$
+\nabla^2 B_z=\mu\sigma\frac{\partial B_z}{\partial t}+\mu\varepsilon\frac{\partial^2 B_z}{\partial t^2}.
+$$
+
+For a sinusoidal component of frequency $f$, the ratio of displacement to conduction current amplitudes is $2\pi f\varepsilon/\sigma$. The two are equal at $f_c=\sigma/(2\pi\varepsilon)$. For $\sigma=0.05$ S/m and relative permittivity 10, this frequency is about 90 MHz. At 10 kHz, displacement current is about one ten-thousandth of conduction current.
+
+At the frequencies that contribute most to the off-time response in this example, the first time derivative dominates. The equation reduces to
+
+$$
+\frac{\partial B_z}{\partial t}=\frac{1}{\mu\sigma}\nabla^2 B_z.
+$$
+
+This equation has the same form as the heat equation. A sharply localized field spreads rapidly at first and more gradually as its spatial gradients decrease. The diffusivity $1/(\mu\sigma)$ is smaller in more conductive ground. At frequencies well above $f_c$, the second time derivative dominates and propagation as a damped wave becomes important.
+
+:::
+
+[Open the eddy-current demo in a full window](https://jinwar.github.io/AppliedGeophysics_demos/eddy_currents.html)
+
+```{=html}
+<div class="experiment" data-url="https://jinwar.github.io/AppliedGeophysics_demos/eddy_currents.html" data-title="eddy currents after shutoff">
+<div class="experiment-actions"><button type="button" class="start">Launch eddy currents after shutoff</button><button type="button" hidden class="stop">Close demo</button></div>
+<p class="status" role="status"></p><div class="mount"></div>
+</div>
+```
+
+**Animate the eddy currents beneath a circular loop.** Run the app above to create your own animation. Select **Uniform earth**, set **Conductivity** to 0.05 S/m and leave **Fixed scale** unchecked. Click **Restart**, then **Play**. Follow the expanding ring in the map and the two bright patches in the vertical section. The colors show current density magnitude in A/m². The cyan arrows follow the current **J**, and the white streamlines show the magnetic field **B**.
+
+Pause the animation and use **Time** to examine the current at 5, 20, 80 and 320 μs. At each time, move **Map depth** until the dotted line passes through the brightest part of the section. How do the radius and depth of the ring change? Select **Fixed scale** and replay the animation to see how the current weakens as it spreads.
+
+**Changing conductivity.** With **Fixed scale** off, pause at 20 μs in the 0.05 S/m model. Note the depth and horizontal position of the strongest current. Increase the conductivity to 0.20 S/m and run the animation again. At what time does the current reach approximately the same position? The diffusion distance depends on $t/\sigma$, so a fourfold increase in conductivity shifts this pattern from 20 to 80 μs.
+
+**Adding a conductive layer.** Choose **Two layers**. Set the upper layer to 0.05 S/m, the lower layer to 0.50 S/m and **Interface** to 20 m. Play the animation, then repeat with the interface at 80 m. Compare the two runs at the same elapsed time. When does current begin to concentrate along the top of the conductor in each run?
+
+The electric field parallel to the boundary is continuous. Since the lower layer is ten times as conductive as the upper layer, the current density just below the boundary is ten times that just above it. The concentration of current appears later when the field has farther to diffuse through the upper layer.
+
+## The response of a receiver coil
+
+After the transmitter current switches off, eddy currents continue to flow in the ground. As these currents spread and weaken, the secondary magnetic field they produce changes with time. In a central-loop survey, a horizontal receiver coil lies at the center of the transmitter loop. The changing magnetic flux through the receiver coil induces the voltage that the instrument records.
+
+Suppose the receiver coil has $N$ turns, each enclosing an area $A$. If the vertical component of the secondary magnetic field, $B_z$, is nearly uniform across the coil, the magnetic flux through each turn is $AB_z$. Applying Faraday’s law to all $N$ turns gives
+
+$$
+V=-NA\frac{dB_z}{dt}.
+$$
+
+The product $NA$ is the **effective area** of the coil. A large, steady field gives zero induced voltage. A much weaker field that changes rapidly can produce a readily measurable voltage. This is why an induction coil can record the transient from the ground in the presence of the much larger, nearly steady magnetic field of the Earth.
+
+The colors in the app show the density of eddy currents flowing in the ground. The graph below the app shows what the receiver measures at the surface. As the eddy currents spread and weaken, the magnetic flux through the coil changes, inducing a voltage across its terminals. This voltage exists even when the circuit is open and no current flows through the coil.
+
+The graph shows the magnitude of the induced voltage on logarithmic axes. For the coil in the app, $NA=1$ m², so a vertical field decreasing at 1 μT/s produces a voltage of magnitude 1 μV. Field instruments commonly report the voltage or the rate of change of the vertical field, $dB_z/dt=-V/(NA)$, for the chosen coil polarity.
+
+Question: How does the measurement change if you flip the receiver coil?
+
+### Field strength and rate of decay
+
+::: {.tdem-figure #tdem-14}
+![](assets/conductivity-decay-18.svg){alt="Figure 14. The green curve represents the more conductive earth in this simplified example"}
+
+**Figure 14.** The green curve represents the more conductive earth in this simplified example. Its field persists longer, but its voltage overtakes the orange curve only after 1.39 ms. The curves are calculated from the exponential model in the text.
+:::
+
+The distinction between field and voltage can be seen by considering two fields that start at the same value $B_0$ and decay exponentially. For $B_z=B_0 e^{-t/\tau}$, the magnitude of the rate of change is $B_z/\tau$. The time constant $\tau$ is the time required for the field to fall to about 37% of its initial value.
+
+In Figure 14 the orange field has a time constant of 1 ms and the green field a time constant of 2 ms. After 1 ms, the orange field has fallen to 0.37 of its initial value and the green field to 0.61. Their rates of decrease, in units of $B_0$ per millisecond, are 0.37 and 0.30. The weaker orange field is still changing faster. The two voltages become equal at about 1.39 ms. Beyond that time the more slowly decaying field produces the larger voltage.
+
+**Example. Voltage induced in a receiver coil**
+
+Suppose the vertical field falls from 12 to 8 nT between 0.20 and 0.30 ms. Its average rate of change is
+
+$$
+\frac{\Delta B_z}{\Delta t}=\frac{-4\times10^{-9}\ \mathrm{T}}{10^{-4}\ \mathrm{s}}=-4\times10^{-5}\ \mathrm{T/s}.
+$$
+
+A coil of effective area 25 m² therefore produces an average voltage of $+1.0$ mV for the chosen upward normal and winding convention. Reversing the leads reverses the sign. Doubling the number of turns doubles the magnitude.
+
+A conducting earth contains many current paths with different dimensions. As the currents spread, the decay departs from the simple exponential form of Figure 14. Figure 15 shows the calculated response at the center of a circular transmitter on three uniform half-spaces. The least conductive ground has the largest initial rate of change. Its currents spread and weaken so rapidly that the ordering reverses at later times.
+
+At late time, the magnitude of $dB_z/dt$ for this geometry is proportional to $\sigma^{3/2}t^{-5/2}$ for fixed permeability and transmitter moment. A tenfold increase in time reduces the response by a factor of about 316. A tenfold increase in conductivity raises the late-time response by a factor of about 32. The common power of time accounts for the parallel lines on the logarithmic axes.
+
+::: {.tdem-figure #tdem-15}
+![](assets/central-loop-19.svg){alt="Figure 15. The solid curves give the magnitude of the vertical field derivative after shutoff"}
+
+**Figure 15.** The solid curves give the magnitude of the vertical field derivative after shutoff. The dashed curves are late-time approximations. Conductivity increases from blue (0.1 S/m) to orange (1 S/m) to green (10 S/m). [Central-loop solution, Geoana](https://github.com/simpeg/geoana/blob/main/geoana/em/tdem/simple_functions.py)
+:::
+
+## Conductivity sounding over a layered earth
+
+A **sounding** is a sequence of measurements at one location used to investigate variation with depth. Soon after shutoff, much of the current flows near the surface. Later, the current occupies a larger volume that extends to greater depth. The volumes sampled at successive times overlap. A particular time therefore cannot be assigned to a single layer.
+
+Suppose we measure the voltage across the receiver coil 1 ms after shutoff. What conductivity would the ground need to have to produce this voltage if it were uniform from the surface downward? We call the answer the **apparent conductivity** at 1 ms.
+
+Figure 15 illustrates how to find it. Divide the measured voltage magnitude by the effective area of the coil to obtain $|dB_z/dt|$. At 1 ms on the horizontal axis, compare this value with the three solid curves. If the measurement falls on the orange curve, the apparent conductivity is 1 S/m. This means that a uniform earth with a conductivity of 1 S/m would give the same reading at that instant with the same transmitter and receiver.
+
+Over layered ground, the apparent conductivity can change with time because the currents spread through different proportions of each layer. For example, a shallow resistive sand overlying conductive clay may give a low apparent conductivity at first and a higher value later, as more current flows in the clay.
+
+At late times in Figure 15, higher conductivity gives a larger signal at any given time. At early times, the curves cross. Where the blue and orange curves intersect, ground with a conductivity of 0.1 S/m and ground with a conductivity of 1 S/m give the same reading. That single measurement cannot distinguish the two. Measurements later in the decay can.
+
+The [layered-earth sounding model](https://jinwar.github.io/AppliedGeophysics_demos/tdem_browser.html) displays the same sounding in two ways. The left graph shows the magnitude of the induced voltage. The right graph shows the apparent conductivity in millisiemens per meter (1 mS/m = 0.001 S/m). At each time, the app finds the uniform earth that would produce the measured voltage with the same square transmitter loop and receiver. A gap appears if the voltage has no unique match between 1 and 300 mS/m. When noise is added, the app also omits measured voltages at or below one standard deviation of the noise from the conductivity graph.
+
+```{=html}
+<div class="experiment" data-url="https://jinwar.github.io/AppliedGeophysics_demos/tdem_browser.html" data-title="layered-earth sounding">
+<div class="experiment-actions"><button type="button" class="start">Launch layered-earth sounding</button><button type="button" hidden class="stop">Close demo</button></div>
+<p class="status" role="status"></p><div class="mount"></div>
+</div>
+```
+
+**Uniform ground.** Set **Noise (%)** to zero under **Measurement noise**. Choose **Homogeneous earth** and click **Load experiment**. The measured voltage falls by several orders of magnitude, yet the apparent conductivity stays at 20 mS/m. As the currents spread, they encounter the same material at every depth.
+
+**Conductive basement.** Load **Conductive basement** with the default 40 m loop. The upper 20 m has a conductivity of 10 mS/m and the underlying material has a conductivity of 100 mS/m. From 0.03 to 3 ms, the voltage decreases while the apparent conductivity rises from about 24 to 84 mS/m. The later measurements are more sensitive to the conductive basement, even though the signal is weaker.
+
+Increase the thickness of the upper layer from 20 to 40 m. At a given time, how does the apparent conductivity change? The field takes longer to diffuse through the thicker cover, so the influence of the basement becomes evident later. Increasing the conductivity of the cover also slows diffusion.
+
+### Conductance and the resolution of thin layers
+
+For a thin horizontal layer the electric field parallel to the layer may vary little across its thickness $h$. The current per unit width is then approximately $Jh=\sigma h E$. The product $S=\sigma h$ is the **longitudinal conductance**, measured in siemens. This product explains a common ambiguity in electrical soundings.
+
+A 5 m layer of conductivity 0.40 S/m and a 10 m layer of conductivity 0.20 S/m both have a conductance of 2 S. The corresponding resistivities are 2.5 and 5 Ω·m. With the same depth to the top of the layer, the two predicted decays can be very similar. If their separation is smaller than the scatter in the measurements, the data may constrain conductance quite well while leaving thickness and conductivity individually uncertain.
+
+A borehole that identifies the top and base of the layer supplies the missing thickness. If the interval is 8 m thick and the sounding gives a conductance of 2 S, its estimated conductivity is 0.25 S/m. At a coastal site, the well log and a water sample would still be needed to distinguish clay from saline sand.
+
+## Transmitter moment and turn-off time
+
+A transmitter loop laid out on the ground encloses an area through which its own magnetic field passes. The strength of the source is commonly specified by its **magnetic moment**, $m=N_T I A_T$, where $N_T$ is the number of turns, $I$ is the current and $A_T$ is the area of one turn. A square is convenient in the field because the crew can establish its area by measuring the sides and checking the diagonals. A single turn 40 m on a side carrying 2 A has a moment of 3,200 A·m². Doubling the side length at the same current quadruples the moment.
+
+The magnetic field of the loop also affects how quickly the transmitter can switch off. The constant of proportionality is the **self-inductance** $L$, measured in henries. As the current falls, the flux decreases and Faraday’s law gives an induced voltage $-L\,dI/dt$. Its polarity tends to keep current flowing in the original direction. To bring the current to zero, the switching circuit must sustain this voltage.
+
+For a linear ramp from $I_0$ to zero in time $\Delta t$, the magnitude of the inductive voltage is $LI_0/\Delta t$. For a realistic setup, the switching circuit limited the voltage across the transmitter loop to about 500 V. The square loop measured 500 m on a side, had an inductance of 5 mH and carried 9 A. Assuming a linear ramp and neglecting wire resistance, we can estimate the turn-off time from the voltage limit.
+
+$$
+\Delta t \approx \frac{L I_0}{V_{\mathrm{max}}}=\frac{(5\times10^{-3}\,\mathrm{H})(9\,\mathrm{A})}{500\,\mathrm{V}}=90\,\mu\mathrm{s}.
+$$
+
+At the same voltage limit, doubling the initial current would approximately double the turn-off time. A stronger transmitter moment can therefore come at the cost of losing some of the earliest measurements.
+
+The duration of the ramp matters because induction begins as soon as the current starts to fall. At 10 μs after the end of a 50 μs ramp, the earliest part of the response has already evolved for 60 μs and the most recent part for only 10 μs. The measured voltage combines contributions of all these ages. This spread has its greatest effect on the earliest measurements, when the response changes rapidly. Figure 16 shows how to measure off-time from the end of the ramp.
+
+::: {.tdem-figure #tdem-16}
+![](assets/lecture-27-1.svg){alt="Figure 16. A linear turn-off gives a constant rate of change of transmitter current during the ramp"}
+
+**Figure 16.** A linear turn-off gives a constant rate of change of transmitter current during the ramp. The end of the ramp defines the start of off-time.
+:::
+
+For a shallow target, a small loop with a short turn-off preserves the rapid changes in the early response. For a deep target the limiting factor is often the weak signal at late time. A single-turn square 20 m on a side carrying 2 A has a moment of 800 A·m². A 40 m square carrying 10 A has a moment of 16,000 A·m². With the same receiver sensitivity, the larger moment can extend the useful record to later times, although the larger loop occupies more ground and samples a broader area.
+
+## Recording the transient
+
+The orientation of the receiver determines which part of the magnetic field contributes to the record. For a horizontal coil the normal is vertical. A changing horizontal field then contributes no flux through the coil. Tilting the coil mixes horizontal and vertical components (Figures 17 and 18).
+
+::: {.tdem-figure #tdem-17}
+![](assets/lecture-28-1.svg){alt="Figure 17. A receiver coil and its cable"}
+
+**Figure 17.** A receiver coil and its cable. The plane of the coil determines which component of changing magnetic flux it senses.
+:::
+
+::: {.tdem-figure #tdem-18}
+![](assets/lecture-28-2.svg){alt="Figure 18. The flux through a coil depends on the field component parallel to the coil normal"}
+
+**Figure 18.** The flux through a coil depends on the field component parallel to the coil normal. A field confined to the plane of a stationary coil contributes no flux.
+:::
+
+The voltage commonly falls by several orders of magnitude during one off-time. Resolving the rapid change near shutoff requires closely spaced measurements. Later the voltage changes more slowly and becomes difficult to distinguish from electrical noise. Receivers therefore average the voltage over successive time intervals, called **gates**, that usually widen as the decay proceeds.
+
+Figures 19 and 20 show how the choice of axes affects the appearance of the transient. On a linear time axis the first few measurements crowd together near the origin. On a logarithmic axis the intervals from 0.1 to 0.2 ms and from 0.4 to 0.8 ms occupy equal distances because the time doubles in each. A logarithmic voltage axis likewise gives equal space to each factor of ten. Since a logarithm requires positive values, a plot of voltage magnitude hides changes in polarity.
+
+::: {.tdem-figure #tdem-19}
+![](assets/lecture-33-1.svg){alt="Figure 19. Logarithmic time and amplitude axes keep the early and late portions of the decay visible together."}
+
+**Figure 19.** Logarithmic time and amplitude axes keep the early and late portions of the decay visible together.
+:::
+
+::: {.tdem-figure #tdem-20}
+![](assets/lecture-33-2.svg){alt="Figure 20. On a linear time axis the rapid early decrease is compressed near the origin"}
+
+**Figure 20.** On a linear time axis the rapid early decrease is compressed near the origin. The long tail occupies most of the record.
+:::
+
+### Sampling, gain and dynamic range
+
+::: {.tdem-figure #tdem-21}
+![](assets/lecture-30-1.svg){alt="Figure 21. Digitization of an analog voltage"}
+
+**Figure 21.** Digitization of an analog voltage. Sampling divides time into discrete intervals, and quantization assigns a voltage level to each sample.
+:::
+
+::: {.tdem-figure #tdem-22}
+![](assets/lecture-31-1.svg){alt="Figure 22. Discrete voltage levels approximate the analog waveform within the converter range"}
+
+**Figure 22.** Discrete voltage levels approximate the analog waveform within the converter range. Beyond the recording limit, different input amplitudes produce the same output code.
+:::
+
+::: {.tdem-figure #tdem-23}
+![](assets/lecture-32-1.svg){alt="Figure 23. Each increment of the gain setting doubles the voltage presented to the converter in this example."}
+
+**Figure 23.** Each increment of the gain setting doubles the voltage presented to the converter in this example.
+:::
+
+The receiver amplifies the coil voltage and converts it to a succession of numbers. Sampling determines the times at which the voltage is measured. **Quantization** assigns each measurement to one of a finite set of levels (Figures 21 and 22). An ideal 16-bit analog-to-digital converter has $2^{16}=65{,}536$ levels. Storing these numbers in a longer computer word preserves the original spacing between levels.
+
+The **gain** is the factor by which the amplifier multiplies the coil voltage before conversion. Higher gain allows a smaller input change to span a given number of levels, but it also reduces the largest input that can be recorded without clipping (Figure 23).
+
+For example, a 16-bit converter with an input range from −1 to +1 V has a spacing of 2 V divided by 65,536, or 30.5 μV. At unit gain a 20 μV change in coil voltage is smaller than one level spacing. At a gain of 16 the same change spans about ten levels. An early voltage of 0.10 V, however, would reach the converter at 1.6 V and exceed its range. All voltages above the upper limit receive the same code, so the original peak cannot be recovered.
+
+At a gain of 4, the early signal reaches 0.40 V and the small late change spans about 2.6 levels. A survey may also combine a low-gain record at early times with a high-gain record at late times. After correcting for gain, the records should agree where both are above noise and within range.
+
+### Time gates and stacking
+
+The voltage assigned to a gate is an average over its duration. For equal weights and equally spaced samples of 12, 10, 9 and 9 μV, the recorded value is 10 μV. The point is plotted at a representative time, even though the voltage changed throughout the interval. For a continuous signal the corresponding average is $\overline V=\frac{1}{t_2-t_1}\int_{t_1}^{t_2}V(t)\,dt.$ A wide gate on a steep part of the curve can give a value quite different from the voltage at its midpoint. A predicted decay should therefore be averaged over the same intervals as the field measurements (Figure 24).
+
+::: {.tdem-figure #tdem-24}
+![](assets/lecture-34-1.svg){alt="Figure 24. The shaded intervals represent time gates"}
+
+**Figure 24.** The shaded intervals represent time gates. Early gates are narrow to preserve the rapid changes in voltage. Wider late gates average more samples as the signal weakens.
+:::
+
+**Stacking** averages the same gate over repeated transmitter cycles. Many transmitters reverse the current on alternate pulses. The secondary response reverses with the source, whereas a steady instrument offset retains its sign. If the two readings are $V+b$ and $-V+b$, subtracting the second from the first and dividing by two gives $V$. This procedure removes the offset $b$.
+
+For independent noise of equal variance, the standard deviation of the mean decreases as the inverse square root of the number of repeats. Sixteen repeats reduce it by a factor of four. A nearby metal fence also carries currents induced by the transmitter. Its response reverses with the source and survives stacking, just as the response of the ground does.
+
+The earliest useful gate is often limited by transmitter turn-off and receiver recovery. The last useful gate depends on how long the signal remains distinguishable from noise. This interval determines how much of a sounding can be used to estimate the conductivity structure.
+
+## A field sounding at Kafadar Field
+
+At Kafadar Field, two instruments use the same 40 m × 40 m transmitter loop. Keeping its location and dimensions fixed makes it possible to examine how receiver geometry and recording settings affect a sounding. The center of the square is the intersection of its diagonals. The receiver axes are referenced to the loop sides so that measurements from different setups can be compared. Treat the transmitter wire as energized until the instructor confirms that the system is off.
+
+| Field system | Receiver geometry from the course exercise |
+| --- | --- |
+| Geonics EM-47 transmitter and ProTEM receiver | Center and level the HF-3D-1 coil. Align its horizontal axes with the sides of the transmitter loop. |
+| WalkTEM | Center the rigid 0.5 m × 0.5 m RC-5 coil and the 10 m × 10 m RC-200 wire receiver inside the transmitter loop. Align the receiver sides with the transmitter sides. |
+
+The two receiver systems differ in the area over which they sample the field. In a spatially uniform field the induced voltage scales with effective area. If the field varies appreciably across a large coil, the coil records an average over its aperture.
+
+### Loop geometry and instrument connections
+
+::: {.tdem-figure #tdem-25}
+![](assets/kafadar-walktem.svg){alt="Figure 25. Plan view of the WalkTEM layout at Kafadar Field"}
+
+**Figure 25.** Plan view of the WalkTEM layout at Kafadar Field. The 40 m transmitter loop and both receiver loops share a common center. The small orange square represents the rigid RC-5.
+:::
+
+![](https://www.epa.gov/sites/default/files/styles/medium/public/2021-04/tdem_field_setup1-rotate.jpg?itok=57A2Y4Qz){alt="Ground TEM field deployment"}
+
+*Figure 26. A ground-based transient electromagnetic survey. The field crew deploys the loops directly on the ground. Photograph by USGS.* [US EPA field example](https://www.epa.gov/environmental-geophysics/time-domaintransient-electromagnetics-tdemtem)
+
+On your plan view, give the loop a north arrow, label the transmitter and receiver positions, and mark nearby metallic objects and utilities that could influence the sounding. Stake the corners and flag the center. With the equipment off and under instructor supervision, lay out the entire transmitter wire. Lay excess wire in a narrow U with the outward and return legs close together. Wire remaining on a spool adds inductance and can change the turn-off. Record the actual layout so that another crew could reconstruct it.
+
+In the Geonics system (Figure 27), the EM-47 supplies current to the transmitter loop. The HF-3D-1 coil feeds the ProTEM receiver through a preamplifier, and a reference cable synchronizes the receiver with the transmitter waveform. In this layout the ProTEM sits at least 6 m from the antenna. The field record includes the coil orientation, reference polarity and timing.
+
+::: {.tdem-figure #tdem-27}
+![](assets/field-05-1.svg){alt="Figure 27. The Geonics EM-47 drives the transmitter loop"}
+
+**Figure 27.** The Geonics EM-47 drives the transmitter loop. The ProTEM records the coil voltage relative to the transmitter timing reference.
+:::
+
+In the WalkTEM setup, input A receives the signal from the rigid RC-5 and input B from the RC-200 wire loop (Figures 25 and 28). The 10 m receiver is centered in the 40 m transmitter, leaving 15 m between parallel sides. A damping resistor limits oscillations of the transmitter circuit after switching. The receiver calibration for each channel accounts for its effective area, which depends on the number of turns as well as the dimensions of the coil.
+
+::: {.tdem-figure #tdem-28}
+![](assets/field-06-1.svg){alt="Figure 28. The WalkTEM system includes a rigid receiver that occupies the center of the larger wire receiver in Figure 25."}
+
+**Figure 28.** The WalkTEM system includes a rigid receiver that occupies the center of the larger wire receiver in Figure 25.
+:::

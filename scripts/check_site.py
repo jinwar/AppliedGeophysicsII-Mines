@@ -26,13 +26,21 @@ for page in ROOT.rglob("*.html"):
     if notion_link.search(unescape(page.read_text())):
         errors.append(f"{page.relative_to(ROOT)} contains a Notion workspace link")
 
-for name in ('index.html','sampling-fourier/notes.html'):
+for name in ('index.html','sampling-fourier/notes.html','tdem/notes.html'):
     path=ROOT/name
     assert path.exists(),name
     checker=Check(path);checker.feed(path.read_text())
     if name!='index.html':
         assert checker.experiments==2,(name,checker.experiments)
-        assert checker.frames==0,'Apps must load only on explicit click'
+        if name=='tdem/notes.html':
+            html=unescape(path.read_text())
+            for video in ('xcqRhKbFW7Q&t=265s','TlZFGVETQrM'):
+                assert 'https://www.youtube.com/watch?v='+video in html, video
+            for app in ('eddy_currents.html','tdem_browser.html'):
+                assert 'data-url="https://jinwar.github.io/AppliedGeophysics_demos/'+app+'"' in html, app
+            assert len(set(re.findall(r'id="tdem-([0-9]+)"',html)))==25, 'Check TDEM figure blocks'
+        else:
+            assert checker.frames==0,'Apps must load only on explicit click'
 assert 'http-equiv="refresh"' in (ROOT/'sampling-fourier/slides.html').read_text(), 'Old slide links should redirect'
 for name in ('index.html','sampling-fourier/notes.html'):
     assert 'https://docs.google.com/presentation/d/1UL58TUpukVi76TyEnU4uh_rxnyF089eewWdMRLCjWpk/present' in (ROOT/name).read_text(), f'Missing Week 2 Google Slides link in {name}'
