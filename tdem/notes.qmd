@@ -131,9 +131,9 @@ In conducting rock the circulating electric field drives **eddy currents**. Thes
 *Figure 9. Magnetic braking.* Motion of a magnet relative to a conductor changes the magnetic flux and induces circulating currents. The magnetic force opposes the relative motion. [Demonstration](https://www.youtube.com/watch?v=H310MWSWxF0)
 
 ::: {.tdem-figure #tdem-10}
-![](assets/tdem-finite-turnoff.svg){alt="Figure 10. The dashed line shows an ideal instantaneous shutoff"}
+![](assets/tdem-finite-turnoff.svg){alt="Figure 10. Transmitter current steps from 1 A to zero at time zero"}
 
-**Figure 10.** The dashed line shows an ideal instantaneous shutoff. The solid line represents a 50 μs ramp. Both reach zero current at the origin of the off-time axis.
+**Figure 10.** Ideal step in transmitter current. At time zero the current drops from 1 A to zero. The shaded interval marks the off-time.
 :::
 
 ::: {.tdem-figure #tdem-11}
@@ -142,7 +142,7 @@ In conducting rock the circulating electric field drives **eddy currents**. Thes
 **Figure 11.** The two decay curves cross. The response of the resistive ground initially exceeds that of the conductive ground, but it falls more rapidly.
 :::
 
-The end of the transmitter ramp defines zero time in Figure 10. During the ramp the receiver responds to changes in both the primary and secondary fields. Once the transmitter current has reached zero, currents in the ground continue to flow and dissipate energy as heat. Their decaying secondary field produces the signal measured during the **off-time**. The two responses in Figure 11 illustrate why the relative strength of a signal depends on the time of observation and the conductivity of the subsurface.
+In Figure 10 the transmitter current drops to zero at $t=0$. The eddy currents in the ground continue to flow and gradually lose energy as heat. As their magnetic field weakens, the changing flux induces a voltage in the receiver coil. This is the signal we measure during the **off-time**. Figure 11 shows how the signal depends on conductivity. The resistive ground gives the larger signal at first, but the conductive ground gives the larger signal later.
 
 ### Direction of the induced current
 

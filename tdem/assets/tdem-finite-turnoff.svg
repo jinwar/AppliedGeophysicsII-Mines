@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" viewBox="0 0 920 400">
-<rect width="920" height="400" fill="white"/><rect x="323" y="85" width="244" height="208" fill="#f9ecdd"/>
-<g font-family="Arial,sans-serif" font-size="21" fill="#15344a">
-<path d="M79 75 V293 H862 M323 85 V293 M567 85 V293" fill="none" stroke="#8797a3" stroke-width="1.5"/>
-<path d="M79 100 H323 L567 293 H862" stroke="#bf5329" fill="none" stroke-width="6"/>
-<path d="M79 100 H567 V293 H862" stroke="#07587f" stroke-dasharray="12 7" fill="none" stroke-width="4"/>
-<path d="M112 40 h60" stroke="#bf5329" stroke-width="6"/><text x="186" y="47">50 μs linear ramp</text>
-<path d="M520 40 h60" stroke="#07587f" stroke-dasharray="12 7" stroke-width="4"/><text x="598" y="47">Ideal step</text>
-<g text-anchor="middle"><text x="54" y="108">1</text><text x="54" y="300">0</text><text x="79" y="326">−100</text><text x="323" y="326">−50</text><text x="567" y="326">0</text><text x="811" y="326">50</text>
-<text x="455" y="377">Time relative to the end of turn-off (μs)</text>
-<text transform="translate(23 193) rotate(-90)">Current (A)</text>
-<text x="718" y="180">Receiver off-time</text><path d="M592 198 H844 l-13 -7 m13 7 l-13 7" fill="none" stroke="#15344a" stroke-width="2"/></g></g></svg>
+<title>Ideal step in transmitter current</title>
+<desc>The current is 1 A before time zero and 0 A afterward. The shaded interval marks the receiver off-time.</desc>
+<rect width="920" height="400" fill="white"/>
+<rect x="493" y="38" width="381" height="255" fill="#e6f5f3"/>
+<path d="M112 38V293H882 M106 93H112 M106 293H112 M112 293v9 M302.5 293v9 M493 293v9 M683.5 293v9 M874 293v9" stroke="#486276" stroke-width="2" fill="none"/>
+<path d="M112 93H493V293H874" stroke="#07587f" stroke-width="7" stroke-linejoin="miter" fill="none"/>
+<g fill="#15344a" font-size="25" font-family="Arial,sans-serif" text-anchor="middle">
+<text x="84" y="102">1</text><text x="84" y="301">0</text>
+<text x="112" y="332">−100</text><text x="302.5" y="332">−50</text><text x="493" y="332">0</text><text x="683.5" y="332">50</text><text x="874" y="332">100</text>
+<text x="493" y="380">Time (μs)</text>
+<text transform="translate(36 167) rotate(-90)" font-size="23">Transmitter current (A)</text>
+<text x="302.5" y="68">Steady current</text>
+<text x="683.5" y="161" fill="#006c66">Receiver off-time</text>
+<path d="M543 185H824l-14 -8m14 8l-14 8" fill="none" stroke="#006c66" stroke-width="3"/>
+</g></svg>
