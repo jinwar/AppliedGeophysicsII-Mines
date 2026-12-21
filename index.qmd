@@ -32,5 +32,6 @@ Explore sampling, spectral leakage, and time–frequency analysis through worked
 What can the decay of a magnetic field tell us about groundwater and buried conductors? Follow eddy currents after shutoff, compare layered-earth soundings, and plan a field measurement at Kafadar Field.
 
 [Read the TDEM lecture notes](tdem/notes.qmd){.btn .btn-primary}
+[Present in Google Slides](https://docs.google.com/presentation/d/1YKJBDTpCcsmGvMypWzvnmonnLCKaSqSFMXBBLx061xo/present){.btn .btn-outline-primary}
 
 [Open all interactive laboratories](https://jinwar.github.io/AppliedGeophysics_demos/)
