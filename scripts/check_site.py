@@ -26,7 +26,7 @@ for page in ROOT.rglob("*.html"):
     if notion_link.search(unescape(page.read_text())):
         errors.append(f"{page.relative_to(ROOT)} contains a Notion workspace link")
 
-for name in ('index.html','getting-started.html','week1-lab/notes.html','week1-lab/signal-sum.html','sampling-fourier/notes.html','tdem/notes.html'):
+for name in ('index.html','getting-started.html','week1-lab/notes.html','week1-lab/signal-sum.html','sampling-fourier/notes.html','tdem/notes.html','fdem/notes.html'):
     path=ROOT/name
     assert path.exists(),name
     checker=Check(path);checker.feed(path.read_text())
@@ -39,6 +39,13 @@ for name in ('index.html','getting-started.html','week1-lab/notes.html','week1-l
         assert 'signal-sum.html' in html and checker.frames >= 2
         assert 'id="task-1"' in html and 'id="agent-loop"' in html
         assert html.count('<details') >= 5 and 'Student_Learning_Record.md' in html
+        deck = re.search(r'https://docs.google.com/presentation/d/[A-Za-z0-9_-]+/present', html)
+        assert deck and deck.group() in (ROOT / 'index.html').read_text()
+    elif name == 'fdem/notes.html':
+        html = unescape(path.read_text())
+        assert checker.experiments == 1 and checker.frames == 0
+        assert 'data-url="https://jinwar.github.io/AppliedGeophysics_demos/fdem_browser.html"' in html
+        assert len(set(re.findall(r'src="[^"]*assets/fdem-[^"]+\.(?:png|jpg)"', html))) == 14
         deck = re.search(r'https://docs.google.com/presentation/d/[A-Za-z0-9_-]+/present', html)
         assert deck and deck.group() in (ROOT / 'index.html').read_text()
     elif name.endswith('/notes.html'):

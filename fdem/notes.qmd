@@ -1,0 +1,389 @@
+---
+title: "Week 5 · Frequency-domain electromagnetics (FDEM)"
+author: "Drafted by AI; edited and modified by Ge Jin"
+institute: "Colorado School of Mines"
+---
+
+[Present in Google Slides](https://docs.google.com/presentation/d/10nWiXJBzvY5gltY5zsMlEbliJPl5k34-faxhb9WP8eY/present) · [Lecture collection](../index.qmd)
+
+```{=html}
+<style>
+.fdem-figure {margin:1.6rem 0 2rem;break-inside:avoid}
+.fdem-figure img {display:block;max-height:620px;max-width:100%;height:auto;margin:0 auto}
+.fdem-figure p:last-child {font-size:.94rem;line-height:1.5;color:#354f60}
+.experiment iframe {height: min(1050px,85vh)}
+</style>
+<script src="../shared/experiments.js"></script>
+```
+
+In the previous lecture, we used a large transmitter loop to estimate how electrical conductivity changes with depth. Moving and setting up such a loop at hundreds of measurement locations can be time-consuming.
+
+What if our primary objective is to rapidly map shallow conductivity variations across a field? Could we use a small instrument that continuously measures ground conductivity as we walk?
+
+One widely used solution is frequency-domain electromagnetics (FDEM).
+
+## 1. From TDEM to FDEM
+
+A time-domain electromagnetic (TDEM) survey uses a rapid change in transmitter current to induce currents in the Earth. After the transmitter switches off, we record the decaying magnetic response of these **eddy currents**. Early and late parts of the transient sample different volumes of the ground.
+
+In **frequency-domain electromagnetics (FDEM)** the transmitter drives a sinusoidal current through a coil. Its magnetic field changes continuously, so it keeps inducing currents in the ground. Once the response settles into a repeating pattern, the receiver sees an oscillation at the transmitter frequency. We measure its amplitude and phase relative to a reference signal.
+
+::: {.fdem-figure}
+![](assets/fdem-01.png){alt="Figure 1. Pulse shutoff and decay in TDEM compared with continuous FDEM oscillations."}
+
+**Figure 1.** Transmitter (Tx) current and receiver (Rx) response. The TDEM receiver follows the decay after shutoff at time zero. In FDEM, the transmitter and receiver operate together. The signals are schematic, with the phase shift exaggerated for clarity. [Background on FDEM](https://www.epa.gov/environmental-geophysics/frequency-domain-electromagnetic-fdem)
+:::
+
+In the portable FDEM instruments shown in Figure 2, the transmitter and receiver coils are mounted on the same frame. As we walk across a field, the instrument records apparent conductivity without requiring electrodes in the ground. By walking along parallel lines, we can map areas of higher conductivity that may indicate saline groundwater or shallow clay-rich sediment.
+
+::: {.fdem-figure}
+![](assets/fdem-02.png){alt="Figure 2. Spacings of the transmitter and receiver coils on EM31-MK2 and EM38-MK2 instruments."}
+
+![](assets/fdem-02-field.jpg){alt="Figure 2. USGS field scientist carrying a rigid FDEM instrument at the Callahan Mine."}
+
+**Figure 2.** Coil locations along two portable instruments. The [Geonics EM31-MK2](https://geonics.com/html/em31-mk2.html) has one transmitter–receiver pair. The [EM38-MK2](https://geonics.com/html/em38.html) has receivers at 0.5 and 1 m, so it makes two measurements at each station. The schematic shows the coil centers. Below it, a USGS field scientist carries an FDEM instrument at the Callahan Mine. The rigid frame keeps the coil spacing fixed as she walks. [Photograph by USGS, 2017, via EPA](https://www.epa.gov/environmental-geophysics/frequency-domain-electromagnetic-fdem).
+:::
+
+## 2. What does the receiver measure?
+
+### The primary and secondary fields
+
+The transmitter coil produces the **primary magnetic field**. Part of this field passes directly through the receiver coil. The changing primary field also induces electric fields in the ground. Where the ground conducts electricity, those electric fields drive eddy currents, which produce a **secondary magnetic field**.
+
+::: {.fdem-figure}
+![](assets/fdem-03.png){alt="Figure 3. Direct primary field and secondary field from eddy currents reaching the receiver."}
+
+**Figure 3.** The receiver senses the transmitter and the induced currents together. The blue and green arrows show how the two signals reach the receiver. The orange arrow indicates current circulation at one instant. It reverses half a cycle later. [Principle of electromagnetic induction](https://www.geonics.com/pdfs/technicalnotes/tn6.pdf)
+:::
+
+A receiver coil develops a voltage as magnetic flux through it changes. At a known frequency, the instrument can use the coil calibration to relate that voltage to the magnetic field along the coil axis. If $H_p$ and $H_s$ represent the primary and secondary components along that axis, then
+
+$$
+H_{\mathrm{total}}=H_p+H_s.
+$$
+
+The challenge is that the primary signal can be much larger than the secondary signal. The transmitter current and coil geometry provide a reference for the direct coupling. By compensating for that coupling and comparing the remainder with the reference, the instrument can measure a small secondary field while the transmitter is running.
+
+### One frequency, two numbers
+
+Recall how a Fourier coefficient describes a sinusoid using two numbers. We can make the same comparison at a single frequency. Take the primary field as our phase reference and write the normalized secondary field as
+
+$$
+\frac{H_s}{H_p}=I+iQ,\qquad i^2=-1.
+$$
+
+The **in-phase component** $I$ is the part aligned with the reference. The **quadrature component** $Q$ is the part a quarter cycle away. Both are dimensionless. For small signals, instruments often report the ratio in parts per million (ppm).
+
+With the convention $e^{i\omega t}$ and a cosine reference, a normalized secondary signal has the form
+
+$$
+I\cos(\omega t)-Q\sin(\omega t),\qquad \omega=2\pi f.
+$$
+
+::: {.fdem-figure}
+![](assets/fdem-04.png){alt="Figure 4. Sinusoid and its in-phase and quadrature components on a complex plane."}
+
+**Figure 4.** A primary reference and a secondary signal over one cycle (left). The same secondary signal is a vector with horizontal component 0.30 and vertical component 0.40 (right). Its length is 0.50. These large values make the two components easy to see. The example is a signal decomposition, independent of the ground model. [FDEM field components](https://www.epa.gov/environmental-geophysics/frequency-domain-electromagnetic-fdem)
+:::
+
+The distinction matters because the instrument uses one particular component, quadrature, to estimate ground conductivity under the conditions described next.
+
+## 3. From quadrature to apparent conductivity
+
+### When is quadrature proportional to conductivity?
+
+The **skin depth** $\delta$ is the distance over which the amplitude of a plane electromagnetic wave in a uniform conductor falls to $1/e$, about 37% of its initial value. In the conductive regime,
+
+$$
+\delta=\sqrt{\frac{2}{\omega\mu\sigma}}=\frac{1}{\sqrt{\pi f\mu\sigma}}.
+$$
+
+Here $f$ is frequency in hertz, $\mu$ is magnetic permeability, and $\sigma$ is conductivity in S/m. We use skin depth as a length scale to compare with the coil spacing $s$. Their ratio is the **induction number**.
+
+$$
+\beta=\frac{s}{\delta}=s\sqrt{\pi f\mu\sigma}.
+$$
+
+When $\beta\ll 1$, the transmitter field drives currents whose strength is approximately proportional to conductivity. The effect of those currents on the electric field driving them is small. This is the **low-induction-number (LIN) approximation**.
+
+For the two coplanar configurations considered here, with the coils at ground level over a nonmagnetic half-space, the LIN relationship is
+
+$$
+Q\approx\frac{\omega\mu_0s^2}{4}\sigma,
+\qquad \mu_0\approx4\pi\times10^{-7}\ \mathrm{H/m}.
+$$
+
+Portable FDEM ground conductivity instruments such as the [EM31 and EM34](https://www.geonics.com/pdfs/technicalnotes/tn6.pdf) are commonly designed to operate at low induction numbers. Designers pair the coil spacing with an operating frequency that keeps the spacing small compared with the skin depth over the expected range of ground conductivities. The instrument can then use the measured quadrature to estimate the conductivity of a uniform half-space that would give the same reading. We call this the **apparent conductivity**.
+
+$$
+\boxed{\sigma_a\approx\frac{4Q}{\omega\mu_0s^2}}
+$$
+
+### A reading from an EM31-MK2
+
+Suppose the quadrature reading is 1,300 ppm. First convert the ratio to $Q=1{,}300\times10^{-6}=0.0013$. The coil spacing is 3.66 m and the operating frequency is 9,800 Hz.
+
+$$
+\sigma_a\approx\frac{4(0.0013)}{2\pi(9800)(4\pi\times10^{-7})(3.66)^2}
+=0.00502\ \mathrm{S/m}.
+$$
+
+Multiplying by 1,000 gives **5.02 mS/m**. Uniform ground of approximately this conductivity would reproduce the reading. A shallow resistive layer over conductive sediment could also give the same reading.
+
+::: {.fdem-figure}
+![](assets/fdem-05.png){alt="Figure 5. The EM31-MK2 conversion from 1,300 ppm to 5.02 mS/m."}
+
+**Figure 5.** The ideal LIN conversion for the [EM31-MK2](https://geonics.com/html/em31-mk2.html). Start at 1,300 ppm on the vertical axis, move across to the line, and read apparent conductivity on the horizontal axis. The slope depends on the instrument geometry and frequency. [McNeill, 1980](https://www.geonics.com/pdfs/technicalnotes/tn6.pdf)
+:::
+
+### How instrument designers pair spacing and frequency
+
+The EM31-MK2 has a fixed spacing and frequency. With the [EM34-3](https://geonics.com/html/em34-3.html), two operators can separate the coils by 10, 20 or 40 m. Each spacing has a designated frequency. The table gives induction numbers calculated for the same uniform, nonmagnetic ground at 10 mS/m.
+
+| Instrument | Spacing (m) | Frequency (Hz) | Induction number |
+| --- | --- | --- | --- |
+| EM31-MK2 | 3.66 | 9,800 | 0.072 |
+| EM34-3 | 10 | 6,400 | 0.159 |
+| EM34-3 | 20 | 1,600 | 0.159 |
+| EM34-3 | 40 | 400 | 0.159 |
+
+**Pause and predict.** All three EM34-3 settings have the same induction number. Does that mean all three see the same depth? Keep this question in mind as we change the positions of the coils.
+
+## 4. How deep does an FDEM instrument see?
+
+### Rotating both coils
+
+A small current loop behaves like a magnetic dipole whose axis is perpendicular to the plane of the loop. Rotating the loop changes the field pattern in the ground. Rotating the receiver also changes which component of the secondary field it senses.
+
+- In the **horizontal coplanar (HCP)** configuration, both coils lie flat. Their magnetic dipole axes are vertical.
+- In the **vertical coplanar (VCP)** configuration, both coils stand on edge in the same vertical plane. Their magnetic dipole axes are horizontal and perpendicular to the line joining the two coils.
+
+::: {.fdem-figure}
+![](assets/fdem-06.png){alt="Figure 6. HCP coils lie flat and VCP coils stand on edge."}
+
+**Figure 6.** Coil planes and magnetic dipole axes. The orange arrows indicate vertical axes. The dots indicate axes pointing out of the page. HCP and VCP name the **coil planes**, which explains why a field manual may also refer to HCP as the vertical dipole mode. [Geonics technical note 19](https://geonics.com/pdfs/technicalnotes/tn19.pdf)
+:::
+
+### How much does each depth contribute?
+
+Imagine making a thin horizontal layer a little more conductive while keeping everything else fixed. If the reading changes substantially, the instrument has high **sensitivity** to that layer. Repeat the thought experiment at different depths and we obtain a depth sensitivity curve.
+
+Let $z$ denote depth measured downward from the ground surface and let $u=z/s$ be depth in units of coil spacing. Under LIN for coils at the surface over horizontal, nonmagnetic layers, the **weight per meter** is
+
+$$
+K_{\mathrm{HCP}}(z)=\frac{4u}{s(1+4u^2)^{3/2}},
+$$
+
+$$
+K_{\mathrm{VCP}}(z)=\frac{2}{s}\left(1-\frac{2u}{\sqrt{1+4u^2}}\right).
+$$
+
+For a thin layer of thickness $\Delta z$, its weight is approximately $K(z)\Delta z$. The weight is dimensionless. Adding the weights of all layers from the surface to infinite depth gives one.
+
+The VCP curve peaks at the surface. The HCP curve starts at zero, reaches its maximum near $0.35s$, and then decreases. For a coil spacing of 20 m, a thin layer near 7 m depth has the largest effect on HCP. However, a layer at 20 m depth can still affect the reading.
+
+**Coil height matters.** The HCP and VCP sensitivity equations above assume that both coil centers are at ground level. In this case, the depth $z$ below the ground surface is also the vertical distance from the coils to the layer. If both coil centers are at height $H$ above the ground, use $u=(z+H)/s$. For example, a layer 2 m below the surface is 3 m below coils carried 1 m above the ground.
+
+### How much of the reading comes from below a boundary?
+
+When a borehole identifies a layer boundary, it is often more useful to know the combined weight of everything beneath it. We call this the **cumulative sensitivity below depth** $z$, written $R(z)$.
+
+$$
+R_{\mathrm{HCP}}(z)=\frac{1}{\sqrt{1+4u^2}},
+\qquad
+R_{\mathrm{VCP}}(z)=\sqrt{1+4u^2}-2u.
+$$
+
+At the surface, both functions equal one because all the ground lies below us. At great depth they approach zero. The weight of any layer between depths $z_1$ and $z_2$ is $R(z_1)-R(z_2)$.
+
+::: {.fdem-figure}
+![](assets/fdem-07.png){alt="Figure 7. At 20 m spacing, 64% of HCP weight and 36% of VCP weight lie below 12 m."}
+
+**Figure 7.** Weight per meter (left) and cumulative weight below depth (right) for a 20 m spacing. The shaded interval is the upper 12 m. At the dashed line, HCP gives the material **below** 12 m about 64% of the weight. VCP gives it about 36%. Calculated from [McNeill’s response functions](https://www.geonics.com/pdfs/technicalnotes/tn6.pdf).
+:::
+
+The percentages describe how much each layer’s **conductivity is weighted**. If two layers conduct very differently, the more conductive layer may supply most of the measured signal even when its weight is small. The long tails in Figure 7 also explain why a single depth of investigation is only a convenient summary.
+
+### Moving the coils farther apart
+
+::: {.fdem-figure}
+![](assets/fdem-08.png){alt="Figure 8. HCP and VCP depth sensitivities broaden with increasing spacing."}
+
+**Figure 8.** Depth sensitivities at the three [EM34-3 spacings](https://geonics.com/html/em34-3.html). The vertical scales match. The horizontal scales differ because VCP places more weight near the surface. Each curve integrates to one over the entire half-space. [Response functions](https://www.geonics.com/pdfs/technicalnotes/tn6.pdf)
+:::
+
+At 10 m spacing the HCP peak lies at about 3.5 m. At 40 m spacing it moves to about 14 m. The curve broadens and the peak becomes lower as the weight spreads over a larger depth interval. In the field, wider spacing also increases the lateral extent of the sampled ground.
+
+### Try it in the [FDEM depth sensitivity app](https://jinwar.github.io/AppliedGeophysics_demos/fdem_browser.html)
+
+```{=html}
+<div class="experiment" data-url="https://jinwar.github.io/AppliedGeophysics_demos/fdem_browser.html" data-title="the FDEM depth sensitivity app">
+<div class="experiment-actions"><button type="button" class="start">Launch the FDEM depth sensitivity app</button><button type="button" hidden class="stop">Close demo</button></div>
+<p class="status" role="status"></p><div class="mount"></div>
+</div>
+```
+
+1. Select **Homogeneous earth**, load the experiment, and leave noise at zero. All six readings should be 5 mS/m. Why can the sensitivity curves differ while the readings agree?
+2. Select **Thin conductive cover** and load it. Before comparing the bars at 20 m, predict which orientation will read higher. Check the weight assigned to the upper 3 m.
+3. Follow the VCP readings from 10 to 40 m spacing. As the thinner surface layer receives less weight, which layer’s conductivity does the reading approach?
+
+## 5. Apparent conductivity over a layered Earth
+
+Consider a top layer of thickness $h$ and conductivity $\sigma_1$ over a lower layer of conductivity $\sigma_2$ that extends to great depth. In a two-layer model the lower layer is often called the basement. The term describes its position in this model and does not identify its rock type.
+
+The lower layer gets weight $R(h)$. The upper layer receives the remaining weight, $1-R(h)$. Our forward model for a single measurement is therefore
+
+$$
+\boxed{\sigma_a=[1-R(h)]\sigma_1+R(h)\sigma_2.}
+$$
+
+Because the weights are positive and add to one, each noise-free LIN reading must lie between the two layer conductivities. This is a useful check on your arithmetic.
+
+### Worked example · Two readings at the same station
+
+Consider a layer of dry sand over wetter sediment. Suppose the upper 12 m has conductivity 2 mS/m and the material below it has conductivity 9 mS/m. At a spacing of 20 m, $u=12/20=0.6$. Substituting into the cumulative response functions gives
+
+$$
+R_{\mathrm{HCP}}(12)=\frac{1}{\sqrt{1+4(0.6)^2}}\approx0.6402,
+$$
+
+$$
+R_{\mathrm{VCP}}(12)=\sqrt{1+4(0.6)^2}-1.2\approx0.3620.
+$$
+
+The two apparent conductivities in mS/m are
+
+$$
+\sigma_{a,\mathrm{HCP}}\approx0.3598(2)+0.6402(9)=6.48,
+$$
+
+$$
+\sigma_{a,\mathrm{VCP}}\approx0.6380(2)+0.3620(9)=4.53.
+$$
+
+HCP places more weight on the deeper, more conductive sediment. This accounts for the higher reading at the same station. If the upper layer becomes the more conductive one, the ordering reverses.
+
+::: {.fdem-figure}
+![](assets/fdem-09.png){alt="Figure 9. Apparent conductivity for uniform ground, conductive cover and conductive basement."}
+
+**Figure 9.** Three Earth models at 20 m coil spacing. Below each model, the percentage is the weight assigned to the top layer and the number following the arrow is the predicted reading in mS/m. In the uniform model, placing an imaginary boundary at 12 m has no effect. The middle and right models correspond to **Thin conductive cover** and **Conductive basement** in the [FDEM app](https://jinwar.github.io/AppliedGeophysics_demos/fdem_browser.html).
+:::
+
+There is a useful way to read the difference between the two orientations. At a common spacing,
+
+$$
+\sigma_{a,\mathrm{HCP}}-\sigma_{a,\mathrm{VCP}}
+=(R_{\mathrm{HCP}}-R_{\mathrm{VCP}})(\sigma_2-\sigma_1).
+$$
+
+For a boundary below the surface, the first factor on the right is positive. The sign of the reading difference therefore tells us whether conductivity increases or decreases across the boundary in this two-layer model.
+
+## 6. Can we recover the conductivity profile?
+
+### A least-squares inversion with a known interface
+
+Suppose a borehole gives us the interface depth of 12 m, but we do not know either layer conductivity. For each spacing and orientation, we can calculate the two layer weights before collecting any data. Combining several readings gives the linear system
+
+$$
+\mathbf d=\mathbf G\mathbf m+\boldsymbol\epsilon,\qquad
+\mathbf m=\begin{bmatrix}\sigma_1\\\sigma_2\end{bmatrix}.
+$$
+
+The vector $\mathbf d$ holds the observed apparent conductivities, $\mathbf m$ holds the unknown layer conductivities, and $\boldsymbol\epsilon$ represents measurement errors. Each row of the **sensitivity matrix** $\mathbf G$ is one pair of weights, $[1-R_i(h),\,R_i(h)]$.
+
+For example, use 10 m HCP, 10 m VCP and 40 m HCP in that order. For the noise-free conductive basement model the three equations, rounded here for display, are
+
+$$
+\begin{bmatrix}4.69\\3.40\\8.00\end{bmatrix}
+\approx
+\begin{bmatrix}
+0.6154 & 0.3846\\
+0.8000 & 0.2000\\
+0.1425 & 0.8575
+\end{bmatrix}
+\begin{bmatrix}\sigma_1\\\sigma_2\end{bmatrix}.
+$$
+
+The second row is especially sensitive to the top layer, while the third is more sensitive to the basement. Taking several readings with almost identical weights would give us much less information about the contrast between the two layers.
+
+In practice, small measurement errors usually prevent two conductivities from matching every reading exactly. **Least squares** finds the pair that minimizes the sum of the squared differences between observed and predicted readings. For observations of comparable uncertainty, the objective is
+
+$$
+\widehat{\mathbf m}=\underset{\mathbf m}{\operatorname{argmin}}\,
+\Vert\mathbf d-\mathbf G\mathbf m\Vert_2^2.
+$$
+
+If the two columns of $\mathbf G$ are independent, the ordinary least-squares solution is
+
+$$
+\widehat{\mathbf m}=(\mathbf G^{\mathsf{T}}\mathbf G)^{-1}
+\mathbf G^{\mathsf{T}}\mathbf d.
+$$
+
+### Check the fit against all six readings
+
+The table gives a simulated survey with a small amount of measurement error. Use both orientations at each spacing to build a six-row matrix. The least-squares solution gives **1.98 mS/m in the upper layer and 9.02 mS/m in the basement**. Multiplying the matrix by that model gives the predicted readings.
+
+| Spacing | HCP observed | HCP predicted | VCP observed | VCP predicted |
+| --- | --- | --- | --- | --- |
+| 10 m | 4.73 | 4.69 | 3.34 | 3.39 |
+| 20 m | 6.56 | 6.49 | 4.49 | 4.53 |
+| 40 m | 7.94 | 8.02 | 6.01 | 5.97 |
+
+All readings are in mS/m. The root-mean-square difference between the observations and predictions is 0.056 mS/m.
+
+::: {.fdem-figure}
+![](assets/fdem-10.png){alt="Figure 10. True and fitted conductivity models with six observations and predictions."}
+
+**Figure 10.** The true and estimated profiles nearly coincide (left). Orange marks show predictions for the six simulated readings (right). These observations include small errors, so they differ slightly from the noise-free [app example](https://jinwar.github.io/AppliedGeophysics_demos/fdem_browser.html).
+:::
+
+### What if the interface depth is unknown?
+
+Changing $h$ changes every weight in the matrix. We can try a few interface depths, solve for both conductivities at each depth, and compare the predictions. With the observations above, an 11 m interface and conductivities of 1.82 and 8.84 mS/m give a root-mean-square difference of just 0.028 mS/m. The fit is **better** even though the true interface is at 12 m.
+
+If the uncertainty in a single reading is about 0.1 mS/m, both models are plausible. The shallower interface allows the basement to influence the readings more strongly, and a lower basement conductivity partly offsets that change. A borehole depth can resolve this trade-off.
+
+**Check your interpretation in the app.** Load **Conductive basement** with zero noise. Select **Compare a trial model**, set the trial thickness to 12 m, leave **Keep trial thickness fixed** checked and fit the model. Compare your estimated conductivities with 2 and 9 mS/m. Repeat with another fixed thickness. Which observations are hardest to match?
+
+### From one station to an airborne survey
+
+Several coil pairs can be carried in one instrument. An airborne system such as RESOLVE suspends the transmitter and receiver coils beneath a helicopter. Multiple frequencies and coil geometries provide several measurements at each position. Inverting a sequence of soundings and arranging the resulting models along the flight line gives a vertical section. Airborne processing accounts for sensor height and the frequency response of the ground, so the surface-coil formulas above are specific to our ground survey.
+
+::: {.fdem-figure}
+![](assets/fdem-11a-resolve.jpg){alt="Figure 11a. Helicopter carrying the RESOLVE coil assembly."}
+
+**Figure 11a.** The RESOLVE instrument in flight. The long cylindrical housing beneath the helicopter contains the coils. [USGS photograph, public domain](https://www.usgs.gov/media/images/airborne-electromagnetic-sensor)
+:::
+
+::: {.fdem-figure}
+![](assets/fdem-11.png){alt="Figure 11b. Synthetic flight line with resistive fill thickening at 400 m."}
+
+**Figure 11b.** A schematic flight-line interpretation. Near 400 m along the line, resistive fill thickens above a conductive layer. The deeper resistive unit continues beneath both. Compare this synthetic section with the [USGS Cedar Rapids survey, figure 4 on sheet 1](https://doi.org/10.3133/sim3423).
+:::
+
+## 7. Why does the EM34-3 use lower frequencies at larger spacings?
+
+Return to the instrument settings in Section 3. Over the same uniform ground, doubling the spacing while keeping frequency fixed doubles the induction number. To hold the induction number constant, the frequency must decrease by a factor of four.
+
+$$
+\beta=s\sqrt{\pi f\mu\sigma}
+\quad\Longrightarrow\quad
+fs^2=\text{constant}
+\quad\Longrightarrow\quad
+f\propto\frac{1}{s^2}.
+$$
+
+This explains the sequence from 6,400 Hz at 10 m to 1,600 Hz at 20 m and 400 Hz at 40 m. The frequency change helps keep the instrument in a similar induction regime. The increased spacing changes the depth weights.
+
+::: {.fdem-figure}
+![](assets/fdem-12.png){alt="Figure 12. HCP curves for three spacings coincide after depth is divided by spacing."}
+
+**Figure 12.** HCP cumulative sensitivity at the three [EM34-3 settings](https://geonics.com/html/em34-3.html). The curves separate when plotted against depth in meters and coincide when plotted against depth divided by coil spacing. [McNeill, 1980](https://www.geonics.com/pdfs/technicalnotes/tn6.pdf)
+:::
+
+The answer to our earlier question is now visible in Figure 12. For all three spacings, material below **one coil spacing** receives about 45% of the HCP weight. That reference depth is 10 m for one setting and 40 m for another. At a fixed spacing, changing frequency within the ideal LIN approximation changes quadrature in proportion to frequency. The conversion to apparent conductivity divides by the same frequency factor, leaving the depth weights unchanged.
+
+**One field limitation.** The instrument determines the spacing and frequency, but the Earth determines conductivity. Saline groundwater or conductive clay can increase the induction number enough for the simple weighted average to lose accuracy. The [FDEM app](https://jinwar.github.io/AppliedGeophysics_demos/fdem_browser.html) uses ideal LIN responses throughout. In a field survey, the accuracy required for the interpretation determines whether a more complete calculation is needed. [Beamish, 2011](https://www.sciencedirect.com/science/article/abs/pii/S0926985111001492)
+
+A ground conductivity instrument is a practical way to investigate the upper tens of meters. What could we use to investigate the crust tens of kilometers below us? In **magnetotellurics (MT)**, we take advantage of naturally occurring electromagnetic fields and measure how the Earth responds over a wide range of periods.

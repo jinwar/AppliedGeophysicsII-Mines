@@ -45,6 +45,13 @@ What can the decay of a magnetic field tell us about groundwater and buried cond
 [Read the TDEM lecture notes](tdem/notes.qmd){.btn .btn-primary}
 [Present in Google Slides](https://docs.google.com/presentation/d/1YKJBDTpCcsmGvMypWzvnmonnLCKaSqSFMXBBLx061xo/present){.btn .btn-outline-primary}
 
+## Week 5 · Frequency-domain electromagnetics (FDEM)
+
+Why do two coil orientations give different readings at the same station? Explore how coil spacing and orientation change depth sensitivity, then estimate the conductivities of two layers from six readings.
+
+[Read the FDEM lecture notes](fdem/notes.qmd){.btn .btn-primary}
+[Present in Google Slides](https://docs.google.com/presentation/d/10nWiXJBzvY5gltY5zsMlEbliJPl5k34-faxhb9WP8eY/present){.btn .btn-outline-primary}
+
 ## Week 6 · Ground-penetrating radar (GPR)
 
 Why does a straight pipe produce an arch on a radargram? Follow a radar pulse through the ground, compare antenna frequencies, and use travel times to estimate the depth of a gas main.
