@@ -26,14 +26,22 @@ for page in ROOT.rglob("*.html"):
     if notion_link.search(unescape(page.read_text())):
         errors.append(f"{page.relative_to(ROOT)} contains a Notion workspace link")
 
-for name in ('index.html','getting-started.html','sampling-fourier/notes.html','tdem/notes.html'):
+for name in ('index.html','getting-started.html','week1-lab/notes.html','week1-lab/signal-sum.html','sampling-fourier/notes.html','tdem/notes.html'):
     path=ROOT/name
     assert path.exists(),name
     checker=Check(path);checker.feed(path.read_text())
     if name=='getting-started.html':
         assert 'downloads/AppliedGeophysicsII-Starter.zip' in path.read_text(), 'Missing starter download'
         assert 'downloads/AppliedGeophysicsII.zip' in path.read_text(), 'Missing manual download'
-    if name.endswith('/notes.html'):
+    if name == 'week1-lab/notes.html':
+        html = unescape(path.read_text())
+        assert 'https://www.youtube.com/watch?v=Ddk9ci6geSs' in html
+        assert 'signal-sum.html' in html and checker.frames >= 2
+        assert 'id="task-1"' in html and 'id="agent-loop"' in html
+        assert html.count('<details') >= 5 and 'Student_Learning_Record.md' in html
+        deck = re.search(r'https://docs.google.com/presentation/d/[A-Za-z0-9_-]+/present', html)
+        assert deck and deck.group() in (ROOT / 'index.html').read_text()
+    elif name.endswith('/notes.html'):
         assert checker.experiments==2,(name,checker.experiments)
         if name=='tdem/notes.html':
             html=unescape(path.read_text())

@@ -18,6 +18,15 @@ Follow radar echoes beneath a glacier, trace seawater intrusion along a coastlin
 [Read the Week 1 Lecture 2 notes](earth-structure/notes.qmd){.btn .btn-primary}
 [Present in Google Slides](https://docs.google.com/presentation/d/1pq-aJsQMK6wqnvxlCu0pNKBd29alVTWBSMXalU8Ogas/present){.btn .btn-outline-primary}
 
+## Week 1 Lab · Your own JARVIS
+
+When should a seismic echo arrive? Check an AI agent’s prediction, then set up your own agent to run Python and explore how two waves add or cancel.
+
+[Read the Week 1 lab notes and instructions](week1-lab/notes.qmd){.btn .btn-primary}
+[Present in Google Slides](https://docs.google.com/presentation/d/12Es6wapLlj8-61UUbmxBIJBsxFnCHqL_2rbCn7D2_Mk/present){.btn .btn-outline-primary}
+
+**Friday lab · 30-minute introduction and 150 minutes of hands-on work**
+
 ## Week 2 · Sampling and Fourier analysis
 
 How do acquisition choices change what we can infer from a recorded signal?

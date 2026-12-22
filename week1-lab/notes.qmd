@@ -1,0 +1,369 @@
+---
+title: "Week 1 Lab · Your own JARVIS"
+subtitle: "An introduction to AI agents in applied geophysics"
+author: "Drafted by AI; edited and modified by Ge Jin"
+institute: "Colorado School of Mines"
+toc-depth: 2
+---
+
+[Present in Google Slides](https://docs.google.com/presentation/d/12Es6wapLlj8-61UUbmxBIJBsxFnCHqL_2rbCn7D2_Mk/present) · [Lecture collection](../index.qmd)
+
+**Friday lab · 30-minute introduction and 150 minutes of hands-on work**
+
+# Part I · Your own JARVIS
+
+## 1. How far away is science fiction? · 5 min
+
+<iframe title="Iron Man 2 clip with Tony Stark and JARVIS" width="100%" style="aspect-ratio:16/9;border:0;" src="https://www.youtube-nocookie.com/embed/Ddk9ci6geSs" allowfullscreen></iframe>
+
+[Watch the clip from *Iron Man 2* (2010) on YouTube](https://www.youtube.com/watch?v=Ddk9ci6geSs)
+
+**How far do you think we are from working with a computer the way Tony Stark works with JARVIS?** Fifty years? Twenty? Ten? Five? Make your guess before opening the answer.
+
+<details>
+<summary>How long do we have to wait?</summary>
+
+**We are already there.**
+
+The flying suit will have to wait. But you can sit down at a computer today, describe a scientific problem in ordinary language, ask the computer to build a model, examine the result together, and change the experiment while you talk.
+
+Watch who decides what to look at next. That part of Tony Stark’s job is yours today.
+
+</details>
+
+By the end of this lab, you should be able to set up an AI agent of your choice, ask it to work with files and run a Python program, and check whether the result makes physical sense.
+
+## 2. How can you get an AI agent? · 3 min
+
+Choose the tool you want to work with. For today’s tests, it needs to open a project folder, create and edit files, run Python, and let you inspect the results. You can use a local folder or a hosted workspace from which you can save your work. A chat window that only displays code leaves the execution step to you.
+
+### Paid subscriptions
+
+Both options below have a US monthly price of **\$20**. Plans have usage limits.
+
+| Subscription | Agent | Setup guide |
+| --- | --- | --- |
+| [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) | OpenAI Codex | [Open a project and select Codex](https://developers.openai.com/codex/quickstart/) |
+| [Claude Pro](https://claude.com/pricing) | Claude Code | [Get started with Claude Code](https://code.claude.com/docs/en/quickstart) |
+
+### Free access and student benefits
+
+[**OpenAI Codex for Students**](https://developers.openai.com/community/students). Eligible students enrolled at a US or Canadian university and living in either country can verify their enrollment with a university email address. The one-time offer provides \$100 in Codex credits, valid for 12 months. You can claim it with a free ChatGPT account. The credits cover additional Codex use only.
+
+[**GitHub Copilot Student**](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students). Apply through [GitHub Education](https://github.com/settings/education/benefits). After verification, activate the free student benefit. Verification and activation are separate steps and can take several days. In [Visual Studio Code](https://code.visualstudio.com/), sign in to GitHub and [start an agent session](https://code.visualstudio.com/docs/agents/quickstart). If approval is pending, a free account with limited usage may be enough for today’s tests.
+
+### Access through Mines
+
+You can already use [Google Gemini](https://gemini.google.com/) and Microsoft Copilot with your Mines credentials. Microsoft Copilot and GitHub Copilot Student are separate services. See [Mines guidance for students](https://academicaffairs.mines.edu/student-ai-guidance/).
+
+Mines may expand student access through Gemini Enterprise around March 2027. The timing and the agent tools available to students are still unconfirmed. For this lab, check what your account can do today using Task 1.
+
+*Access information checked in December 2026. Follow the provider links for current availability, pricing, and limits.*
+
+## 3. Meet your JARVIS · 5 min
+
+For the demonstration, we’ll open the `AppliedGeophysicsII` folder from the [student starter package](https://jinwar.github.io/AppliedGeophysicsII-Mines/downloads/AppliedGeophysicsII-Starter.zip). The agent can read the course instructions here and save our experiment in `My_Labs/Lab01`. Watch how the trace changes as we change the model. You’ll set up your own copy in Task 1.
+
+### Predict the echo time
+
+Imagine a seismic source and a receiver at the same point at the surface. A wave travels straight down to a horizontal boundary and reflects back to the receiver. The rock above the boundary has a constant wave speed of 2,000 m/s. **If the boundary is 100 m deep, when should the echo arrive?**
+
+Here is a request we can give an agent during the live demonstration.
+
+> Write and run a short Python program that plots a synthetic seismic trace from 0 to 0.4 s. Show a short pulse centered at the reflection time for a horizontal boundary 100 m deep. The source and receiver are together at the surface. Use a constant speed of 2,000 m/s. Label the axes, mark the center of the pulse, and save the plot. Show me how you calculated the arrival time.
+
+A **trace** is the signal recorded at one receiver as a function of time. Here we construct a simple synthetic trace by placing a pulse at the predicted time. We can check the prediction before the program finishes. The wave travels 100 m down and 100 m back up.
+
+$$
+t=\frac{2d}{v}=\frac{2(100\,\mathrm{m})}{2{,}000\,\mathrm{m/s}}=0.10\,\mathrm{s}
+$$
+
+Now change just one thing. Which way should the pulse move?
+
+> Move the boundary to 200 m. Keep the velocity and time axis fixed. Plot the original and new traces together and label each depth.
+
+The second pulse should arrive at 0.20 s. We can now ask a more interesting question. **Could the first boundary still be 100 m deep and produce the same 0.20 s arrival?** Try a velocity of 1,000 m/s. Two models can explain the same arrival. The agent can draw both traces, but the travel time alone cannot tell us which model describes the ground.
+
+### Follow the wave to the receiver
+
+Now let’s go a bit further by adding more geophysical domain knowledge to the prompt and building a more sophisticated interface and visualization.
+
+A **finite-difference method** (which you will learn in GPGN436) divides the model into a grid. At each time step, the program uses the pressure at neighboring points and the pressure at earlier times to calculate the next pressure field. Each frame of the animation shows pressure across the grid at one instant. Reading the pressure at the receiver at every time step gives us a synthetic trace.
+
+Give the agent a follow-up task in the same project.
+
+> Extend the existing program with a finite-difference simulation of the 2D acoustic wave equation. Start with a horizontal boundary 100 m below the source and receiver level. Use 2,000 m/s above it and 3,000 m/s below it. Use a short Ricker pulse and mark the time of its peak as zero. Choose a stable time step and absorb outgoing waves at the edges of the grid.
+
+> Start a local web server on `localhost` and give me the URL. In the browser, let me click to place the source and receiver independently in the upper layer, as well as move the depth of the interface. When I press Run, animate the pressure field on the left. On the right, draw the pressure recorded at the receiver up to the same instant. Show both positions, the boundary, and the elapsed time. Let me pause, move either point, and rerun the simulation. Preserve the original trace plot for comparison.
+
+**Try it.** Keep the source fixed. Place the receiver 100 m away at the same depth. Which wave reaches it first? Pause when the direct wave passes the receiver, then resume and watch for the reflection. The direct path is 100 m long, so its travel time is 0.050 s. The reflection point lies halfway between the source and receiver. Each leg of the path goes 50 m horizontally and 100 m vertically. The total distance is about 224 m, so look for the reflection near 0.112 s.
+
+Now move the receiver farther away at the same depth. Predict how each arrival will shift before pressing Run. What feature of the wavefield helps you identify each pulse on the trace?
+
+## 4. How does an AI agent work? · 5 min {#agent-loop}
+
+A **large language model** (LLM) learns patterns in language and code during training. When you send it a request, it generates a response a small piece at a time. Each piece, called a **token**, may be a word, part of a word, or a punctuation mark. Using a trained model to respond to a new request is called **inference**.
+
+An **AI agent** combines a language model with tools it can use to carry out a task. In the reflection experiment, you describe the source, the receiver, and the layers. You can leave the arrival time for the agent to calculate. With a file editor and a Python interpreter, the agent can write and run the program. If a command fails, it can read the error message, revise the code, and try again. The tools and permissions available in a session determine which actions it can take.
+
+Once the program produces a trace, the agent may also examine the result and judge whether it makes physical sense. The quality of that judgment depends on the model and the question you ask.
+
+```{mermaid}
+flowchart TD
+    A["You describe the experiment"]
+    subgraph Agent["AI agent"]
+        B["Plan the simulation"] --> C["Write and run the code"]
+        C --> D{"Did the code run?"}
+        D -->|No| E["Read the error and fix the code"]
+        E --> C
+        D -->|Yes| F["Examine the synthetic trace"]
+        F --> G["Compare arrival times with theory"]
+        G --> H{"Does the agent find a discrepancy?"}
+        H -->|Yes| I["Review the assumptions and calculations"]
+        I --> C
+        H -->|No| J["Summarize the results and checks"]
+    end
+    A --> B
+    J --> K["You receive the results"]
+```
+
+**Figure 10. How an agent runs and reviews a seismic experiment.**
+
+The **context window** is the amount of information a model can consider at one time. It includes your request and may include earlier messages, files the agent has read, and output from tools. In a long conversation, earlier details may be summarized or left out.
+
+### How will the agent know where to start next time?
+
+Suppose you return to the seismic experiment tomorrow and ask the agent to plot a new trace. How will it know whether you want time in seconds or milliseconds? You can save that choice in a **project instruction file**, a short text file that the agent reads when it starts work in the project folder.
+
+[Codex](https://developers.openai.com/codex/guides/agents-md/) and [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-instructions) can use `AGENTS.md`. [Claude Code](https://code.claude.com/docs/en/memory) uses `CLAUDE.md`. The `.md` extension stands for Markdown, a plain-text format you can read and edit yourself.
+
+Keep instructions that apply across experiments in this file. For example, “Use seconds for time and label each axis with its units” applies to every trace in the lab. “Move the receiver 100 m to the right” applies to one run and belongs in your prompt. You can ask the agent to draft the file when you initialize the project, then edit it as you learn what works.
+
+With permission to edit the file, the agent can also keep it up to date as you work. You can give it a standing instruction such as “When we settle on a convention that future experiments will use, record it in this file and show me what you changed.”
+
+For example, in the wave simulation we set time zero at the peak of the source pulse. The agent can record that convention once. When you start a new conversation in the same folder, the agent can read the file and use the same time reference to compare traces, even if it has no access to the earlier conversation.
+
+When you start a lab, select `AppliedGeophysicsII` as the project folder in your AI app. If you use a terminal, go to that folder before starting the agent. You can recognize it by the file `update_course.py`. The two instruction files there, `AGENTS.md` and `CLAUDE.md`, both point to the same course tutor instructions and lecture index.
+
+For Lab 1, tell the agent, “Save my work in `My_Labs/Lab01`.” This lets the agent read the course materials and keeps your scripts, figures, and lab notes together. Record the Python command that worked on your computer in `My_Labs/Lab01/Lab_Notes.md`.
+
+You can close the app after each lab. Next time, reopen the same course project, start a new conversation, and tell the agent which lab you’re working on.
+
+## 5. Working with an agent · 7 min
+
+Suppose you ask, “Can you plot my seismic data?” The agent still needs to know where the data are, what the columns mean, and what you want to learn. It might make a reasonable guess and produce a convincing plot with the wrong units.
+
+Consider a hypothetical file called `trace.csv`. Compare the first request with this one.
+
+> I want to estimate the arrival time of an echo. Read the header and first five rows of trace.csv. Tell me what you think the columns and units are. If a unit is missing, ask me before you plot anything. Leave the original file unchanged.
+
+You have given the agent a goal and a place to start. You can now check its understanding before it makes a figure. If the first column is in milliseconds, you can give a precise follow-up instruction.
+
+> Convert time from milliseconds to seconds for the plot. Show the first 0.4 s. Mark 0.10 s as my predicted arrival, and keep the measured trace visible. Save the script and figure separately.
+
+**Make one change at a time.** If you change the depth and the velocity together, you may see no shift at all. Doubling both leaves the ratio of depth to velocity unchanged. Decide what to hold fixed before asking the agent to rerun an experiment.
+
+**Give feedback the agent can act on.** “The peak is at 0.05 s, but I expected 0.10 s. Show me the path length used in your calculation” gives the agent a specific discrepancy to investigate. Simply asking it to move the peak to 0.10 s could hide the error.
+
+**Use the agent as a tutor.** Ask it to explain an unfamiliar line of code, draw the ray path, or give you a new example to solve on your own. Try “Give me a different depth and velocity. Wait for my travel-time estimate before showing the calculation.”
+
+## 6. You still need to be Tony Stark · 5 min
+
+An agent gives you a beautifully labeled plot. The reflection from 100 m appears at 0.05 s. Its explanation says, “The wave travels 100 m at 2,000 m/s, so the answer is 0.05 s.” The arithmetic is correct. **Where is the wave at that instant?**
+
+<details>
+<summary>Check your reasoning</summary>
+
+The wave has just reached the boundary. The surface receiver will record the echo only after the wave travels back up. The agent used the one-way time. Ask it to correct the path length in the program and rerun both depths. Then check that the two arrival times are 0.10 s and 0.20 s.
+
+</details>
+
+An agent can also invent a plausible-looking reference or describe a file it never opened. This kind of unsupported output is often called a **hallucination**. Open the file, check the source, or repeat a simple calculation yourself. A second confident explanation from the same agent adds little evidence.
+
+Give the agent access only to the folder it needs. Review commands before approving them, especially if they install software, delete files, or send information elsewhere. Use synthetic signals for today’s work. Keep passwords, personal records, and restricted field data out of the conversation.
+
+**If everyone has access to JARVIS, what makes you a better scientist or engineer?**
+
+---
+
+# Part II · Set up and test your agent
+
+**Allow 150 minutes, including a 10-minute break.** Work through the five tasks in order. Use the sample prompts as starting points or write your own. What matters is that you can find the files, run the experiment again, and explain what changed.
+
+## Task 1. Set up your agent · 30 min {#task-1}
+
+### A. Open your course folder
+
+1. Choose an agent from Section 2 and sign in. If you already have a working setup, use it. If you need help with your tool, see [Getting Started](https://jinwar.github.io/AppliedGeophysicsII-Mines/getting-started.html).
+2. [Download the starter ZIP](https://jinwar.github.io/AppliedGeophysicsII-Mines/downloads/AppliedGeophysicsII-Starter.zip) and extract it once. On Windows, choose **Extract All**. On macOS, double-click the ZIP. If you already have a course folder, keep using it.
+3. Open **the folder that contains `update_course.py`** in your agent. It also contains the course instructions and a folder called `My_Labs`. Keep this course folder open throughout the semester and start a new conversation for each lab.
+
+The starter includes the tutor, a setup guide, and a report template. You’ll download the current lectures and figures separately in Step B. For now, try this prompt.
+
+> Show me the current working folder and list its contents. Read `Course_Materials/AI_Tutor_Instructions.md` and `Course_Materials/Course_Index.md`. Explain how you’ll help me learn. Find the Week 1 setup guide and show me the path to `My_Labs/Lab01`. Work in that lab folder. Run Python, print its version, and print the versions of NumPy and Matplotlib. Show me the commands and their output. Ask before installing anything.
+
+Python runs the calculations. NumPy lets us work with many sample times at once. Matplotlib draws the results. The **Python environment** is the particular installation of Python and the packages it can use. Two environments on the same computer may have different packages.
+
+**Check.** Find `My_Labs/Lab01` inside the course folder and compare its path with the one the agent reported. Look for Python 3.9 or newer and the two package versions. If all three checks pass, go to Step B.
+
+**If the check fails, ask your agent to guide you through setup.** Stay in the same conversation so the agent can see the error. If you ran the command yourself, include the command and its error message in your request.
+
+> Help me set up Python, NumPy, and Matplotlib for this lab. Use the output above to explain what went wrong. Ask me about my computer or workspace if you need more information. Walk me through one step at a time. Tell me where to enter each command, what it does, and what I should see. Wait for my result before moving on.
+
+After fixing the problem, repeat the check in `My_Labs/Lab01`.
+
+### B. Download the lecture notes
+
+The instructor can add or revise a lecture after you’ve downloaded the starter. To get the latest published version, connect to the internet and ask your agent to run the update script.
+
+> Run `update_course.py` with Python 3.9 or newer from the main `AppliedGeophysicsII` folder. When it finishes, reopen `Course_Materials/Course_Index.md`. List the available lectures and show me the local file for Week 1, Lecture 1.
+
+You can also run `py update_course.py` on Windows or `python3 update_course.py` on macOS or Linux from the folder containing the script.
+
+**Check.** Open the course index and follow the local link to *Seeing beneath the surface*. Find the section on active and passive measurements. Your agent can read the `.qmd` file as text. You can read the [online lecture](https://jinwar.github.io/AppliedGeophysicsII-Mines/introduction/notes.html) alongside it.
+
+> Which project instructions did you find? What command should you use to run Python, what units should you use for time and frequency, and where should you save each figure?
+
+Run the same script before each new lab. It skips the large download when your files are current. Updates refresh `Course_Materials`, so save your work in `My_Labs`. If the download fails, use the [manual update instructions](https://jinwar.github.io/AppliedGeophysicsII-Mines/getting-started.html#updates).
+
+### C. Test your tutor in a new conversation
+
+Return to `My_Labs/Lab01` and ask the agent to save a short note that you can use next time.
+
+> Create `Lab_Notes.md` inside `My_Labs/Lab01`. Record the Python command that worked, the units we’ll use for time and frequency, and where to save our files. Use seconds and hertz. Put Python scripts in `code/` and plots in `figures/`. Leave the course instructions unchanged.
+
+Open the note and check its contents. Start a **new conversation** with the same course folder open. Test whether the agent can recover your setup and use the lecture to help you study.
+
+> Read `My_Labs/Lab01/Lab_Notes.md` and tell me how to rerun a Python script for this lab. Use Week 1, Lecture 1 to give me a new survey example. Ask me whether the measurement is active or passive. Wait for my answer, then explain the reasoning and point me to the relevant passage.
+
+Find the passage yourself and compare it with the feedback. If the agent missed the course instructions, ask it to read `Course_Materials/AI_Tutor_Instructions.md` at the start of each conversation. For the remaining tasks, work in `My_Labs/Lab01`. All paths below are relative to that folder.
+
+<details>
+<summary>What if the setup check fails?</summary>
+
+- **The agent only prints instructions.** Look for a coding or agent session with a workspace and a terminal. Ask it to run the check again. A terminal is where you can see the commands and their output.
+- **Python cannot be found.** Ask the agent to check for `python`, `python3`, or the Windows launcher `py`. If Python is missing, use the [Python installation page](https://www.python.org/downloads/) or a workspace with Python installed.
+- **An import fails.** Ask the agent to identify the Python environment it used, then propose a project-specific environment and show the installation commands. Review the commands before approving them. See the [Matplotlib installation guide](https://matplotlib.org/stable/users/installing/index.html). Repeat the version check in that same environment.
+
+</details>
+
+## Task 2. Create, read, and edit a file · 20 min
+
+Start with a small file so you can see exactly what the agent changes.
+
+> Create `geophysics.txt` in the Lab 1 folder. Write three sentences for a student explaining how a geophysicist can use an echo to estimate depth. Save the file.
+
+Open the file yourself. Add a line with a survey name you invent, such as “Survey name — Silver Creek.” Choose your own name and save the edit without typing it into the chat.
+
+> Read geophysics.txt again from disk. What is the survey name? Summarize the explanation in one sentence here in the chat.
+
+Now ask for a specific edit.
+
+> Add one sentence explaining why the wave speed matters. Keep the existing text and survey name. Save the file and show me what changed.
+
+**Check.** Reopen the file. Did the agent find your survey name and preserve it? Your own edit gives you a way to tell whether it read the latest version.
+
+## Task 3. Generate a 10 Hz signal · 30 min
+
+A seismic receiver records many kinds of ground motion at once. We will start with a signal simple enough to check by eye. A frequency of 10 hertz (Hz) means ten complete cycles per second. The time for one cycle is the **period**.
+
+$$
+x(t)=A\sin(2\pi f t),\qquad T=\frac{1}{f}
+$$
+
+Here $A$ is amplitude, $f$ is frequency in hertz, and $t$ is time in seconds. Set $A=1$ and $f=10$ Hz. **Predict how many cycles you will see in one second and how far apart neighboring peaks will be.**
+
+> From the Lab 1 folder, create and run `code/sine_10Hz.py`. Use NumPy to generate a 10 Hz sine wave with amplitude 1, starting at zero and rising. Use 1,000 samples at 0.001 s intervals, starting at 0 s. Use Matplotlib to plot amplitude against time in seconds from 0 to 1 s. Save the plot as `figures/sine_10Hz.png`. Print the sample count and the first and last sample times.
+
+Open the PNG and the Python script. Find the line that sets the frequency. Ask the agent to explain how that number enters the calculation.
+
+**Check.** Count the cycles and measure the spacing between two peaks. The first peak should be at 0.025 s and the next at 0.125 s. The difference is 0.100 s. There are 1,000 samples, from 0.000 through 0.999 s. The next sample at 1.000 s would begin the next second of recording.
+
+## Task 4. Change one thing at a time · 40 min
+
+When two waves pass a receiver at the same time, their contributions can add together or partly cancel. We can investigate this process, called **superposition**, by adding two synthetic signals sample by sample.
+
+### A. Add a second frequency
+
+Continue in the same conversation. Before you run the program, predict how many cycles the 20 Hz signal will complete during one cycle of the 10 Hz signal.
+
+> Keep the files from Task 3. Create and run `code/two_signals.py` using the same sample times. Generate 10 Hz and 20 Hz sine waves, both with amplitude 1 and both starting at zero and rising. Plot the 10 Hz signal, the 20 Hz signal, and their sample-by-sample sum on three vertically aligned axes. Show 0 to 0.2 s and use the same amplitude limits of −2 to 2 on all three plots. Label the axes and save the figure as `figures/sum_equal.png`.
+
+**Check.** The displayed interval is only one fifth of a second. You should see two cycles in the first panel and four in the second. Pick a time when both signals are positive. Then find a time when their signs differ. What happens to the sum?
+
+### B. Change the amplitude
+
+> In `code/two_signals.py`, leave the 10 Hz signal unchanged. Add a second case with the 20 Hz amplitude reduced from 1 to 0.5. Keep the same axes. Save the second figure as `figures/sum_half.png`. Run the script once to reproduce both figures. Print both component values and their sum at 0.010 s and 0.030 s for each case.
+
+Compare the two plots before looking at the reference below. Does reducing the 20 Hz amplitude always reduce the value of the sum?
+
+<iframe title="Change the amplitude of a 20 Hz sine wave and compare the sum" src="signal-sum.html" loading="lazy" style="width:100%;height:clamp(325px, calc(50vw + 95px), 510px);border:0;"></iframe>
+
+[Open the interactive plot in a separate tab](signal-sum.html){target="_blank"}
+
+**Figure 11. Adding two signals at a receiver.** Select 1.0 or 0.5 to change the 20 Hz amplitude. Each row uses the same vertical scale. The dots mark 10 and 30 milliseconds (0.010 and 0.030 seconds). The reference uses milliseconds so the sample times are easy to read. Original course figure calculated from the sine equation in Task 3. [Sine function and radians](https://numpy.org/doc/stable/reference/generated/numpy.sin.html)
+
+<details>
+<summary>Compare your numbers with the reference</summary>
+
+| Time | 10 Hz value | 20 Hz value at full amplitude | Sum at full amplitude | Sum at half amplitude |
+| --- | --- | --- | --- | --- |
+| 10 ms | 0.588 | 0.951 | 1.539 | 1.063 |
+| 30 ms | 0.951 | −0.588 | 0.363 | 0.657 |
+
+At 10 ms, both waves are positive. Halving the second contribution makes the sum smaller. At 30 ms, the second contribution is negative. Halving it reduces cancellation, so the sum becomes larger. The peak spacing of each component stays the same in both cases.
+
+</details>
+
+Ask the agent to explain the change at 30 ms. Compare its explanation with the sign of each number in your own output. Then explain the result in your own words.
+
+## Task 5. Try an idea of your own · 20 min
+
+Choose a small task that interests you. What would you like your agent to make, test, or explain? Write down one prediction or one way to check the result before you ask. You can take the experiment in any direction.
+
+- Multiply both frequencies by 22 to produce tones at 220 and 440 Hz. Plot the first 0.02 s using a sample rate of 44,100 Hz. How many cycles of the higher tone fit into one cycle of the lower tone?
+- Add a delayed copy of a signal to simulate an echo. Can you recover the delay you chose?
+- Give the agent two identical sine waves and reverse the sign of one. Predict the sum before you plot it.
+
+Show the result, describe what you asked the agent to do, and explain how you checked its work. If an attempt failed, show the error and what you tried next.
+
+## Completion check
+
+This is a completion-based lab. Be ready to demonstrate the following using the agent you chose.
+
+- [ ] Show the Python environment check and open a Week 1 lecture from the downloaded course index.
+- [ ] Open `geophysics.txt` and identify the edit you made and the edit the agent made.
+- [ ] Show `code/sine_10Hz.py` and `figures/sine_10Hz.png`. Use two peaks to verify the frequency.
+- [ ] Rerun `code/two_signals.py` to reproduce `figures/sum_equal.png` and `figures/sum_half.png`. Explain what changed at one of the marked times.
+- [ ] Show your independent experiment and describe one check you performed yourself.
+
+### Prepare your Canvas submission
+
+Check the Lab 1 assignment in Canvas for the files to submit and the deadline. The starter includes a report template and submission guide in `Course_Materials`. If a report is requested, try this prompt.
+
+> Copy `Lab_Report_Template.md` from the course materials into the Lab 1 `report/` folder. Use our actual scripts, results, and available lab conversations to fill in the copy. Distinguish what I proposed or checked from what you did. Identify missing evidence and leave the reflection for me.
+
+Compare the draft with your plots, correct any errors, and write your own reflection. If Canvas asks for chat records, export only the Lab 1 conversations and review them for personal information. Submit the requested files yourself. Keep a copy of your work, especially if you used a hosted workspace.
+
+### Use your tutor after the lab
+
+Your lab notes tell you how to rerun an experiment. Your **learning record** tells you what you want to practice next. The starter package includes `Student_Learning_Record.md` in the main course folder. You can use it to carry questions from one lab to the next, even when you start a new conversation and the tutor cannot see your earlier chat.
+
+**After Lab 1**, ask your tutor to suggest a short entry based on your work. Check that it describes what you actually did and what you still find difficult. Edit the entry yourself or approve it before the tutor saves it. For example, after Task 4 you might write this entry.
+
+> **Lab 1 · Adding two waves**. I checked that two peaks 0.100 s apart correspond to 10 Hz. At 30 ms, I expected the sum to get smaller when I halved the 20 Hz amplitude. Instead, it rose from 0.363 to 0.657. I want to practice predicting when two waves partly cancel. Review Figure 11.
+
+**Before a written quiz or the final exam**, start a new conversation in the course folder. Give your tutor permission to use your record and ask for a fresh problem.
+
+> Read `Student_Learning_Record.md` and choose one question I wanted to revisit. Use the course notes to give me a new problem I can solve on paper. Ask one question at a time and wait for my reasoning. If I get stuck, give me a hint and let me try again. Afterward, point me to the relevant section or figure.
+
+**Try it on paper.** Here is a question your tutor might ask based on the entry above. At one instant, two waves contribute +0.80 and −0.60 to a receiver trace. If you halve the amplitude of the second wave, will the sum increase or decrease? Explain why, then calculate the sum before and after.
+
+<details>
+<summary>Check your answer after you have tried it</summary>
+
+The sum increases from $0.80-0.60=0.20$ to $0.80-0.30=0.50$. The second wave cancels less of the first. Now change the second contribution to +0.60. Can you explain why halving its amplitude has the opposite effect?
+
+</details>
+
+Save practice problems in `Exam_Preparation/` if you want to try them again later. Your learning record and practice folder are optional, private study materials. Leave them out of Canvas submissions. You’ll take written quizzes and the final exam without AI.

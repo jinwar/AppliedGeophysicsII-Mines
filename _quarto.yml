@@ -11,6 +11,7 @@ project:
     - downloads/version.json
     - shared/experiments.js
     - sampling-fourier/slides.html
+    - week1-lab/signal-sum.html
 website:
   title: Applied Geophysics II
   navbar:

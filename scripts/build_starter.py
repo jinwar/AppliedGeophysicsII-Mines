@@ -74,7 +74,9 @@ def build(root=ROOT):
         index.extend(["", "## " + title, "", f"[Local notes]({target}notes.qmd) · "
                       f"[Read online]({SITE}{section}/notes.html)", ""])
         for heading in re.findall(r"^## ([^\n]+)", notes, re.M):
-            index.append("- " + heading)
+            index.append("- " + re.sub(r" \{#[^}]+\}$", "", heading))
+        if section == "week1-lab":
+            files[target + "signal-sum.html"] = (folder / "signal-sum.html").read_bytes()
         sources = [notes]
         for include in re.findall(r"{{< include ([_\w.-]+\.html) >}}", notes):
             data = (folder / include).read_text(encoding="utf-8")

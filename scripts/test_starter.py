@@ -50,6 +50,9 @@ def check(downloads):
         for slug in release["lectures"]:
             name = f"Lecture_Notes/{slug}/notes.qmd"
             assert name in index and (course / name).is_file()
+        lab = course / "Lecture_Notes" / "week1-lab"
+        assert (lab / "signal-sum.html").is_file()
+        assert "signal-sum.html" in (lab / "notes.qmd").read_text(encoding="utf-8")
         calls.clear()
         update(root, fetch)
         assert calls == ["version.json"]

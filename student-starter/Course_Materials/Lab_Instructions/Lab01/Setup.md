@@ -1,6 +1,6 @@
 # Week 1 · Test your setup
 
-This short check prepares you for the lab. See Canvas for the complete assignment.
+Follow the [Week 1 lab notes and instructions](https://jinwar.github.io/AppliedGeophysicsII-Mines/week1-lab/notes.html) for all five tasks. Check Canvas for submission requirements and the deadline.
 
 1. With the course folder open, ask your agent to work in `My_Labs/Lab01`. Ask which project instructions it read. Compare the reported path with your file browser.
 2. Ask it to run Python and print the versions of Python, NumPy and Matplotlib. If something fails, ask for a diagnosis and one step at a time. Review proposed installations before approving them.
