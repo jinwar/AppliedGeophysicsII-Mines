@@ -1,0 +1,102 @@
+name: Package Yesan Line A
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/package-yesan-line-a.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Fetch public Zenodo release and extract the three Line A passes
+        run: |
+          curl -fsSL --retry 2 --max-time 90 'https://zenodo.org/records/21441974/files/Yesan%20test%20site%20GPR%20Raw%20data_0629.zip?download=1' -o source.zip
+          python3 -m venv .venv
+          .venv/bin/pip install --only-binary=:all: numpy==2.2.6
+          .venv/bin/python -B - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          from hashlib import md5, sha256
+          import numpy as np
+
+          assert md5(Path('source.zip').read_bytes()).hexdigest() == '6e40b0ea650b86d5802c5d393cc34c46'
+          dest = Path('Yesan_Line_A')
+          (dest / 'data').mkdir(parents=True)
+          (dest / 'README.md').write_text("""# Yesan Line A · Week 6
+
+          Data from Chang-Geun Oh, Hanseo University (2026). Original dataset and citation below.
+
+          The three NPZ files are independent antenna passes. Import `load_line` from the supplied Python module. Data keys are `distance_m`, `time_ns` and `amplitude`. Rows are time samples and columns are traces. The loader converts signed 16-bit counts to floating point so that subtraction does not overflow. The arrays have no added filtering or gain.
+
+          | Nominal MHz | Source file | Zero trace | Zero time sample |
+          | --- | --- | --- | --- |
+          | 250 | DAT_0066_A1.rd3 | 65 | 61 |
+          | 500 | DAT_0072_A1.rd3 | 96 | 49 |
+          | 800 | DAT_0069_A1.rd3 | 107 | 59 |
+
+          The source workbook and folder names identify the frequencies. The instrument headers repeat the same 500 MHz label. The coordinate arrays use the workbook values above with zero-based indexing. Distance spacing is 0.008664955 m, time spacing is 0.143344 ns, and the last station inside the 90 m line is 89.9942 m. All 384 samples are retained. Do not apply the offsets a second time.
+
+          ## Source and license
+
+          Chang-Geun Oh (2026). Field Dataset for Complementary Subsurface Sensing Using a Quantum Diamond Magnetometer and Multi-Frequency Ground-Penetrating Radar at a Full-Scale Test Site. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.21441974
+
+          Data licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. The course subset extracts Line A within 0–90 m, converts RD3 to NumPy arrays and adds coordinate vectors.
+
+          ## Field study
+
+          Chang-Geun Oh, Byunghoon Choi and Dong-Hoon Shin (2026). Reproducibility-Based Field Validation of Complementary Subsurface Sensing Using a Quantum Diamond Magnetometer and Multi-Frequency Ground-Penetrating Radar. Sensors, 26(17), 5439. https://doi.org/10.3390/s26175439
+
+          Section 2.1 and [Figure 1](https://mdpi-res.com/sensors/sensors-26-05439/article_deploy/html/images/sensors-26-05439-g001-550.jpg) describe the test road and survey layout. Section 2.4 describes radar acquisition. Section 2.2 and [Figure 2](https://mdpi-res.com/sensors/sensors-26-05439/article_deploy/html/images/sensors-26-05439-g002-550.jpg) show the target layout beneath the two survey lines. Table 2 lists the target positions and burial depths.""")
+          (dest / 'load_line.py').write_text('''"""Data access only. Build your own display, picking controls and fitting routine."""
+          from pathlib import Path
+          import numpy as np
+
+          def load_line(mhz):
+              """Return distance (m), two-way time (ns) and counts [time, distance]."""
+              if mhz not in (250, 500, 800):
+                  raise ValueError("Use 250, 500 or 800 MHz")
+              path = Path(__file__).resolve().parent / "data" / f"A_{mhz}MHz.npz"
+              with np.load(path, allow_pickle=False) as d:
+                  x, t = d["distance_m"], d["time_ns"]
+                  a = d["amplitude"].astype(float)
+              if a.shape != (len(t), len(x)):
+                  raise ValueError("Unexpected data dimensions")
+              return x, t, a
+
+          if __name__ == "__main__":
+              for f in (250, 500, 800):
+                  x, t, a = load_line(f)
+                  print(f"{f} MHz | {a.shape} | {x[0]:.3f} to {x[-1]:.3f} m | {t[0]:.3f} to {t[-1]:.3f} ns")
+          ''')
+          with ZipFile('source.zip') as src:
+              for mhz, number, ntr, x0, t0 in [(250,66,10801,65,61),(500,72,10767,96,49),(800,69,10760,107,59)]:
+                  name, = [p for p in src.namelist() if p.endswith(f'{number:04d}_A1.rd3')]
+                  a = np.frombuffer(src.read(name), '<i2').reshape(ntr,384).T
+                  x = (np.arange(ntr) - x0) * 0.0086649550706
+                  t = (np.arange(384) - t0) * 0.143343591145833
+                  keep = (x >= 0) & (x <= 90)
+                  np.savez_compressed(dest / 'data' / f'A_{mhz}MHz.npz', distance_m=x[keep],time_ns=t,amplitude=a[:,keep])
+                  from Yesan_Line_A.load_line import load_line
+                  X,T,A = load_line(mhz)
+                  assert A.shape == (384,10387) and np.array_equal(A,a[:,keep])
+                  assert X[0] == 0 and 89.99 < X[-1] < 90 and T[t0] == 0
+                  print(mhz,A.shape,X[0],X[-1],T[0],T[-1])
+          out = Path('Yesan_Line_A.zip')
+          with ZipFile(out,'w',compression=ZIP_DEFLATED) as archive:
+              for path in [dest/'README.md',dest/'load_line.py',*sorted((dest/'data').glob('*.npz'))]:
+                  archive.write(path)
+          with ZipFile(out) as archive:
+              assert len(archive.namelist()) == 5 and archive.testzip() is None
+              print(archive.namelist(),out.stat().st_size,sha256(out.read_bytes()).hexdigest())
+          PY
+      - name: Create only the new student ZIP on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' | gh api --method PUT 'repos/jinwar/AppliedGeophysicsII-Mines/contents/assignment%20data/Yesan_Line_A.zip' --input - --jq '.commit.sha'
+          import json, base64, pathlib
+          payload = base64.b64encode(pathlib.Path('Yesan_Line_A.zip').read_bytes()).decode()
+          print(json.dumps(dict(branch='main',message='Add the three Yesan GPR profiles, NumPy loader and source credits',content=payload)))
+          PY
