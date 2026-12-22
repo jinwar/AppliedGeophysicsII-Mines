@@ -12,9 +12,9 @@ jobs:
     steps:
       - name: Fetch public Zenodo release and extract the three Line A passes
         run: |
-          curl -fsSL --retry 2 --max-time 90 'https://zenodo.org/records/21441974/files/Yesan%20test%20site%20GPR%20Raw%20data_0629.zip?download=1' -o source.zip
+          curl -fsSL --retry 2 --max-time 180 'https://zenodo.org/records/21441974/files/Yesan%20test%20site%20GPR%20Raw%20data_0629.zip?download=1' -o source.zip
           python3 -m venv .venv
-          .venv/bin/pip install --only-binary=:all: numpy==2.2.6
+          .venv/bin/pip install --only-binary=:all: numpy==2.4.6
           .venv/bin/python -B - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile, ZIP_DEFLATED
@@ -100,3 +100,8 @@ jobs:
           payload = base64.b64encode(pathlib.Path('Yesan_Line_A.zip').read_bytes()).decode()
           print(json.dumps(dict(branch='main',message='Add the three Yesan GPR profiles, NumPy loader and source credits',content=payload)))
           PY
+      - name: Check the student download byte for byte
+        run: |
+          curl -fsSL --retry 3 --retry-all-errors --max-time 90 'https://raw.githubusercontent.com/jinwar/AppliedGeophysicsII-Mines/main/assignment%20data/Yesan_Line_A.zip' -o downloaded.zip
+          cmp Yesan_Line_A.zip downloaded.zip
+          unzip -t downloaded.zip
