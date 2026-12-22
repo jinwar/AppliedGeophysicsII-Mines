@@ -6,6 +6,14 @@ Spring 2027 lecture notes are authored in Quarto. Presentations are maintained i
 The separate [AppliedGeophysics_demos](https://github.com/jinwar/AppliedGeophysics_demos)
 repository owns the Panel apps. This site embeds its published browser applications.
 
+## Student setup
+
+[Getting Started](https://jinwar.github.io/AppliedGeophysicsII-Mines/getting-started.html) · [Download the course folder](https://jinwar.github.io/AppliedGeophysicsII-Mines/downloads/AppliedGeophysicsII.zip)
+
+Quarto runs `scripts/build_starter.py` before rendering. The script packages the lecture sources linked from `index.qmd` as `topic/notes.qmd`, referenced figures, local embeds, the shared experiment script and a generated topic index. Future published lectures follow that pattern. Place approved lab guides in `student-starter/Course_Materials/Lab_Instructions/LabNN/*.md`. Keep keys, unpublished drafts and assessment materials outside that directory.
+
+Run `python3 scripts/build_starter.py` then `python3 scripts/test_starter.py` for an offline package test. Generated downloads are build outputs. Each site check also tests the deployed ZIP with an offline update simulation. Changes under Course_Materials reach existing student folders through the updater. Changes to the starter's root files apply to fresh installations only.
+
 ## Week 1 · Seeing beneath the surface
 
 - [Lecture 1 notes](introduction/notes.qmd)

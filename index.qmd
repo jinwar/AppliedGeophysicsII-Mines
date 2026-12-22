@@ -2,6 +2,8 @@
 title: "Applied Geophysics II: lecture collection"
 ---
 
+**New to the course?** [Get the student starter package and set up your AI tutor](getting-started.qmd).
+
 ## Week 1 · Seeing beneath the surface
 
 How can we estimate the depth to bedrock from a vibration recorded at the surface? Compare seismic and electromagnetic measurements, then explore resolution and penetration in two animated experiments.

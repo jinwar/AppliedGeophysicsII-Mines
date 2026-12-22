@@ -1,0 +1,63 @@
+---
+title: "Getting Started"
+subtitle: "Applied Geophysics II · Spring 2027"
+toc: true
+---
+
+Set up one private folder for the semester. Your AI tutor can read the published lectures, help you run a lab, and quiz you before a written exam. You choose the agent. You can download the folder without a GitHub account.
+
+[Download the student starter package (.zip)](downloads/AppliedGeophysicsII.zip){.btn .btn-primary download="AppliedGeophysicsII.zip"}
+
+Already set up? [Update your course materials](#updates) instead of unpacking another copy over your work.
+
+## 1. Open the course folder
+
+1. Extract the ZIP in a place you can find again, such as Documents. On Windows, choose **Extract All**. On macOS, double-click the ZIP.
+2. Open the **AppliedGeophysicsII** folder that contains `README.md` and `update_course.py` in your AI agent. Keep this folder private. You only need to give the agent access to this course folder.
+3. Choose a tool that can read files, edit a project, and run Python. Setup guides are available for [Codex](https://developers.openai.com/codex/quickstart/), [Claude Code](https://code.claude.com/docs/en/quickstart), and [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agents/quickstart). If you use a hosted workspace, check that you can save your files between sessions.
+
+## 2. Start your first conversation
+
+Paste this prompt into your agent.
+
+> Read Course_Materials/AI_Tutor_Instructions.md and Course_Materials/Course_Index.md. Explain how you will tutor me. Open the Week 1 setup guide and work in My_Labs/Lab01. Show me the folder you are using, then run the Python, NumPy, and Matplotlib checks. Ask before installing anything.
+
+**Check your setup.** You should see the lab folder and three version numbers. If a check fails, give your agent the exact error and ask it to guide you one step at a time. The [Python download page](https://www.python.org/downloads/) is useful if Python is missing.
+
+Try a short experiment. Ask for a one-second plot of a 10 Hz sine wave. Before the agent explains the figure, count the cycles and measure the time between two consecutive peaks. Can you use your measurement to recover the frequency?
+
+## 3. Keep your work separate
+
+| Location | What belongs here |
+|---|---|
+| `Course_Materials/` | Published lecture sources, figures, tutor instructions, lab guides and the blank report template. Updates refresh this folder. |
+| `My_Labs/Lab01/` | Your code, figures, report and any lab conversations you save. Create a separate folder for each later lab. |
+| `Exam_Preparation/` | Your practice questions, answers and review notes. |
+| `Student_Learning_Record.md` | Your private record of concepts to revisit. Decide what to add after each lab. |
+
+Start a fresh chat for each lab with the same course folder open. Tell the agent which lab to work on. Copy the report template into your own lab folder before filling it in. Check Canvas for the assignment, deadline and required files. Keep private study notes and unrelated conversations out of your submission.
+
+## 4. Study with the lecture notes
+
+Use the [lecture collection](index.qmd) to read the notes and run the interactive experiments. Your tutor can read the local `.qmd` files as text. No Quarto installation is needed. Videos, slides, external images and live apps need an internet connection.
+
+> Use the Week 2 notes to quiz me on aliasing. Ask one new question at a time and wait for my answer. When you explain a mistake, point me to the relevant section or figure. Finish with a different example I can solve on paper.
+
+Use AI to prepare for written quizzes and the final. Complete those assessments without AI.
+
+## 5. Update your course materials {#updates}
+
+When new material is published, open your existing course folder and ask your agent:
+
+> Run update_course.py from the course folder. Tell me whether the update succeeded and show me the current lecture index. Leave my work and learning record unchanged.
+
+You can also run the command yourself from the folder containing `update_course.py`. Use Python 3.9 or newer.
+
+| System | Command |
+|---|---|
+| Windows | `py update_course.py` |
+| macOS or Linux | `python3 update_course.py` |
+
+The updater downloads course files only. It sends no student work to GitHub. If you edited the instructor materials, it stops so you can save your changes elsewhere. If the network is unavailable, keep working from the local copy and retry later.
+
+**Manual update.** Extract a fresh ZIP elsewhere. Rename your previous `Course_Materials` folder to keep a backup, then copy just the new `Course_Materials` folder into your existing course folder.

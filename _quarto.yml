@@ -1,7 +1,13 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "**/*.qmd"
+    - "*.qmd"
+  pre-render: scripts/build_starter.py
   resources:
+    - downloads/AppliedGeophysicsII.zip
+    - downloads/version.json
     - shared/experiments.js
     - sampling-fourier/slides.html
 website:
@@ -10,6 +16,8 @@ website:
     left:
       - href: index.qmd
         text: Lectures
+      - href: getting-started.qmd
+        text: Getting Started
 format:
   html:
     theme: cosmo

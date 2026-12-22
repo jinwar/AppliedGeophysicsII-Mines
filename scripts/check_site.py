@@ -26,11 +26,13 @@ for page in ROOT.rglob("*.html"):
     if notion_link.search(unescape(page.read_text())):
         errors.append(f"{page.relative_to(ROOT)} contains a Notion workspace link")
 
-for name in ('index.html','sampling-fourier/notes.html','tdem/notes.html'):
+for name in ('index.html','getting-started.html','sampling-fourier/notes.html','tdem/notes.html'):
     path=ROOT/name
     assert path.exists(),name
     checker=Check(path);checker.feed(path.read_text())
-    if name!='index.html':
+    if name=='getting-started.html':
+        assert 'downloads/AppliedGeophysicsII.zip' in path.read_text(), 'Missing starter download'
+    if name.endswith('/notes.html'):
         assert checker.experiments==2,(name,checker.experiments)
         if name=='tdem/notes.html':
             html=unescape(path.read_text())
@@ -46,3 +48,7 @@ for name in ('index.html','sampling-fourier/notes.html'):
     assert 'https://docs.google.com/presentation/d/1UL58TUpukVi76TyEnU4uh_rxnyF089eewWdMRLCjWpk/present' in (ROOT/name).read_text(), f'Missing Week 2 Google Slides link in {name}'
 assert not errors,'Broken links: '+str(errors)
 print('Rendered links, assets, and lazy experiment mounts passed.')
+
+assert 'getting-started.html' in (ROOT/'index.html').read_text()
+from test_starter import check
+check(ROOT / 'downloads')
