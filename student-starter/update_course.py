@@ -89,7 +89,8 @@ def update(root, fetch=download):
             and all((folder / p).is_file() for p in current["files"])):
         print("Course materials are current.", current["version"])
         return
-    print("Downloading updated course materials...")
+    print(f"Downloading {len(remote['lectures'])} lecture sections and course materials "
+          f"({remote['bytes'] / 1_000_000:.1f} MB)...")
     data = fetch(ARCHIVE, LIMIT)
     if digest(data) != remote["sha256"]:
         raise ValueError("Download does not match the published version. Retry later.")

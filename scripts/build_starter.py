@@ -1,4 +1,4 @@
-"""Assemble public starter materials from the published lecture list before Quarto renders."""
+"""Build a small setup ZIP and a separate full download for the course updater."""
 import hashlib
 import json
 from pathlib import Path
@@ -16,6 +16,31 @@ PRIVATE = re.compile(rb"notion(?:-file-block)?://|(?:^|[/\.])notion\.(?:so|site|
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def write_package(starter, archive, materials):
+    files = dict(materials)
+    hashes = {p: digest(data) for p, data in sorted(files.items())}
+    version = digest(json.dumps(hashes, sort_keys=True).encode())[:16]
+    files["course-version.json"] = json.dumps(
+        {"version": version, "files": hashes}, indent=2).encode()
+
+    payload = {"Course_Materials/" + name: data for name, data in files.items()}
+    for name in STATIC:
+        payload[name] = (starter / name).read_bytes()
+    for sub in ("code", "figures", "data", "report", "chat_history"):
+        payload[f"My_Labs/Lab01/{sub}/"] = b""
+    payload["Exam_Preparation/"] = b""
+
+    with ZipFile(archive, "w") as package:
+        for name, data in sorted(payload.items()):
+            if PRIVATE.search(data):
+                raise ValueError(f"Private link in {name}")
+            info = ZipInfo(PACKAGE + "/" + name)
+            info.create_system = 3
+            info.external_attr = ((0o40755 << 16) | 16) if name.endswith("/") else 0o100644 << 16
+            package.writestr(info, data, compress_type=ZIP_DEFLATED)
+    return version
 
 
 def build(root=ROOT):
@@ -65,30 +90,29 @@ def build(root=ROOT):
         index.append(f"- [{lab.parent.name} · {lab.stem}]({lab.relative_to(guides).as_posix()})")
     index.extend(["", "Check Canvas for the current assignment and submission requirements."])
     files["Course_Index.md"] = ("\n".join(index) + "\n").encode()
-    hashes = {p: digest(data) for p, data in sorted(files.items())}
-    version = digest(json.dumps(hashes, sort_keys=True).encode())[:16]
-    files["course-version.json"] = json.dumps(
-        {"version": version, "files": hashes}, indent=2).encode()
 
-    payload = {"Course_Materials/" + name: data for name, data in files.items()}
-    for name in STATIC:
-        payload[name] = (starter / name).read_bytes()
-    for sub in ("code", "figures", "data", "report", "chat_history"):
-        payload[f"My_Labs/Lab01/{sub}/"] = b""
-    payload["Exam_Preparation/"] = b""
+    # Preserve the original URL, folder layout and version protocol for existing installations.
     archive = output / (PACKAGE + ".zip")
-    with ZipFile(archive, "w") as package:
-        for name, data in sorted(payload.items()):
-            if PRIVATE.search(data):
-                raise ValueError(f"Private link in {name}")
-            info = ZipInfo(PACKAGE + "/" + name)
-            info.create_system = 3
-            info.external_attr = ((0o40755 << 16) | 16) if name.endswith("/") else 0o100644 << 16
-            package.writestr(info, data, compress_type=ZIP_DEFLATED)
+    version = write_package(starter, archive, files)
+
+    # Ship only first-use guides. A distinct manifest makes the first update fetch
+    # all published lectures, even when both archives were built on the same day.
+    setup = "Lab_Instructions/Lab01/Setup.md"
+    light = {name: files[name] for name in (*GUIDES, setup)}
+    light["Course_Index.md"] = (
+        "# Applied Geophysics II · Start here\n\n"
+        f"[Week 1 setup guide]({setup}) · [Lecture collection]({SITE})\n\n"
+        "The starter includes your tutor instructions and templates. "
+        "Run `update_course.py` from the course folder to download the latest lecture notes, "
+        "figures and lab guides. Then reopen this file for the local lecture index.\n"
+    ).encode()
+    small = output / (PACKAGE + "-Starter.zip")
+    write_package(starter, small, light)
+    print(f"Student starter: {small.stat().st_size:,} bytes (no lectures)")
     metadata = {"version": version, "sha256": digest(archive.read_bytes()),
                 "lectures": sections, "bytes": archive.stat().st_size}
     (output / "version.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-    print(f"Starter {version}: {len(sections)} lectures, {len(files)} course files, "
+    print(f"Full package {version}: {len(sections)} lectures, {len(files) + 1} course files, "
           f"{archive.stat().st_size:,} bytes")
     return metadata
 

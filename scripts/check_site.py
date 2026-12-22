@@ -31,7 +31,8 @@ for name in ('index.html','getting-started.html','sampling-fourier/notes.html','
     assert path.exists(),name
     checker=Check(path);checker.feed(path.read_text())
     if name=='getting-started.html':
-        assert 'downloads/AppliedGeophysicsII.zip' in path.read_text(), 'Missing starter download'
+        assert 'downloads/AppliedGeophysicsII-Starter.zip' in path.read_text(), 'Missing starter download'
+        assert 'downloads/AppliedGeophysicsII.zip' in path.read_text(), 'Missing manual download'
     if name.endswith('/notes.html'):
         assert checker.experiments==2,(name,checker.experiments)
         if name=='tdem/notes.html':

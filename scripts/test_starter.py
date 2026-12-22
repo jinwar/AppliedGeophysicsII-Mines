@@ -13,17 +13,18 @@ def check(downloads):
     meta = (downloads / "version.json").read_bytes()
     release = json.loads(meta)
     assert hashlib.sha256(blob).hexdigest() == release["sha256"]
+    starter = (downloads / "AppliedGeophysicsII-Starter.zip").read_bytes()
+    assert len(starter) < 25_000, "Keep the initial student download small"
     with TemporaryDirectory() as temp:
         root = Path(temp) / "AppliedGeophysicsII"
-        with ZipFile(BytesIO(blob)) as z:
+        with ZipFile(BytesIO(starter)) as z:
             assert all(name.startswith("AppliedGeophysicsII/") and ".." not in Path(name).parts
                        for name in z.namelist())
+            assert not any("/Lecture_Notes/" in p or "/assets/" in p for p in z.namelist())
             z.extractall(temp)
         course = root / "Course_Materials"
-        index = (course / "Course_Index.md").read_text(encoding="utf-8")
-        for slug in release["lectures"]:
-            name = f"Lecture_Notes/{slug}/notes.qmd"
-            assert name in index and (course / name).is_file()
+        assert "update_course.py" in (course / "Course_Index.md").read_text(encoding="utf-8")
+        assert not (course / "Lecture_Notes").exists()
         for name in ["AI_Tutor_Instructions.md", "Lab_Report_Template.md",
                      "Submission_Guidelines.md", "Lab_Instructions/Lab01/Setup.md"]:
             assert (course / name).is_file()
@@ -37,12 +38,21 @@ def check(downloads):
             assert name in ("version.json", "AppliedGeophysicsII.zip")
             return meta if name == "version.json" else blob
 
-        update(root, fetch)
-        assert calls == ["version.json"]
         personal = ["My_Labs/Lab01/code/my_lab.py", "My_Labs/Lab01/chat_history/chat.md",
                     "Exam_Preparation/practice.md", "Student_Learning_Record.md", "AGENTS.md"]
         for name in personal:
             (root / name).write_bytes(b"personal work")
+        # A first run after students have already started a lab must keep their work.
+        update(root, fetch)
+        assert calls == ["version.json", "AppliedGeophysicsII.zip"]
+        assert all((root / p).read_bytes() == b"personal work" for p in personal)
+        index = (course / "Course_Index.md").read_text(encoding="utf-8")
+        for slug in release["lectures"]:
+            name = f"Lecture_Notes/{slug}/notes.qmd"
+            assert name in index and (course / name).is_file()
+        calls.clear()
+        update(root, fetch)
+        assert calls == ["version.json"]
         manifest = course / "course-version.json"
         old = json.loads(manifest.read_bytes())
         old["version"] = "older-edition"
@@ -69,7 +79,7 @@ def check(downloads):
         assert json.loads(manifest.read_bytes())["version"] == release["version"]
         assert all((root / p).read_bytes() == b"personal work" for p in personal)
         assert not (root / "Course_Materials.previous").exists()
-        print("Starter extraction, integrity, updates and student file preservation passed.")
+        print("Lightweight setup, first download, repeat updates and student file preservation passed.")
 
 
 if __name__ == "__main__":
