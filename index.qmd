@@ -36,4 +36,11 @@ What can the decay of a magnetic field tell us about groundwater and buried cond
 [Read the TDEM lecture notes](tdem/notes.qmd){.btn .btn-primary}
 [Present in Google Slides](https://docs.google.com/presentation/d/1YKJBDTpCcsmGvMypWzvnmonnLCKaSqSFMXBBLx061xo/present){.btn .btn-outline-primary}
 
+## Week 6 · Ground-penetrating radar (GPR)
+
+Why does a straight pipe produce an arch on a radargram? Follow a radar pulse through the ground, compare antenna frequencies, and use travel times to estimate the depth of a gas main.
+
+[Read the GPR lecture notes](gpr/notes.qmd){.btn .btn-primary}
+[Present in Google Slides](https://docs.google.com/presentation/d/1tZqvIJHK90dSBRA7KTPlZxOw8nwafcZT5bwSoPRLU0g/present){.btn .btn-outline-primary}
+
 [Open all interactive laboratories](https://jinwar.github.io/AppliedGeophysics_demos/)

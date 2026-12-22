@@ -1,0 +1,440 @@
+---
+title: "Week 6 · Ground-penetrating radar (GPR)"
+author: "Drafted by AI; edited and modified by Ge Jin"
+institute: "Colorado School of Mines"
+---
+
+[Present in Google Slides](https://docs.google.com/presentation/d/1tZqvIJHK90dSBRA7KTPlZxOw8nwafcZT5bwSoPRLU0g/present) · [Lecture collection](../index.qmd)
+
+```{=html}
+<style>
+.gpr-figure {margin:1.6rem 0 2rem;break-inside:avoid}
+.gpr-figure img {display:block;max-height:620px;max-width:100%;height:auto;margin:0 auto}
+.gpr-figure p:last-child {font-size:.94rem;line-height:1.5;color:#354f60}
+.experiment iframe {height: min(1050px,85vh)}
+</style>
+<script src="../shared/experiments.js"></script>
+```
+
+Ground-penetrating radar (GPR) is a geophysical method that uses short electromagnetic pulses to image the shallow subsurface. At each survey position, a receiver records the amplitude of the returning echoes as a function of time after the pulse is transmitted.
+
+::: {.gpr-figure}
+![](assets/gpr-utilities.jpg){alt="Figure 1. A GPR profile across buried utilities"}
+
+**Figure 1.** A GPR profile across buried utilities. The arches above the gas and water mains are a classic GPR response to buried pipes.
+:::
+
+In this section, we will learn how to interpret a GPR profile like the one in Figure 1 to locate buried objects and estimate their depths.
+
+## 1. From a radar pulse to a profile
+
+A **ground-penetrating radar** (GPR) transmitter drives a brief electric current through an antenna. The changing current radiates an electromagnetic pulse. Part of the pulse travels through the air and part enters the ground. When the pulse reaches a boundary between materials with different electrical properties, some energy reflects toward the surface and the rest continues into the next material. A single pulse can therefore produce reflections from several depths.
+
+::: {.gpr-figure}
+![](assets/gpr-system.jpg){alt="Figure 2. Components of a radar system and paths of reflected waves"}
+
+**Figure 2.** Components of a radar system and paths of reflected waves. An echo from the deepest boundary crosses each shallower boundary twice, once on the way down and again on the way up. Tx and Rx denote the transmitter and receiver.
+:::
+
+The receiving antenna converts the incoming electromagnetic field into a voltage. The receiver samples and records this voltage as a function of time. The resulting time series at a single measurement location is called a **trace**. A nanosecond (ns) is $10^{-9}$ s. In that short interval an electromagnetic wave travels about 30 cm in air and often only 10 cm in soil.
+
+Each time the cart advances a small distance, the system records another trace. Plotting the traces side by side produces a **radargram**. Distance along the line increases to the right, and elapsed time increases downward. At each sample the shade of gray represents the signed amplitude of the trace.
+
+::: {.gpr-figure}
+![](assets/gpr-trace.png){alt="Figure 3. A synthetic trace and the profile from which it was taken"}
+
+**Figure 3.** A synthetic trace and the profile from which it was taken. The dashed line marks the position of the trace. A pulse near 3 ns appears at nearly the same time everywhere. The pipe echo arrives earliest at the center, whereas the reflection from the horizontal layer stays at 37 ns.
+:::
+
+Compare the trace at the left of Figure 3 with the gray column along the dashed line. The negative excursion at 20 ns gives a white band flanked by two dark bands. All three belong to one oscillating pulse, or **wavelet**. Counting each band as a separate interface would turn a single pipe into several targets.
+
+[Explore Figure 3 in the GPR lab](https://jinwar.github.io/AppliedGeophysics_demos/gpr.html). Move the antenna 1 m to the right of the pipe. Which echo arrives later, and which stays at the same time? Now drag the pipe deeper and compare the two arrivals again.
+
+```{=html}
+<div class="experiment" data-url="https://jinwar.github.io/AppliedGeophysics_demos/gpr.html" data-title="the radargram">
+<div class="experiment-actions"><button type="button" class="start">Launch the radargram</button><button type="button" hidden class="stop">Close demo</button></div>
+<p class="status" role="status"></p><div class="mount"></div>
+</div>
+```
+
+The first strong bands on a field profile often include energy that travels directly between the antennas through air or along the ground. These arrivals can obscure shallow reflections. Before measuring a travel time, we establish **time zero**, the reference for the instant the pulse enters the ground. Cable delays, electronics and the height of the antenna can all shift this reference. A 2 ns error in time zero corresponds to a 10 cm depth error at 0.10 m/ns.
+
+## 2. Why radar waves travel through the ground
+
+In time-domain electromagnetics (TDEM), we followed the spread and decay of currents after the transmitter current was switched off. In GPR, we follow a pulse from the transmitter to a reflector and back. Both experiments obey Maxwell’s equations. The distinction arises from how rapidly the field changes and how readily the ground conducts current.
+
+::: {.gpr-figure}
+![](assets/gpr-spectrum.png){alt="Figure 4. Geophysical methods on the electromagnetic spectrum"}
+
+**Figure 4.** Geophysical methods on the electromagnetic spectrum. GPR occupies part of the radio and microwave range. The upper scale gives wavelength in air. At a given frequency the wavelength is shorter in soil.
+:::
+
+### Conduction and polarization
+
+An electric field moves mobile charges through a conducting material. The resulting **conduction current density** is $\mathbf{J}_c=\sigma\mathbf{E}$, where $\sigma$ is electrical conductivity in siemens per meter (S/m). In moist soil, much of this current is carried by dissolved ions in the pore water.
+
+An electric field also shifts bound charges slightly and tends to align molecular dipoles. This process is called **polarization**. Dielectric permittivity $\varepsilon$ describes the electric response of a material. In a linear medium with constant permittivity, the **displacement current density** is $\mathbf{J}_d=\varepsilon\,\partial\mathbf{E}/\partial t$. A rapidly varying field can produce a large displacement current even where few charges are free to travel through the material.
+
+Magnetic permeability $\mu$ describes the response of the material to a magnetic field, including the alignment of magnetic dipoles. In most common soils and rocks, $\mu$ is close to the permeability of free space, $\mu_0$.
+
+In a homogeneous region away from the source, any Cartesian component $E$ of the electric field satisfies the **lossy wave equation**
+
+$$
+\nabla^2 E=\mu\sigma\frac{\partial E}{\partial t}+\mu\varepsilon\frac{\partial^2 E}{\partial t^2}.
+$$
+
+The first term on the right comes from conduction and the second from displacement current. To compare them, consider one frequency $f$ in the pulse. Each time derivative of a sinusoid multiplies its amplitude by $\omega=2\pi f$. The ratio of the magnitudes of the two terms is therefore
+
+$$
+\frac{\text{conduction}}{\text{displacement}}=\frac{\sigma}{\omega\varepsilon}.
+$$
+
+**The diffusion limit.** At low frequencies in conducting ground, $\sigma\gg\omega\varepsilon$. Neglecting the second term gives the equation used for TDEM,
+
+$$
+\nabla^2 E\approx\mu\sigma\frac{\partial E}{\partial t}.
+$$
+
+The field spreads with time. A later observation generally samples a larger volume of ground. There is no single reflected pulse whose arrival time gives the depth.
+
+**The wave limit.** At sufficiently high frequencies in resistive ground, $\sigma\ll\omega\varepsilon$. Neglecting the conduction term to estimate travel time gives
+
+$$
+\nabla^2 E\approx\mu\varepsilon\frac{\partial^2 E}{\partial t^2}.
+$$
+
+This equation supports a traveling pulse. A small conduction current can still remove appreciable energy over a long path.
+
+For example, consider soil with $\sigma=1$ mS/m and $\varepsilon=9\varepsilon_0$, where $\varepsilon_0=8.85\times10^{-12}$ F/m. The two terms have equal magnitude near $f_c=\sigma/(2\pi\varepsilon)\approx2$ MHz. At 10 kHz their ratio is about 200. At 100 MHz it is about 0.02. The same soil can support a diffusive TDEM response and a recognizable radar echo. Increasing the conductivity by a factor of 100 raises the crossover frequency by the same factor.
+
+::: {.gpr-figure}
+![](assets/gpr-fronts.png){alt="Figure 5. Four snapshots of a pulse radiated at the ground surface"}
+
+**Figure 5.** Four snapshots of a pulse radiated at the ground surface. Red and blue indicate opposite signs of the field. The wavefront in air travels farther than the wavefront in the ground in the same time. At the boundary between the two gray layers, an upgoing reflection separates from the downgoing transmitted pulse.
+:::
+
+[Open the GPR lab](https://jinwar.github.io/AppliedGeophysics_demos/gpr.html) and select **2D wave propagation** with the default pipe and layer model. Follow the Ricker pulse down to the pipe and the layer boundary. Pause at 20 ns and again at 37 ns. Which returning wave produces each pulse on the trace? Compare the wavefronts in the ground with Figure 5. The simulation omits the air above the surface.
+
+```{=html}
+<div class="experiment" data-url="https://jinwar.github.io/AppliedGeophysics_demos/gpr.html" data-title="2D wave propagation">
+<div class="experiment-actions"><button type="button" class="start">Launch 2D wave propagation</button><button type="button" hidden class="stop">Close demo</button></div>
+<p class="status" role="status"></p><div class="mount"></div>
+</div>
+```
+
+## 3. What controls velocity and penetration?
+
+### Water content and radar velocity
+
+The coefficient of the second time derivative in the wave equation is $1/v^2$. Defining relative permittivity as $\varepsilon_r=\varepsilon/\varepsilon_0$ and using $\mu\approx\mu_0$ gives the low-loss velocity
+
+$$
+v=\frac{1}{\sqrt{\mu\varepsilon}}\approx\frac{c}{\sqrt{\varepsilon_r}},\qquad c\approx0.30\ \mathrm{m/ns}.
+$$
+
+An air-filled pore has a relative permittivity close to 1. Liquid water has a relative permittivity near 80 at typical GPR frequencies. Replacing air with water therefore increases the bulk permittivity of a sand even if the grains and porosity remain unchanged.
+
+Consider a sand with $\varepsilon_r=4$ above the water table and $\varepsilon_r=25$ in the saturated zone. The corresponding velocities are 0.15 and 0.06 m/ns. A pulse takes about 6.7 ns to travel one meter through the dry sand and 16.7 ns to travel the same distance through the saturated sand. A change in water content can shift a reflection in time even when the reflecting surface stays fixed.
+
+### Electrical conductivity and loss of signal
+
+The motion of charge through a conductor converts electromagnetic energy to heat. If absorption alone reduces the amplitude of a plane wave from $A_0$ to $A$ over a path of length $s$, then
+
+$$
+A(s)=A_0e^{-\alpha s}.
+$$
+
+The **attenuation coefficient** $\alpha$ has units of inverse meters. After traveling $1/\alpha$, the amplitude falls to about 37% of its initial value. For a reflector at depth $z$ directly beneath the antenna, the pulse travels a total distance of $2z$. If $\alpha=0.5\ \mathrm{m^{-1}}$ and $z=2$ m, only $e^{-2}\approx0.14$ of the original amplitude remains from absorption alone. Geometric spreading, scattering and partial reflection reduce the returning signal further.
+
+::: {.callout-note collapse="true" title="Supplementary material · Geometric spreading"}
+
+**Geometric spreading** weakens a pulse even in a material that absorbs no energy. Imagine a point source radiating equally in all directions in uniform ground. At distance $r$, the energy of the pulse is spread over a sphere of area $4\pi r^2$. Doubling the distance spreads the same energy over four times the area. The intensity falls to one quarter, and the electric field amplitude falls to one half because intensity is proportional to amplitude squared.
+
+For a spherical wave far from the source, the amplitude at $r$ relative to that at a reference distance $r_0$ is
+
+$$
+\frac{A(r)}{A(r_0)}=\frac{r_0}{r}.
+$$
+
+This relation describes one-way propagation from a point source. The spreading of a returning echo also depends on the shape of the reflector. A long pipe, a small isolated object and a flat boundary redirect energy in different ways.
+:::
+
+**Table 1.** Representative material properties and penetration estimates from the course examples. Conductivities are in mS/m. Divide by 1,000 to use S/m in the equations.
+
+| Material | Relative permittivity | Velocity (m/ns) | Conductivity (mS/m) | Illustrative penetration (m) |
+| --- | --- | --- | --- | --- |
+| Air | 1 | 0.30 | ≈0 | Negligible absorption |
+| Fresh water | 80 | 0.033 | 0.5 | 285 |
+| Seawater | 80 | 0.01 | 3,000 | \<0.1 |
+| Ice | 3–4 | 0.16 | 0.01 | 3,000 |
+| Dry sand | 3–5 | 0.15 | 0.01 | 3,200 |
+| Saturated sand | 20–30 | 0.06 | 0.1–1 | 145 |
+| Limestone | 4–8 | 0.12 | 0.5–2 | 30 |
+| Shale | 5–15 | 0.09 | 1–100 | 1 |
+| Silt | 5–30 | 0.07 | 1–100 | 1.3 |
+| Clay | 5–40 | 0.06 | 2–1,000 | 0.2 |
+| Granite | 4–6 | 0.13 | 0.01–1 | 65 |
+| Anhydrite | 3–4 | 0.13 | 0.01–1 | 55 |
+
+The last column illustrates how widely losses can vary. The kilometer-scale entries for very resistive media represent exceptionally favorable conditions. A field system may lose a reflection much sooner because of antenna frequency, spreading, weak contrasts, noise or a thin conductive layer near the surface. The tabulated properties are approximate examples drawn from ranges. In a strong conductor such as seawater, velocity depends on frequency and the low-loss velocity formula breaks down.
+
+### Interesting history about GPR
+
+How could an aircraft flying just above a glacier appear to be hundreds of meters above the surface? A radar altimeter estimates height from the round-trip travel time of a radio pulse. Over cold, clean ice, the echo from the surface can be weak. If the instrument picks up a stronger echo from the bed, the extra travel time through the ice makes the aircraft appear higher than it is.
+
+[Reports from polar pilots](https://doi.org/10.1109/JRPROC.1962.288195) led researchers to investigate these errors. In 1957, Amory Waite and his colleagues showed that a radar altimeter could measure ice thickness. The key is to identify both echoes. If the bed echo arrives $\Delta t$ after the surface echo, the ice thickness directly below the aircraft is $h=v_{\mathrm{ice}}\Delta t/2$. For an ice velocity of 0.16 m/ns and a delay of 1,000 ns, the ice is 80 m thick.
+
+::: {.gpr-figure}
+![](assets/Hallett-R4D.jpg){alt="Figure 5a. U.S. Navy R4D after a crash at Hallett Station, Antarctica"}
+
+**Figure 5a.** A U.S. Navy R4D after a crash at Hallett Station, Antarctica. Polar aviation accidents drew attention to the difficulty of measuring height above ice. The same ability of radar pulses to penetrate ice made it possible to map the bed beneath a glacier. Photograph from J. C. Behrendt, *The Ninth Circle*, reproduced in [Turchetti et al. (2008), Figure 1](https://era.ed.ac.uk/bitstream/1842/2975/1/Siegert_Accidents%20and%20opportunities.pdf#page=3).
+:::
+
+[Try changing conductivity in the GPR lab](https://jinwar.github.io/AppliedGeophysics_demos/gpr.html). Start with the Figure 3 model and leave the antenna directly above the pipe. Increase the conductivity of layer A from 0 to 5 mS/m while keeping the permittivity and display gain fixed. Compare the amplitudes of the echoes at 20 and 37 ns before and after the change. Which echo loses a larger fraction of its amplitude? How far does each pulse travel through layer A?
+
+```{=html}
+<div class="experiment" data-url="https://jinwar.github.io/AppliedGeophysics_demos/gpr.html" data-title="the conductivity experiment">
+<div class="experiment-actions"><button type="button" class="start">Launch the conductivity experiment</button><button type="button" hidden class="stop">Close demo</button></div>
+<p class="status" role="status"></p><div class="mount"></div>
+</div>
+```
+
+## 4. Why a boundary produces a reflection
+
+A pulse moving from dry sand into saturated sand slows down. What determines how much of the pulse comes back? For this purpose we use **electromagnetic wave impedance** $\eta$, the ratio of electric to magnetic field amplitudes in a traveling plane wave. In a low-loss material,
+
+$$
+\eta=\frac{E}{H}\approx\sqrt{\frac{\mu}{\varepsilon}}.
+$$
+
+The units are ohms. For a nonmagnetic material, $\eta\approx377/\sqrt{\varepsilon_r}$ ohms. Increasing the permittivity reduces both wave speed and impedance.
+
+Consider a plane wave incident perpendicular to a flat boundary. The incident and reflected waves travel in material 1. The transmitted wave travels in material 2. Let $E_i$, $E_r$ and $E_t$ denote their signed electric field amplitudes along the same direction at the boundary.
+
+The tangential electric field must be continuous across the boundary, so $E_i+E_r=E_t$. The magnetic field of the reflected wave reverses its relation to the electric field because the wave travels in the opposite direction. Continuity of the tangential magnetic field therefore requires
+
+$$
+\frac{E_i-E_r}{\eta_1}=\frac{E_t}{\eta_2}.
+$$
+
+Solving these two equations gives the **normal-incidence reflection and transmission coefficients** for the electric field,
+
+$$
+R=\frac{E_r}{E_i}=\frac{\eta_2-\eta_1}{\eta_2+\eta_1},\qquad T=\frac{E_t}{E_i}=\frac{2\eta_2}{\eta_2+\eta_1}=1+R.
+$$
+
+When the impedances match, $R=0$. A geologic contact can therefore be difficult to see even if the two rock units look quite different in outcrop. Conversely, a sharp change in saturation within a single sand bed can produce a strong reflection.
+
+### A water table in clean sand
+
+For the dry and saturated sands in Section 3, the impedances are approximately $377/2=188.5$ ohms and $377/5=75.4$ ohms. Substituting in the equations gives
+
+$$
+R=\frac{75.4-188.5}{75.4+188.5}\approx-0.43,\qquad T\approx0.57.
+$$
+
+The minus sign indicates a **polarity reversal**. An incident positive electric field peak returns as a negative peak. Reversing the order of the two materials changes the sign of the reflection coefficient. These signs refer to the electric field. The polarity displayed on a radargram also depends on antenna wiring and the display convention.
+
+The amplitude ratio and the energy fraction describe different quantities. In the lossless approximation, the reflected fraction of the incident power is $R^2\approx0.18$. About 82% passes through the boundary. In real sand, saturation often increases gradually through a capillary fringe. Spreading the change in permittivity over a significant fraction of a wavelength can weaken the distinct reflection predicted for a sharp boundary.
+
+## 5. How antennas transmit and receive a pulse
+
+### Antenna length and radiation
+
+A simple transmitting antenna consists of two conducting arms separated by a small gap. At one instant the arms carry opposite charges, much like the plates of a capacitor. As the transmitter drives current back and forth, the charge distribution reverses. The changing electric and magnetic fields radiate away from the antenna. A short straight dipole radiates most strongly broadside to its axis and very weakly along the axis.
+
+::: {.gpr-figure}
+![](assets/gpr-antenna.jpg){alt="Figure 6. Interchangeable antenna elements for 100, 150 and 300 MHz operation"}
+
+**Figure 6.** Interchangeable antenna elements for 100, 150 and 300 MHz operation. Compare the length of the 100 MHz element with that of the 300 MHz element. The electronics remain the same while the dimensions of the radiating elements change.
+:::
+
+Antenna dimensions are set by the wavelength $\lambda=v/f$. Each arm of a simple resonant half-wave dipole is about a quarter wavelength long. Very short elements compared with $\lambda/4$ generally radiate inefficiently unless special design measures are taken. At 100 MHz the wavelength in air is 3 m, giving a quarter wavelength of 0.75 m. At 300 MHz the corresponding length is 0.25 m. Antenna shape, loading, housing and proximity to the ground affect the final dimensions and bandwidth.
+
+The field also extends above the ground. A fence, a parked vehicle or a building can return an echo that appears on the same record as a buried target. A reflector behind the antenna can redirect some of this energy. A parabolic dish gives a familiar example of how a reflector directs radiation from a source at its focus. A compact shielded GPR antenna commonly uses a conducting enclosure and absorbing material above and around the elements to suppress upward radiation and ringing.
+
+::: {.gpr-figure}
+![](assets/gpr-shield.jpg){alt="Figure 7. A shielded ground-coupled antenna"}
+
+**Figure 7.** A shielded ground-coupled antenna. The broad lower face points toward the survey surface. Shielding is especially useful where aboveground structures are close to the survey line.
+:::
+
+### Receiver orientation
+
+A receiving antenna operates on the same electromagnetic principle as the transmitter. The arriving electric field drives charge along its conducting elements, producing a voltage that a fast recorder samples. Some instruments switch a single antenna between transmission and reception. Others use separate transmitting and receiving antennas.
+
+A straight receiving element responds primarily to the component of the electric field along its axis. If $\theta$ is the angle between the local electric field and that axis, the received voltage is proportional to $E\cos\theta$ in the ideal dipole approximation. Rotating the receiver through 90° from the aligned position can nearly eliminate the signal.
+
+::: {.gpr-figure}
+![](assets/gpr-coupling.jpg){alt="Figure 8. Electric field lines around a transmitting dipole at one instant"}
+
+**Figure 8.** Electric field lines around a transmitting dipole at one instant. The green receiving elements lie approximately tangent to the local field lines and couple strongly. The red elements are nearly perpendicular to the field and couple weakly. The arrows show field direction, not the paths taken by the pulse.
+:::
+
+For a long metal pipe, an electric field parallel to the pipe can drive current along its length. A useful starting configuration is to run the survey line across the pipe with the transmitting and receiving dipoles parallel to its expected axis. When the orientation is unknown, crossing lines and a second antenna orientation help distinguish a weakly coupled target from a gap in the utility system.
+
+## 6. Selecting the antenna frequency
+
+### The spectrum of a short pulse
+
+A 100 MHz sinusoid repeats every 10 ns. A GPR transmitter operates for only a few oscillations, so its wavelet contains a band of frequencies. The frequency printed on the antenna usually identifies the nominal **center frequency** of that band. The spectrum of the received pulse also depends on the ground and the distance traveled.
+
+::: {.gpr-figure}
+![](assets/gpr-wavelets.jpg){alt="Figure 9. Berlage and Ricker wavelets in the time and frequency domains"}
+
+**Figure 9.** Berlage and Ricker wavelets in the time and frequency domains. The dashed sinusoid has a period of 10 ns. Both spectra peak near 100 MHz, although the Berlage wavelet is asymmetric and the Ricker wavelet is symmetric about its main peak.
+:::
+
+A short wavelet helps separate closely spaced reflections. Suppose the upper and lower surfaces of a layer are separated by thickness $h$. At normal incidence their reflections are separated in time by $\Delta t=2h/v$, where $v$ is the velocity within the layer. When that delay is small compared with the wavelet duration, the two echoes overlap. Their amplitudes add algebraically, a process called **interference**.
+
+A common estimate of vertical resolution is a quarter wavelength, $\Delta z\sim\lambda/4$. At 0.10 m/ns, a 100 MHz pulse has a wavelength of 1 m and a nominal resolution of 0.25 m. A 500 MHz pulse has a wavelength of 0.20 m and a nominal resolution of 0.05 m. The precise separation at which two interfaces can be distinguished depends on bandwidth, relative polarity, amplitude and noise.
+
+::: {.gpr-figure}
+![](assets/gpr-pulse.png){alt="Figure 10. Synthetic reflections from the top and base of a 0.20 m layer at 0.10 m/ns"}
+
+**Figure 10.** Synthetic reflections from the top and base of a 0.20 m layer at 0.10 m/ns. The two arrivals are 4 ns apart and have opposite polarities. At 100 MHz their wavelets overlap and change the shape of the recorded pulse. At 500 MHz each wavelet can be followed separately. The calculations use equal incident amplitudes to isolate the effect of pulse duration.
+:::
+
+[Explore wavelength and vertical resolution](https://jinwar.github.io/AppliedGeophysics_demos/resolution.html). In **GPR** mode, compare the two traces in Figure 10. Reduce the bed thickness from 0.20 m to 0.05 m. Which pair of echoes is easier to separate? Now switch to **Seismic** and compare the two traces for a 10 m bed. Use the wavelength in the bed to explain why waves with such different frequencies can produce similar patterns.
+
+```{=html}
+<div class="experiment" data-url="https://jinwar.github.io/AppliedGeophysics_demos/resolution.html" data-title="the resolution experiment">
+<div class="experiment-actions"><button type="button" class="start">Launch the resolution experiment</button><button type="button" hidden class="stop">Close demo</button></div>
+<p class="status" role="status"></p><div class="mount"></div>
+</div>
+```
+
+### Frequency and depth of investigation
+
+Why might a pipe stand out on a 250 MHz profile but almost disappear at 500 MHz? A shorter pulse helps us separate nearby reflections. To detect either reflection, enough energy must also return to the antenna.
+
+Higher-frequency GPR signals often weaken faster as they travel through the ground, mainly due to three processes:
+
+- **Dielectric absorption.** Water molecules in soil take time to reorient as the electric field changes direction. At higher frequencies, this lag can convert more of the wave’s energy into heat.
+- **Scattering.** Higher frequencies have shorter wavelengths. Small features such as pebbles and pockets of wet soil can then scatter more energy away from the path to the target and back.
+- **Electrical conduction.** In highly conductive ground, such as sand saturated with salt water, higher-frequency waves can lose more energy to electrical currents over the same distance.
+
+::: {.gpr-figure}
+![](assets/gpr-selection.jpg){alt="Figure 11. Antenna size, operating frequency and common applications"}
+
+**Figure 11.** Antenna size, operating frequency and common applications. Large, low-frequency antennas are used for ice and deep geological targets. Compact, high-frequency antennas resolve shallow features in pavement and concrete. The depth labels indicate the general trend under favorable conditions.
+:::
+
+A glaciologist working on thick, clean ice might choose 12.5 or 25 MHz. A survey for bedrock relief or a sinkhole might begin with 50–100 MHz. Utility mapping commonly uses antennas in the 200–500 MHz range, which also overlaps frequencies used in archaeology and forensic surveys. For closely spaced reinforcing bars in concrete, a frequency near 1 GHz or higher may be appropriate.
+
+Suppose the task is to map a pipe at about 1 m depth beneath a road. A 250 MHz antenna gives a nominal quarter wavelength of 0.10 m at 0.10 m/ns. A 500 MHz antenna halves that value. A short test line over a known section of pipe will show whether the extra detail is useful and whether both antennas can reach the required depth through the road base.
+
+## 7. Locating the gas main
+
+### Laying out a survey line
+
+**Example · Locating a buried gas main**
+
+Suppose a utility map shows a gas main running parallel to a road. Its actual position may differ from the mapped route by as much as 1 m. A 6 m survey line crosses the mapped route at right angles, with 3 m on either side. Even if the pipe lies 1 m from its mapped position, the line still extends at least 2 m beyond the pipe in both directions. That extra distance lets us see both sides of the arch in the radargram.
+
+A second profile a few meters farther along the road gives another crossing. The line joining the two apex positions estimates the local direction of the gas main. If several pipes produce overlapping arches, a grid of profiles helps us follow each pipe from one line to the next.
+
+The **offset** is the distance between Tx and Rx. Moving both antennas together at fixed separation gives a **common-offset profile**. When they occupy the same position, the offset is zero. A small fixed separation can often be treated as zero if it is small compared with the target depth. The distance the cart moves between traces is a separate quantity called the **trace spacing**.
+
+On the 6 m line in this example, a trace spacing of 0.05 m gives $6/0.05=120$ intervals, or 121 traces including both endpoints. At 250 MHz and 0.10 m/ns, the wavelength is 0.40 m. A 60 ns recording window allows time for an echo from 3 m depth to return at this velocity. Whether we can detect that echo depends on how much signal remains above the noise.
+
+### Reading depth from two-way travel time
+
+At zero offset the incident and reflected rays at a smooth horizontal boundary follow the same vertical path. The wave covers the depth $z$ twice, so
+
+$$
+t_0=\frac{2z}{v},\qquad z=\frac{vt_0}{2}.
+$$
+
+Return to the gas main in Figure 1. The earliest strong arch associated with the pipe has its apex at about 20 ns. For this example, take the time origin on the record as calibrated, assume negligible antenna separation and use the assigned velocity of 0.10 m/ns. The distance to the reflecting part of the pipe is approximately
+
+$$
+z=\frac{(0.10\ \mathrm{m/ns})(20\ \mathrm{ns})}{2}=1.0\ \mathrm{m}.
+$$
+
+The pulse traveled 2 m in all. Half of that distance was the return journey. The nearby utility bank gives earlier arrivals, whereas the water main gives a later arrival. If the overlying velocity is similar across the profile, these times indicate that the utility bank is shallower and the water main is deeper than the gas main.
+
+If the velocity were 0.08 m/ns, the same pick would give 0.80 m. At 0.12 m/ns it would give 1.20 m. A depth scale printed beside a radargram is a conversion of the time scale using an assumed velocity. It provides no independent check on that velocity.
+
+### Why the pipe produces a hyperbola
+
+Approximate the pipe by a point in a cross section perpendicular to its axis. Let $x$ be the horizontal distance of the antenna from the crossing and $z$ the depth of the point. At zero offset the pulse follows the same oblique path to the pipe and back. By the Pythagorean theorem,
+
+$$
+t(x)=\frac{2}{v}\sqrt{z^2+x^2},\qquad t^2(x)=t_0^2+\frac{4x^2}{v^2}.
+$$
+
+This is the equation of a hyperbola. It opens downward on a radargram because time increases downward. For a pipe 1 m deep in ground with $v=0.10$ m/ns, the two-way time increases from 20 ns at the crossing to about 28.3 ns at a station 1 m away. The flanks of the arch are echoes from the same pipe recorded along longer paths.
+
+::: {.gpr-figure}
+![](assets/gpr-geometry.png){alt="Figure 12. Two ways to obtain a curved travel-time plot"}
+
+**Figure 12.** Two ways to obtain a curved travel-time plot. In A, coincident antennas move across a stationary pipe. In B, the midpoint stays fixed while the antennas move apart over a horizontal reflector. Colored points on the curves correspond to the ray paths above. Both targets are 1 m deep and the velocity is 0.10 m/ns.
+:::
+
+A single arrival time gives one equation for two unknowns, depth and velocity. The shape of a well-sampled hyperbola provides additional observations. Fitting the curve in Figure 12A can give a velocity estimate if the pipe is small, the line crosses it at right angles and the overlying ground is nearly uniform. An oblique crossing gives a broader curve and can lead to an overestimate of velocity. A target of known depth provides another calibration through $v=2z/t_0$.
+
+## 8. Estimating velocity with multiple offsets
+
+A flat, laterally continuous reflector gives nearly the same time at every station on a common-offset line. We can change its travel time in a controlled way by increasing the separation of the antennas. In a **common-midpoint** (CMP) survey, Tx and Rx move equal distances in opposite directions, keeping their midpoint fixed. In uniform ground above a horizontal boundary, every ray in Figure 12B reflects at the same point.
+
+::: {.gpr-figure}
+![](assets/gpr-array.jpg){alt="Figure 13. A multichannel radar array towed along a road"}
+
+**Figure 13.** A multichannel radar array towed along a road. Several transmitter–receiver combinations can be recorded in one pass. The positions of the individual antennas determine which records share a midpoint and which share an offset.
+:::
+
+Let $s$ denote the full transmitter–receiver separation. Each half of the path has a horizontal component $s/2$ and a vertical component $z$. The total time is
+
+$$
+t(s)=\frac{2}{v}\sqrt{z^2+\left(\frac{s}{2}\right)^2},\qquad t^2(s)=t_0^2+\frac{s^2}{v^2}.
+$$
+
+Compare the travel-time equations for the two surveys in Figure 12. Moving the cart 1 m from a pipe adds 1 m of horizontal distance to each leg of the ray. Separating the antennas by 1 m in the CMP experiment adds only 0.50 m to each leg. This is the origin of the factor of four in the pipe equation.
+
+### A velocity estimate from two offsets
+
+Suppose the squared times on a horizontal reflection are 500 ns² at an offset of 1 m and 1,300 ns² at an offset of 3 m. These correspond to the rounded times of 22.4 and 36.1 ns in Figure 12B. A graph of $t^2$ against $s^2$ is a straight line with slope $1/v^2$ and intercept $t_0^2$. The slope is
+
+$$
+\frac{1}{v^2}=\frac{1{,}300-500}{3^2-1^2}=100\ \mathrm{ns^2/m^2}.
+$$
+
+Taking the inverse square root gives $v=0.10$ m/ns. Substituting the 1 m observation gives $t_0^2=500-100=400$ ns². Thus $t_0=20$ ns and $z=1.0$ m. In practice, fitting many offsets reduces the influence of any single uncertain time pick.
+
+The extra time $t(s)-t_0$ caused by antenna separation is called **normal moveout** (NMO). At 3 m offset the reflection arrives about 16.1 ns later than at zero offset. An NMO correction uses the estimated velocity to shift the reflection back to its zero-offset time. When the velocity is appropriate, the corrected reflections line up and can be added together, or **stacked**, to improve their visibility. We will use this same geometry and discuss more about this technique in the reflection seismology section.
+
+### Depth conversion in layered ground
+
+A wave may cross several layers before it returns. At vertical incidence, the times spent in the layers add. For layer thicknesses $h_i$ and velocities $v_i$,
+
+$$
+t_0=2\sum_i\frac{h_i}{v_i}.
+$$
+
+For example, the two-way time through 0.60 m of dry sand at 0.15 m/ns is 8 ns. An additional 0.60 m of saturated sand at 0.06 m/ns contributes 20 ns. The bottom of the saturated interval lies at 1.20 m and appears at 28 ns. Using the dry-sand velocity for the entire path would place it at 2.10 m. The slower layer accounts for half the depth and more than two thirds of the time.
+
+In layered ground, the velocity that flattens a CMP reflection can differ from the average velocity needed for depth conversion. A borehole, a known utility depth or reflections from the individual layer boundaries can help constrain the velocity model.
+
+## 9. Review problems
+
+1. A sand becomes saturated after a prolonged wet period. Its relative permittivity rises from 4 to 16. How does the two-way time to a fixed reflector at 1.5 m change? Assume the sand remains weakly conductive.
+2. Fresh water and seawater have similar relative permittivities. Why might the lake bottom appear clearly on a freshwater profile while the seabed is invisible at the same depth?
+3. A wave travels normally from material with $\varepsilon_r=9$ into material with $\varepsilon_r=4$. Both have $\mu=\mu_0$ and negligible loss. Find the electric field reflection and transmission coefficients. Does the reflected pulse reverse polarity?
+4. Two horizons are 0.12 m apart in material with velocity 0.12 m/ns. Compare 100 and 500 MHz antennas using the quarter-wavelength estimate. What field observation could change your choice?
+5. A pipe echo arrives at 24 ns at the apex and 30 ns at a station 0.90 m from the crossing. Using the point-target approximation, estimate the velocity and depth. Why would the CMP equation give a different answer if you entered 0.90 m as the full offset?
+
+::: {.callout-note collapse="true" title="Answers and reasoning"}
+
+1. The velocity drops from 0.15 to 0.075 m/ns. The two-way time doubles from 20 to 40 ns, although the reflector stays at the same depth.
+2. Dissolved salts greatly increase electrical conductivity. The wave loses energy on both legs of its journey through seawater.
+3. Impedance is proportional to $1/\sqrt{\varepsilon_r}$. Thus $R=(1/2-1/3)/(1/2+1/3)=+0.20$ and $T=1.20$. Polarity is preserved. The transmitted electric field can exceed the incident field because the second medium has higher impedance. The reflected power fraction is only 4%.
+4. The quarter wavelengths are 0.30 m and 0.06 m. The 500 MHz antenna offers the separation needed if the echoes remain detectable at the target depth. A test line may show that the higher-frequency signal is lost before it reaches the horizons and returns.
+5. Subtracting the squared times gives $30^2-24^2=324$ ns². Thus $v=2(0.90)/\sqrt{324}=0.10$ m/ns and $z=0.10(24)/2=1.20$ m. The 0.90 m is the horizontal distance along each leg of the pipe path. In a CMP survey with 0.90 m full offset, each leg spans only 0.45 m horizontally.
+:::
+
+## Further reading and figure credits
+
+The [U.S. EPA overview of ground-penetrating radar](https://www.epa.gov/environmental-geophysics/ground-penetrating-radar-gpr) describes field applications and site limitations. The [common-midpoint field example from Sensors & Software](https://www.sensoft.ca/blog/cmp-survey-using-the-dvl-500p/) illustrates how antenna separation is varied in practice.
+
+Figures 1, 2, 4–9, 11 and 13 and the material examples in Table 1 are drawn from [Introduction to Ground Penetrating Radar](https://docs.google.com/presentation/d/17bujlsZ31RyT3dWM595HkGosP_duMIXN/edit), course module N2.1. Figure 5 shows selected frames from the wave-propagation animation. Figure 6 shows the [Zond Aero LF antenna elements](https://shop.sphengineering.com/products/zond-aero-lf). Figure 13 is credited to Sensors & Software. Figures 3, 10 and 12 are synthetic examples calculated for these notes.
