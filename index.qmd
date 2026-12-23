@@ -52,6 +52,12 @@ Why do two coil orientations give different readings at the same station? Explor
 [Read the FDEM lecture notes](fdem/notes.qmd){.btn .btn-primary}
 [Present in Google Slides](https://docs.google.com/presentation/d/10nWiXJBzvY5gltY5zsMlEbliJPl5k34-faxhb9WP8eY/present){.btn .btn-outline-primary}
 
+## Week 5 · Magnetotellurics (MT)
+
+What makes the lower crust beneath the Colorado Rockies conductive? Use natural electric and magnetic field variations to estimate impedance, then compare apparent resistivity and phase for different layered Earth models.
+
+[Read the MT lecture notes](mt/notes.qmd){.btn .btn-primary}
+
 ## Week 6 · Ground-penetrating radar (GPR)
 
 Why does a straight pipe produce an arch on a radargram? Follow a radar pulse through the ground, compare antenna frequencies, and use travel times to estimate the depth of a gas main.

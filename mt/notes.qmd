@@ -1,0 +1,269 @@
+---
+title: "Week 5 · Magnetotellurics (MT)"
+author: "Drafted by AI; edited and modified by Ge Jin"
+institute: "Colorado School of Mines"
+---
+
+[Lecture collection](../index.qmd)
+
+```{=html}
+<style>
+.mt-figure {margin:1.6rem 0 2rem;break-inside:avoid}
+.mt-figure img {display:block;max-height:620px;max-width:100%;height:auto;margin:0 auto}
+.mt-figure p:last-child {font-size:.94rem;line-height:1.5;color:#354f60}
+.experiment iframe {height: min(1050px,85vh)}
+</style>
+<script src="../shared/experiments.js"></script>
+```
+
+A ground conductivity instrument can tell us about the upper tens of meters beneath a field. Suppose we want to look **30 km beneath the Colorado Rockies**. Does the resistive rock we see at the surface extend through the entire crust? Or is there a more conductive region at depth?
+
+Figure 1 shows where a research team set up 23 stations along a roughly 450 km profile across Colorado. At each station, they laid out electrodes and magnetic sensors. One piece of equipment that we used in both TDEM and FDEM was missing. Where was the transmitter?
+
+::: {.mt-figure}
+![](assets/mt-01.svg){alt="Figure 1. A west-to-east magnetotelluric profile across central Colorado."}
+
+**Figure 1.** A west-to-east magnetotelluric profile across central Colorado. The inverted triangles show approximate station locations. Compare station 016 in the mountains with station 024 on the High Plains. The dashed line marks the mountain front. Simplified from [Feucht, Sheehan and Bedrosian (2017), Figure 1](https://repository.library.noaa.gov/view/noaa/53120/noaa_53120_DS1.pdf#page=3).
+:::
+
+::: {.mt-figure}
+![](assets/mt-02a.webp){alt="Figure 2a. A complete MT station."}
+
+**Figure 2a.** A complete MT station. Follow the cables from the recorder to the four electrodes at the ends of the two crossed lines. The three magnetic sensors measure the field in two horizontal directions and one vertical direction. [Dias Geophysical](https://diasgeo.com/technology-innovation/magnetotellurics-mt/)
+:::
+
+## 1. Where is the transmitter?
+
+If you leave a magnetic sensor on the ground and record for an hour, you will find that the magnetic field changes even when there is no transmitter nearby. [Lightning discharges around the world](https://www.usgs.gov/publications/a-practical-low-noise-coil-system-magnetotellurics) contribute much of the rapid variation. At longer periods, electrical currents in the ionosphere and magnetosphere respond to changes in the solar wind. These currents produce magnetic field variations that we can measure at the surface.
+
+**Magnetotellurics (MT)** uses these natural variations as the source for an electromagnetic sounding. The changing magnetic field induces an electric field in the ground. In a conductor, the electric field drives currents, which in turn generate a magnetic field. The electric and magnetic fields we record together carry information about the electrical properties of the Earth.
+
+Recall how we changed the depth sensitivity of a ground conductivity instrument. At low induction numbers, coil spacing and orientation determined the depth weights. In MT we have no transmitter–receiver spacing to adjust. Instead, the natural field contains a wide range of frequencies, and we can examine the response at many frequencies from one recording.
+
+MT soundings are commonly plotted against **period**, $T=1/f$. A 10 Hz signal completes one cycle in 0.1 s. A 0.01 Hz signal takes 100 s. As we move to the right on a period axis, the variations get slower.
+
+### How can we model the Earth beneath one MT station?
+
+We first make an assumption about the source. A distant source can produce a nearly plane wave that reaches the ground at an angle. Electromagnetic waves travel much more slowly in conductive rock than in air. Snell’s law indicates that the wave bends toward the surface normal and travels almost vertically into the ground. In MT, we therefore model the source as a **vertically incident plane wave** with horizontal electric and magnetic fields. For example, the electric field can point north while the magnetic field points east.
+
+Now consider the rocks beneath a single MT station in a broad, flat sedimentary basin. If the layers are horizontal and their electrical properties change very little from place to place within each layer, we can describe resistivity as a function of depth alone. This is a **one-dimensional (1D) Earth model**.
+
+With a vertically incident plane wave over a 1D Earth, the fields vary with depth and time. For example, a northward electric field can be strong at the surface and much weaker 10 km below it. We can keep the same source assumption when we later consider rocks whose resistivity also changes horizontally.
+
+## 2. What does an MT station record?
+
+::: {.mt-figure}
+![](assets/mt-02b.webp){alt="Figure 2b. Installing a horizontal magnetic sensor in a shallow trench."}
+
+**Figure 2b.** Installing a horizontal magnetic sensor in a shallow trench. The long cylinder measures changes in the magnetic field along its axis. Compare its orientation with the two horizontal sensors in Figure 2a. [Photo by Dias Geophysical](https://diasgeo.com/technology-innovation/magnetotellurics-mt/)
+:::
+
+Choose north as $x$, east as $y$, and down as $z$. A typical station records two horizontal components of the electric field and two horizontal components of the magnetic field simultaneously. A fifth sensor sometimes measures the vertical magnetic field, which can help identify lateral changes in conductivity.
+
+::: {.mt-figure}
+![](assets/mt-02.svg){alt="Figure 2c. Plan view of an MT station and two synthetic records for a uniform 100 Ω·m Earth."}
+
+**Figure 2c.** Plan view of an MT station and two synthetic records for a uniform 100 Ω·m Earth. The north–south electrodes measure the voltage used to estimate $E_x$. The east–west magnetic sensor provides $H_y$ after calibration. Both traces cover the same 40 s.
+:::
+
+### From voltage to electric field
+
+Place two electrodes 100 m apart along the north–south line. The instrument measures the voltage difference between them. Divide the voltage difference by the electrode separation to estimate the average electric field along that line. The sign depends on which electrode we connect to the positive terminal. If we define $\Delta V=V_\mathrm{north}-V_\mathrm{south}$, then
+
+$$
+E_x \approx -\frac{\Delta V}{L}.
+$$
+
+For example, a voltage amplitude of 0.628 mV over 100 m gives an electric field amplitude of 6.28 µV/m. Here, the electrode spacing serves a different purpose than the coil spacing in our FDEM experiment.
+
+### Measuring the magnetic field
+
+An induction coil produces a voltage in response to a changing magnetic flux. Its sensitivity decreases toward very low frequencies, so the choice of magnetic sensor depends on the period range of interest. A fluxgate magnetometer is one option for long-period measurements.
+
+The instrument response tells us how to convert recorded voltages into magnetic field values at each frequency. Magnetic data are often reported as flux density $B$ in nanoteslas. In the equations below we use magnetic field strength $H$ in A/m. In air, $B=\mu_0H$, where $\mu_0\approx4\pi\times10^{-7}$ H/m. A magnetic field strength of 1 mA/m therefore corresponds to about 1.26 nT.
+
+Look at the two records in Figure 2c. Some peaks occur at nearly the same time, but the details differ. If the next thunderstorm produces a stronger signal, both traces may grow. **How can we separate a change in source strength from a response from the Earth?**
+
+## 3. How do we isolate the Earth’s response?
+
+### Pick one period
+
+In Week 2 we used the Fourier transform to separate a time series into sinusoidal components. Apply the same idea to both records. At a period of 10 s, each record has an amplitude and a phase. We can now compare two sinusoids, even though the original traces contain many periods.
+
+::: {.mt-figure}
+![](assets/mt-03.svg){alt="Figure 3. The 10 s component with the original source and with twice the source amplitude."}
+
+**Figure 3.** The 10 s component with the original source and with twice the source amplitude. Each field is divided by a fixed scale so the curves can share one axis. The electric field peaks 1.25 s before the magnetic field in both panels.
+:::
+
+The electric field completes one eighth of a cycle in 1.25 s. Its phase lead is therefore $360^\circ\times1.25/10=45^\circ$. Doubling the source changes neither this time difference nor the ratio of the amplitudes.
+
+### Impedance combines amplitude and phase
+
+For a horizontally layered, isotropic Earth, we can use both pairs of perpendicular field components recorded at the station. The first subscript of the **MT impedance** gives the electric field direction and the second gives the magnetic field direction. At angular frequency $\omega=2\pi f$, we have
+
+$$
+Z_{xy}(\omega)=\frac{E_x(\omega)}{H_y(\omega)},\qquad Z_{yx}(\omega)=\frac{E_y(\omega)}{H_x(\omega)}.
+$$
+
+Figure 3 uses the northward electric field and the eastward magnetic field for $Z_{xy}$. For $Z_{yx}$, we use the eastward electric field and the northward magnetic field. In both ratios, the field components are complex Fourier coefficients. The magnitude of each ratio gives the amplitude ratio, and its angle gives the phase difference.
+
+Using the 10 s component in Figure 3,
+
+$$
+|Z_{xy}|=\frac{6.28\times10^{-6}\ \mathrm{V/m}}{1.00\times10^{-3}\ \mathrm{A/m}}=6.28\times10^{-3}\ \Omega.
+$$
+
+The units simplify to volts per ampere, or ohms. Rock resistivity has units of ohm-meters. We still need one more step to convert this measured relationship into a rock property.
+
+### Relation between two impedances
+
+Imagine looking down at the station and rotating both field directions 90° clockwise. The electric field direction rotates from north to east, while the magnetic field direction rotates from east to south. An isotropic 1D Earth has the same electrical structure in every horizontal direction, so the rotated pair has the same response as the original pair.
+
+Our convention takes north as positive $x$. The southward magnetic component is therefore $-H_x$. This gives
+
+$$
+Z_{xy}=\frac{E_y}{-H_x}=-Z_{yx}.
+$$
+
+Multiplying a complex number by $-1$ leaves its magnitude unchanged and shifts its phase by 180°. In the uniform Earth example in Figure 3, the phase of $Z_{xy}$ is $45^\circ$, so the phase of $Z_{yx}$ is $45^\circ-180^\circ=-135^\circ$. The 180° difference comes from the choice of positive directions. It does not represent an extra half-cycle of travel time.
+
+To compare the two soundings, we can plot the phases of $Z_{xy}$ and $-Z_{yx}$. For an isotropic 1D Earth, these phase curves coincide at every period, and both impedance magnitudes give the same apparent resistivity.
+
+### From a recording to a sounding
+
+In field data, a single time window may contain little natural signal at the period we want. A small magnetic amplitude makes a simple ratio especially sensitive to noise. We divide the recording into overlapping windows, transform each window, and estimate the relationship that best fits the electric and magnetic observations across many windows. Repeating this process over a long range of periods gives an **MT sounding**.
+
+How much time should we spend at a station? A 40 s record contains four cycles at 10 s and less than half a cycle at 100 s. Even ten cycles at 100 s take nearly 17 minutes. To obtain many useful windows at long periods, we may need to leave an instrument recording for days.
+
+## 4. What would a uniform Earth look like?
+
+Imagine that the ground has the same resistivity everywhere and extends downward indefinitely. We call this model a **uniform half-space**. It gives us a reference for interpreting more complicated soundings.
+
+For a uniform Earth of resistivity $\rho$, the plane-wave solution to electromagnetic diffusion gives
+
+$$
+Z_{xy}=(1+i)\sqrt{\frac{\omega\mu_0\rho}{2}}.
+$$
+
+Two features of this result are especially useful. First, the real and imaginary parts are equal. In the convention used here, with time dependence $e^{i\omega t}$, the electric field leads the magnetic field by 45°. Second, the magnitude squared is $|Z_{xy}|^2=\omega\mu_0\rho$. Even though the rock is the same everywhere, the amplitude ratio varies with frequency.
+
+### Apparent resistivity and phase
+
+We can rearrange the uniform-Earth result to answer a useful question. **What resistivity would a uniform Earth need to reproduce the measured impedance magnitude at this period?** We call the answer the apparent resistivity. We plot it together with the impedance phase.
+
+$$
+\rho_a=\frac{|Z_{xy}|^2}{\mu_0\omega},\qquad \phi=\arg(Z_{xy}).
+$$
+
+At 10 s, $\omega=2\pi/10\approx0.628$ rad/s. Inserting the impedance from Figure 3 gives
+
+$$
+\rho_a=\frac{(6.28\times10^{-3})^2}{(4\pi\times10^{-7})(0.628)}\approx100\ \Omega\mathrm{m}.
+$$
+
+Together with the 45° phase, this result is consistent with a 100 Ω·m half-space. Could the same observation also come from a more complicated Earth? We need to examine other periods.
+
+### How deep do the fields penetrate?
+
+In a uniform conductor, field amplitude decreases exponentially with depth. At one **skin depth**, $\delta$, the amplitude has fallen to $1/e$, or about 37% of its surface value. For rocks with magnetic permeability close to $\mu_0$,
+
+$$
+\delta=\sqrt{\frac{2\rho}{\omega\mu_0}}\approx503\sqrt{\rho T}\ \mathrm{m},
+$$
+
+where the numerical expression uses resistivity in Ω·m and period in seconds. A hundredfold increase in period increases the skin depth by a factor of ten. An increase in resistivity also increases skin depth. A conductive overburden can therefore limit our ability to investigate deeper material.
+
+::: {.mt-figure}
+![](assets/mt-04.svg){alt="Figure 4. The 1 s and 100 s fields reach 37% of their surface amplitudes at about 5 and 50 km, respectively."}
+
+**Figure 4.** The 1 s and 100 s fields reach 37% of their surface amplitudes at about 5 and 50 km, respectively. Both periods sample the same uniform material, so apparent resistivity stays at 100 Ω·m and phase stays at 45°.
+:::
+
+The curves on the left continue below each marked depth. The 100 s field also passes through the shallow part of the model. **Skin depth gives a scale for attenuation.** A 100 s reading combines contributions from many depths, so we cannot simply label it “the resistivity at 50 km.”
+
+## 5. How would a deep conductor change the sounding?
+
+Keep the upper 10 km at 100 Ω·m. Below this interface, consider three possible resistivities of the underlying half-space, which we will call the basement. A 10 Ω·m basement is ten times as conductive as the upper layer. A 1,000 Ω·m basement is ten times as resistive. A 100 Ω·m basement makes the interface electrically invisible.
+
+At 0.1 s, the skin depth in the upper layer is only about 1.6 km. The field has decayed substantially before reaching the interface. At 100 s, the skin depth calculated for the same upper material is about 50 km. Which period will be more useful for distinguishing the three models?
+
+::: {.mt-figure}
+![](assets/mt-05.svg){alt="Figure 5. Three resistivity profiles and their calculated MT responses."}
+
+**Figure 5.** Three resistivity profiles and their calculated MT responses. Follow the solid green curve for a conductive basement, the dashed orange curve for a resistive basement, and the dotted blue line for a uniform Earth. The model on the left has depth increasing downward. Both plots on the right have period increasing to the right.
+:::
+
+### Reading the two curves together
+
+Start at the short-period end. All three models give nearly 100 Ω·m and 45°. If our observations stopped here, even a hundredfold difference between the two basement resistivities would be difficult to detect.
+
+Follow the green curve to 10 s. Apparent resistivity is still about 84 Ω·m, yet phase has already risen to 61°. The amplitude ratio alone might suggest little change. The phase tells us that the electric and magnetic fields have a different timing relationship than we would expect in a uniform Earth.
+
+At 100 s, apparent resistivity has dropped to about 27 Ω·m. Neither layer has that resistivity. The response reflects both layers. As the period grows much longer, apparent resistivity approaches 10 Ω·m and the phase returns toward 45°.
+
+Now follow the orange curve. Across the main transition, apparent resistivity rises while phase falls below 45°. At 100 s we obtain about 369 Ω·m and 28°. For these two-layer models, the direction of the main phase change helps us infer whether the deeper material is more conductive or more resistive. Read the trend across several periods, since a small bend on the short-period side can go the other way.
+
+### Try it in the [MT sounding app](https://jinwar.github.io/AppliedGeophysics_demos/mt_browser.html)
+
+```{=html}
+<div class="experiment" data-url="https://jinwar.github.io/AppliedGeophysics_demos/mt_browser.html" data-title="the MT sounding app">
+<div class="experiment-actions"><button type="button" class="start">Launch the MT sounding app</button><button type="button" hidden class="stop">Close demo</button></div>
+<p class="status" role="status"></p><div class="mount"></div>
+</div>
+```
+
+1. Choose **Conductive basement**. Select **Keep reference**, then change the preset to **Resistive basement**. Turn on **Short periods only**. What evidence remains for choosing between the two models?
+2. Turn off **Short periods only**. Select 100 s on either plot and compare the current and reference values. Explain why the two curves have separated.
+3. Select **Reset**, then **Keep reference**. Change only the interface depth from 10 to 20 km. Predict how far the main phase peak will move before you inspect the plot.
+4. Select **Mystery model**. Decide what you can infer from the short periods, then display the full period range. Choose a basement type and use **Reveal model** to check your interpretation.
+
+In the third experiment the phase peak shifts to about four times the original period. The response depends on the ratio of layer thickness to skin depth. Doubling the thickness requires twice the skin depth to reach the same ratio. Since skin depth increases as $\sqrt{T}$, we need four times the period. The shape of the curves thus gives us information about both resistivity contrast and interface depth.
+
+## 6. What lies beneath the Colorado Rockies?
+
+### A mountain station and a plains station
+
+Return to stations 016 and 024 in Figure 1. The [observed soundings and model fits](https://repository.library.noaa.gov/view/noaa/53120/noaa_53120_DS1.pdf#page=4) show two directions at each station. The points are observations with uncertainty bars. The smooth lines are responses calculated from the authors’ model.
+
+At station 016 in the mountains, apparent resistivity is high at the short-period end of the plotted data and decreases over much of the period range. At station 024 on the plains, apparent resistivity starts much lower and rises over the first part of the plot. These trends should look familiar from Figure 5. They suggest a conductor at depth beneath the mountains and relatively conductive shallow material on the plains.
+
+The two directions also give different curves at the same station. Rotating an instrument by 90° over flat, isotropic layers would give the same apparent resistivity. A strong directional difference is a clue that our simple Earth model is missing something.
+
+### From one sounding to a cross section
+
+Imagine standing near the edge of a sedimentary basin. Currents flowing along its edge can stay within conductive sediments. Currents flowing across the edge encounter more resistive rock. The direction of current flow now matters.
+
+To describe this situation we allow each horizontal electric component to depend on both horizontal magnetic components. The four coefficients form the **impedance tensor**.
+
+$$
+\begin{bmatrix} E_x \\ E_y \end{bmatrix}=
+\begin{bmatrix} Z_{xx} & Z_{xy} \\ Z_{yx} & Z_{yy} \end{bmatrix}
+\begin{bmatrix} H_x \\ H_y \end{bmatrix}.
+$$
+
+For the isotropic 1D model we started with, the diagonal terms vanish and $Z_{yx}=-Z_{xy}$. The first row reduces to the familiar $E_x=Z_{xy}H_y$. In a 2D model, resistivity changes with depth and across the profile but stays constant along strike. If the basin also ends or changes shape along strike, we may need a 3D model.
+
+To build a section, we start with a trial resistivity distribution, calculate the responses at the stations, and compare the predicted curves with the observations. **Inversion** adjusts the model to reduce the differences. Many models can fit noisy observations, so we also consider how much structure the data justify. A broad conductive region may be well constrained even when details of its boundaries remain uncertain.
+
+::: {.mt-figure}
+![](assets/mt-06.svg){alt="Figure 6. Simplified west-to-east section across Colorado."}
+
+**Figure 6.** Simplified west-to-east section across Colorado. Green marks conductive regions. The triangles correspond to the stations in Figure 1. The vertical scale is exaggerated and the boundaries are schematic. Compare this sketch with the [published directional resistivity sections in Feucht et al. (2017), Figure 4](https://repository.library.noaa.gov/view/noaa/53120/noaa_53120_DS1.pdf#page=7).
+:::
+
+### What makes the lower crust conductive?
+
+The Colorado study identified a broad conductor roughly 200 km wide beneath the southern Rocky Mountains. Its top lies at about 25–35 km depth, and it extends toward the base of the crust. Parts of this region have resistivities below 20 Ω·m. Farther east, conductive sediments lie much closer to the surface. A conductor can have quite different geological explanations in these two settings.
+
+Dry crystalline rocks generally conduct electricity poorly. If a small amount of conductive fluid or melt forms connected pathways between mineral grains, current can travel through those pathways over much larger distances. The same volume trapped in isolated pockets has much less effect on the bulk conductivity.
+
+[Feucht, Sheehan and Bedrosian (2017)](https://doi.org/10.1002/2017JB014474) proposed partial melt and associated fluids to explain the deep conductor. MT constrains the electrical structure. To evaluate the geological interpretation, we could compare the conductor with seismic velocities, attenuation, heat flow and evidence of recent volcanism. For example, independent estimates of crustal temperature could help us decide whether melting is plausible at that depth.
+
+**Check your understanding.** A classmate points to Figure 6 and says, “We measured a magma chamber 30 km below the mountains.” Which quantities did the instruments measure? Which property did the researchers estimate through inversion? What further evidence would you want before identifying the material?
+
+### Optional field and data exercise
+
+Sketch an MT station on Kafadar Commons. Mark the electrode locations, magnetic sensor orientations and a possible source of electrical noise. If the longest period of interest is 100 s, estimate the minimum recording time for 20 complete cycles. Explain why you would plan a longer deployment.
+
+For a field-data example, choose one station from the [USGS Silverton, Colorado, MT survey](https://www.usgs.gov/data/magnetotelluric-sounding-data-silverton-caldera-complex-colorado-2018). Plot apparent resistivity and phase against period for both horizontal polarizations. Compare the directions using a consistent phase convention, then identify a period range where a 1D interpretation seems reasonable and a range where you would question it.
