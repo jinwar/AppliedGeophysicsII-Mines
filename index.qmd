@@ -57,6 +57,7 @@ Why do two coil orientations give different readings at the same station? Explor
 What makes the lower crust beneath the Colorado Rockies conductive? Use natural electric and magnetic field variations to estimate impedance, then compare apparent resistivity and phase for different layered Earth models.
 
 [Read the MT lecture notes](mt/notes.qmd){.btn .btn-primary}
+[Present in Google Slides](https://docs.google.com/presentation/d/19pH8jeWagJvhxfmDLwrQ33OaxJkvKgTJQPz-0ac5x3s/present){.btn .btn-outline-primary}
 
 ## Week 6 · Ground-penetrating radar (GPR)
 

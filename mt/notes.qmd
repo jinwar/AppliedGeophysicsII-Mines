@@ -4,7 +4,7 @@ author: "Drafted by AI; edited and modified by Ge Jin"
 institute: "Colorado School of Mines"
 ---
 
-[Lecture collection](../index.qmd)
+[Present in Google Slides](https://docs.google.com/presentation/d/19pH8jeWagJvhxfmDLwrQ33OaxJkvKgTJQPz-0ac5x3s/present) · [Lecture collection](../index.qmd)
 
 ```{=html}
 <style>
